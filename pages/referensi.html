@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Referensi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Poppins, Arial, sans-serif
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: #020617;
+            color: white
+        }
+
+        .page {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center
+        }
+
+        .stage {
+            width: 1280px;
+            height: 720px;
+            background: #0f172a;
+            border: 3px solid #22d3ee;
+            border-radius: 24px;
+            padding: 28px;
+            position: relative
+        }
+
+        .header {
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(255, 255, 255, .12)
+        }
+
+        .title {
+            font-size: 30px;
+            font-weight: 900;
+            color: #67e8f9
+        }
+
+        .badge {
+            padding: 12px 22px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #0891b2, #16a34a);
+            font-weight: 900
+        }
+
+        .content {
+            margin-top: 34px;
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 24px;
+            padding: 34px;
+            height: 520px
+        }
+
+        h1 {
+            font-size: 42px;
+            color: #67e8f9;
+            margin-bottom: 24px
+        }
+
+        ul {
+            padding-left: 30px
+        }
+
+        li {
+            font-size: 22px;
+            line-height: 2;
+            color: #cbd5e1
+        }
+
+        .btn {
+            position: absolute;
+            right: 50px;
+            bottom: 40px;
+            border: none;
+            padding: 16px 34px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #22c55e, #06b6d4);
+            color: white;
+            font-size: 19px;
+            font-weight: 900;
+            cursor: pointer
+        }
+
+        .back {
+            right: auto;
+            left: 50px;
+            background: #334155
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <section class="stage">
+            <div class="header">
+                <div class="title">LABYRINTH OF CHEMICAL TOOLS</div>
+                <div class="badge">REFERENSI</div>
+            </div>
+
+            <div class="content">
+                <h1>Daftar Pustaka / Referensi Aset</h1>
+
+                <ul>
+                    <li>Panduan Praktikum Kimia Analitik Kualitatif — Pengenalan Alat-Alat di Laboratorium Kimia.</li>
+                    <li>Dokumen Petunjuk Teknis LKIB BTIKP Provinsi Kalimantan Selatan 2026.</li>
+                    <li>Aset visual karakter, ikon, dan latar menggunakan aset resmi Kawan Animasiku minimal 50%.</li>
+                    <li>Logo BTIKP, logo kompetisi, dan bumper opening menggunakan kelengkapan resmi panitia.</li>
+                    <li>Aset tambahan dibuat mandiri untuk mendukung tampilan game edukasi.</li>
+                    <li>Audio dan efek suara digunakan sebagai pendukung pembelajaran interaktif.</li>
+                </ul>
+            </div>
+
+            <button class="btn back" onclick="window.location.href='petunjuk.html'">← Kembali</button>
+            <button class="btn" onclick="window.location.href='pemahaman.html'">Mulai Materi →</button>
+        </section>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluasi Final</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Poppins, Arial, sans-serif
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: #020617;
+            color: white
+        }
+
+        .page {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #020617
+        }
+
+        .stage {
+            width: 1280px;
+            height: 720px;
+            max-width: 100vw;
+            max-height: 100vh;
+            background: #0f172a;
+            border: 3px solid #22d3ee;
+            border-radius: 24px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden
+        }
+
+        .header {
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(255, 255, 255, .12)
+        }
+
+        .title {
+            font-size: 28px;
+            font-weight: 900;
+            color: #67e8f9
+        }
+
+        .badge {
+            padding: 12px 22px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #0891b2, #16a34a);
+            font-weight: 900
+        }
+
+        .content {
+            margin-top: 24px;
+            height: 560px;
+            display: grid;
+            grid-template-columns: 330px 1fr;
+            gap: 24px
+        }
+
+        .side,
+        .quiz {
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 22px;
+            padding: 24px
+        }
+
+        .mentor {
+            width: 180px;
+            display: block;
+            margin: 0 auto 18px;
+            animation: float 3s infinite ease-in-out
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-10px)
+            }
+        }
+
+        .info {
+            line-height: 1.7;
+            color: #cbd5e1;
+            font-size: 17px
+        }
+
+        .score {
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 18px;
+            background: rgba(34, 211, 238, .1);
+            border: 2px solid rgba(34, 211, 238, .35);
+            text-align: center
+        }
+
+        .score h3 {
+            color: #67e8f9;
+            margin-bottom: 8px
+        }
+
+        .score strong {
+            font-size: 38px;
+            color: #22c55e
+        }
+
+        .progress-text {
+            font-size: 18px;
+            color: #cbd5e1;
+            font-weight: 800;
+            margin-bottom: 12px
+        }
+
+        .bar {
+            height: 10px;
+            background: rgba(255, 255, 255, .12);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 26px
+        }
+
+        .bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(135deg, #22c55e, #06b6d4);
+            transition: .3s
+        }
+
+        .question {
+            font-size: 32px;
+            line-height: 1.4;
+            margin-bottom: 26px;
+            min-height: 90px
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px
+        }
+
+        .option {
+            border: 2px solid rgba(255, 255, 255, .12);
+            background: #1e293b;
+            color: white;
+            padding: 18px;
+            border-radius: 16px;
+            font-size: 19px;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: left
+        }
+
+        .option:hover {
+            border-color: #22d3ee;
+            background: rgba(34, 211, 238, .12)
+        }
+
+        .option.correct {
+            background: rgba(34, 197, 94, .25);
+            border-color: #22c55e
+        }
+
+        .option.wrong {
+            background: rgba(239, 68, 68, .25);
+            border-color: #ef4444
+        }
+
+        .feedback {
+            margin-top: 22px;
+            font-size: 22px;
+            font-weight: 900;
+            min-height: 34px
+        }
+
+        .next {
+            position: absolute;
+            right: 34px;
+            bottom: 30px;
+            border: none;
+            padding: 16px 34px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #22c55e, #06b6d4);
+            color: white;
+            font-size: 19px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 7px 0 #075985;
+            display: none
+        }
+
+        .result {
+            display: none;
+            height: 100%;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            flex-direction: column
+        }
+
+        .result.show {
+            display: flex
+        }
+
+        .result h1 {
+            font-size: 46px;
+            color: #67e8f9;
+            margin-bottom: 18px
+        }
+
+        .result p {
+            font-size: 22px;
+            line-height: 1.7;
+            color: #cbd5e1;
+            margin-bottom: 22px
+        }
+
+        .final-score {
+            font-size: 28px;
+            margin-bottom: 20px
+        }
+
+        .final-score strong {
+            font-size: 54px;
+            color: #22c55e
+        }
+
+        .btn {
+            border: none;
+            padding: 18px 38px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #22c55e, #06b6d4);
+            color: white;
+            font-size: 21px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #075985
+        }
+
+        .hidden {
+            display: none
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <div class="stage">
+            <div class="header">
+                <div class="title">LABYRINTH OF CHEMICAL TOOLS</div>
+                <div class="badge">EVALUASI FINAL</div>
+            </div>
+
+            <div class="content">
+                <aside class="side">
+                    <img class="mentor" src="../assets/images/profesor-kimia.png" alt="Profesor Kimia">
+
+                    <div class="info">
+                        👨‍🔬 <b>Profesor Kimia:</b><br><br>
+                        Ini adalah evaluasi akhir setelah kamu menyelesaikan misi labirin.
+                        Jawab pertanyaan dengan benar untuk mendapatkan sertifikat digital.
+                        <br><br>
+                        Minimal nilai sertifikat: <b>75</b>
+                    </div>
+
+                    <div class="score">
+                        <h3>Skor Evaluasi</h3>
+                        <strong id="scoreText">0</strong>
+                    </div>
+                </aside>
+
+                <section class="quiz">
+                    <div id="quizContent">
+                        <div id="progressText" class="progress-text"></div>
+                        <div class="bar">
+                            <div id="barFill" class="bar-fill"></div>
+                        </div>
+
+                        <h1 id="questionText" class="question"></h1>
+                        <div id="optionsBox" class="options"></div>
+                        <div id="feedback" class="feedback"></div>
+
+                        <button id="nextBtn" class="next" onclick="nextQuestion()">LANJUT →</button>
+                    </div>
+
+                    <div id="resultScreen" class="result">
+                        <h1 id="resultTitle"></h1>
+
+                        <div class="final-score">
+                            Nilai Akhir: <strong id="finalScore"></strong>
+                        </div>
+
+                        <p id="resultMessage"></p>
+
+                        <button id="resultBtn" class="btn"></button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                q: "Alat untuk mengukur volume larutan adalah...",
+                options: ["Gelas Ukur", "Rak Tabung", "Kertas Saring", "Oven"],
+                answer: "Gelas Ukur"
+            },
+            {
+                q: "Alat untuk menampung larutan dalam jumlah sedikit adalah...",
+                options: ["Tabung Reaksi", "Buret", "Statif", "Kawat Kasa"],
+                answer: "Tabung Reaksi"
+            },
+            {
+                q: "Alat untuk menimbang zat adalah...",
+                options: ["Neraca", "Corong", "Pipet Tetes", "Eksikator"],
+                answer: "Neraca"
+            },
+            {
+                q: "Buret digunakan dalam proses...",
+                options: ["Titrasi", "Pengeringan", "Pembakaran", "Penggerusan"],
+                answer: "Titrasi"
+            },
+            {
+                q: "Alat untuk menentukan pH larutan adalah...",
+                options: ["Kertas Indikator", "Bunsen", "Mortar", "Klem"],
+                answer: "Kertas Indikator"
+            },
+            {
+                q: "Mortar dan alu berfungsi untuk...",
+                options: ["Menggerus zat", "Mengukur volume", "Mendinginkan zat", "Menyaring larutan"],
+                answer: "Menggerus zat"
+            },
+            {
+                q: "Alat yang digunakan untuk mengeringkan peralatan adalah...",
+                options: ["Oven", "Buret", "Botol Semprot", "Rak Tabung"],
+                answer: "Oven"
+            },
+            {
+                q: "Lemari asam digunakan dengan memperhatikan...",
+                options: ["K3 laboratorium", "Warna larutan", "Tinggi meja", "Jumlah siswa"],
+                answer: "K3 laboratorium"
+            },
+            {
+                q: "Alat untuk memindahkan cairan volume sangat kecil adalah...",
+                options: ["Mikropipet", "Beaker", "Cawan Porselin", "Statif"],
+                answer: "Mikropipet"
+            },
+            {
+                q: "Kertas saring digunakan untuk...",
+                options: ["Menyaring larutan", "Mengukur massa", "Memanaskan zat", "Menentukan pH"],
+                answer: "Menyaring larutan"
+            },
+            {
+                q: "Erlenmeyer dapat digunakan untuk...",
+                options: ["Menampung filtrat", "Mengukur pH", "Menggerus zat", "Menyimpan gas"],
+                answer: "Menampung filtrat"
+            },
+            {
+                q: "Alat yang digunakan sebagai alas penyebaran panas adalah...",
+                options: ["Kawat Kasa", "Pipet Gondok", "Labu Ukur", "Kaca Arloji"],
+                answer: "Kawat Kasa"
+            },
+            {
+                q: "Botol semprot biasanya berisi...",
+                options: ["Aquadest", "Pasir", "Asam pekat", "Kertas saring"],
+                answer: "Aquadest"
+            },
+            {
+                q: "Centrifuge berfungsi untuk...",
+                options: ["Memisahkan endapan", "Mengukur pH", "Menyimpan larutan", "Menjepit tabung"],
+                answer: "Memisahkan endapan"
+            },
+            {
+                q: "Saat membaca gelas ukur, posisi mata harus...",
+                options: ["Sejajar meniskus", "Di atas gelas", "Di bawah meja", "Menjauh dari alat"],
+                answer: "Sejajar meniskus"
+            },
+            {
+                q: "Alat untuk menegakkan buret adalah...",
+                options: ["Statif", "Cawan Porselin", "Pipet Tetes", "Kawat Nikrom"],
+                answer: "Statif"
+            },
+            {
+                q: "Klem buret digunakan untuk...",
+                options: ["Memegang buret", "Mengukur massa", "Menghaluskan zat", "Menyaring larutan"],
+                answer: "Memegang buret"
+            },
+            {
+                q: "Bunsen digunakan untuk...",
+                options: ["Keperluan api", "Mengukur volume", "Mendinginkan zat", "Menyimpan aquadest"],
+                answer: "Keperluan api"
+            },
+            {
+                q: "Eksikator digunakan untuk...",
+                options: ["Mendinginkan zat", "Mengukur pH", "Meneteskan cairan", "Menyaring larutan"],
+                answer: "Mendinginkan zat"
+            },
+            {
+                q: "Pipet tetes digunakan untuk...",
+                options: ["Memindahkan beberapa tetes zat cair", "Menimbang zat", "Memanaskan larutan", "Menyaring larutan"],
+                answer: "Memindahkan beberapa tetes zat cair"
+            }
+        ];
+
+        let current = 0;
+        let score = 0;
+        let selected = false;
+
+        const shuffledQuestions = [...questions].sort(() => Math.random() - 0.5);
+
+        function renderQuestion() {
+            selected = false;
+            document.getElementById("feedback").innerText = "";
+            document.getElementById("nextBtn").style.display = "none";
+
+            const item = shuffledQuestions[current];
+
+            document.getElementById("progressText").innerText = `Soal ${current + 1} dari ${shuffledQuestions.length}`;
+            document.getElementById("barFill").style.width = `${((current + 1) / shuffledQuestions.length) * 100}%`;
+            document.getElementById("questionText").innerText = item.q;
+
+            const optionsBox = document.getElementById("optionsBox");
+            optionsBox.innerHTML = "";
+
+            const options = [...item.options].sort(() => Math.random() - 0.5);
+
+            options.forEach(opt => {
+                const btn = document.createElement("button");
+                btn.className = "option";
+                btn.innerText = "○ " + opt;
+                btn.onclick = () => checkAnswer(btn, opt);
+                optionsBox.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(button, answer) {
+            if (selected) return;
+
+            selected = true;
+
+            const correct = shuffledQuestions[current].answer;
+            const buttons = document.querySelectorAll(".option");
+
+            buttons.forEach(btn => {
+                const text = btn.innerText.replace("○ ", "");
+
+                if (text === correct) {
+                    btn.classList.add("correct");
+                    btn.innerText = "✅ " + text;
+                }
+
+                if (btn === button && answer !== correct) {
+                    btn.classList.add("wrong");
+                    btn.innerText = "❌ " + answer;
+                }
+
+                btn.disabled = true;
+            });
+
+            if (answer === correct) {
+                score += 5;
+                document.getElementById("feedback").style.color = "#22c55e";
+                document.getElementById("feedback").innerText = "✅ Benar!";
+            } else {
+                document.getElementById("feedback").style.color = "#ef4444";
+                document.getElementById("feedback").innerText = "❌ Salah. Jawaban benar: " + correct;
+            }
+
+            document.getElementById("scoreText").innerText = score;
+            document.getElementById("nextBtn").style.display = "block";
+        }
+
+        function nextQuestion() {
+            current++;
+
+            if (current < shuffledQuestions.length) {
+                renderQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            const gameScore = Number(localStorage.getItem("labQuestScore") || 0);
+            const finalScore = score;
+
+            localStorage.setItem("evaluasiScore", finalScore);
+            localStorage.setItem("totalScore", gameScore + finalScore);
+
+            document.getElementById("quizContent").classList.add("hidden");
+            document.getElementById("resultScreen").classList.add("show");
+            document.getElementById("finalScore").innerText = finalScore;
+
+            const title = document.getElementById("resultTitle");
+            const message = document.getElementById("resultMessage");
+            const btn = document.getElementById("resultBtn");
+
+            if (finalScore >= 75) {
+                title.innerText = "🎉 Evaluasi Berhasil!";
+                message.innerText = "Kamu berhasil menyelesaikan evaluasi akhir. Sertifikat digital sudah terbuka.";
+                btn.innerText = "BUKA SERTIFIKAT";
+                btn.onclick = () => window.location.href = "sertifikat.html";
+            } else {
+                title.innerText = "⚠ Belum Lulus Evaluasi";
+                message.innerText = "Nilai minimal untuk membuka sertifikat adalah 75. Pelajari kembali materi dan ulangi evaluasi.";
+                btn.innerText = "PELAJARI LAGI";
+                btn.onclick = () => window.location.href = "result-page.html";
+            }
+        }
+
+        renderQuestion();
+    </script>
+</body>
+
+</html>

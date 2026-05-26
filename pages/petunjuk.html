@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petunjuk Penggunaan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Poppins, Arial, sans-serif
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: #020617;
+            color: white
+        }
+
+        .page {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center
+        }
+
+        .stage {
+            width: 1280px;
+            height: 720px;
+            background: #0f172a;
+            border: 3px solid #22d3ee;
+            border-radius: 24px;
+            padding: 28px
+        }
+
+        .header {
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(255, 255, 255, .12)
+        }
+
+        .title {
+            font-size: 30px;
+            font-weight: 900;
+            color: #67e8f9
+        }
+
+        .badge {
+            padding: 12px 22px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #0891b2, #16a34a);
+            font-weight: 900
+        }
+
+        .grid {
+            margin-top: 32px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px
+        }
+
+        .card {
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 22px;
+            padding: 24px;
+            min-height: 180px
+        }
+
+        .card h2 {
+            color: #67e8f9;
+            margin-bottom: 14px;
+            font-size: 25px
+        }
+
+        .card p {
+            font-size: 19px;
+            line-height: 1.7;
+            color: #cbd5e1
+        }
+
+        .btn {
+            position: absolute;
+            right: 50px;
+            bottom: 40px;
+            border: none;
+            padding: 16px 34px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #22c55e, #06b6d4);
+            color: white;
+            font-size: 19px;
+            font-weight: 900;
+            cursor: pointer
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <section class="stage" style="position:relative">
+            <div class="header">
+                <div class="title">LABYRINTH OF CHEMICAL TOOLS</div>
+                <div class="badge">PETUNJUK PENGGUNAAN</div>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <h2>1. Pelajari Materi</h2>
+                    <p>Baca capaian, tujuan, indikator, peta konsep, dan materi alat laboratorium sebelum masuk game.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h2>2. Kerjakan Mini Quiz</h2>
+                    <p>Siswa harus mendapat nilai minimal 70 untuk membuka misi labirin.</p>
+                </div>
+
+                <div class="card">
+                    <h2>3. Masuk Labirin</h2>
+                    <p>Gerakkan karakter menggunakan tombol arah, keyboard WASD, atau tombol touchscreen.</p>
+                </div>
+
+                <div class="card">
+                    <h2>4. Temukan Alat</h2>
+                    <p>Saat alat ditemukan, tebak nama alat berdasarkan gambar yang muncul di popup.</p>
+                </div>
+
+                <div class="card">
+                    <h2>5. Selesaikan Level</h2>
+                    <p>Level 1 mencari 5 alat, Level 2 mencari 10 alat, dan Level 3 mencari 15 alat.</p>
+                </div>
+
+                <div class="card">
+                    <h2>6. Sertifikat</h2>
+                    <p>Setelah evaluasi final, siswa dapat membuka dan mencetak sertifikat digital.</p>
+                </div>
+            </div>
+
+            <button class="btn" onclick="window.location.href='referensi.html'">Lanjut Referensi →</button>
+        </section>
+    </div>
+</body>
+
+</html>

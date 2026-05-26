@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Guru</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Poppins, Arial, sans-serif
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: #020617;
+            color: white
+        }
+
+        .page {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center
+        }
+
+        .stage {
+            width: 1280px;
+            height: 720px;
+            background: #0f172a;
+            border: 3px solid #22d3ee;
+            border-radius: 24px;
+            padding: 28px
+        }
+
+        .header {
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(255, 255, 255, .12)
+        }
+
+        .title {
+            font-size: 30px;
+            font-weight: 900;
+            color: #67e8f9
+        }
+
+        .badge {
+            padding: 12px 22px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #0891b2, #16a34a);
+            font-weight: 900
+        }
+
+        .content {
+            margin-top: 32px;
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            gap: 30px;
+            height: 560px
+        }
+
+        .card {
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 24px;
+            padding: 28px
+        }
+
+        .photo {
+            width: 230px;
+            height: 230px;
+            border-radius: 50%;
+            background: white;
+            margin: 0 auto 24px;
+            object-fit: cover;
+            border: 6px solid #22d3ee
+        }
+
+        h1 {
+            font-size: 42px;
+            color: #67e8f9;
+            margin-bottom: 18px
+        }
+
+        p {
+            font-size: 22px;
+            line-height: 1.8;
+            color: #cbd5e1
+        }
+
+        .info {
+            margin-top: 18px
+        }
+
+        .info div {
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, .1);
+            font-size: 21px
+        }
+
+        .btn {
+            margin-top: 28px;
+            border: none;
+            padding: 16px 30px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #22c55e, #06b6d4);
+            color: white;
+            font-size: 19px;
+            font-weight: 900;
+            cursor: pointer
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <section class="stage">
+            <div class="header">
+                <div class="title">LABYRINTH OF CHEMICAL TOOLS</div>
+                <div class="badge">PROFIL GURU</div>
+            </div>
+
+            <div class="content">
+                <div class="card" style="text-align:center">
+                    <img class="photo" src="../assets/images/foto-guru.png" alt="Foto Guru">
+                    <h2>Guru Pembimbing</h2>
+                    <button class="btn" onclick="window.location.href='pemahaman.html'">Mulai Belajar</button>
+                </div>
+
+                <div class="card">
+                    <h1>Profil Pengembang</h1>
+                    <p>
+                        Media pembelajaran ini dikembangkan sebagai game edukasi interaktif
+                        berbasis HTML5 dan Progressive Web Apps untuk materi pengenalan alat
+                        laboratorium kimia.
+                    </p>
+
+                    <div class="info">
+                        <div><b>Nama Guru:</b> [Isi Nama Guru]</div>
+                        <div><b>Sekolah:</b> SMK Farmasi ISFI Banjarmasin</div>
+                        <div><b>Program Keahlian:</b> Rekayasa Perangkat Lunak</div>
+                        <div><b>Peran:</b> Guru / Ketua Program Studi</div>
+                        <div><b>Materi:</b> Pengenalan Alat Laboratorium Kimia</div>
+                    </div>
+
+                    <button class="btn" onclick="window.location.href='petunjuk.html'">Lanjut Petunjuk →</button>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+
+</html>

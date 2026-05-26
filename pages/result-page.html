@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Result Page</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Poppins, Arial, sans-serif;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: #020617;
+            color: white;
+        }
+
+        .page {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background:
+                linear-gradient(rgba(2, 6, 23, .82), rgba(2, 6, 23, .95)),
+                url("../assets/images/lab-modern.jpg");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .stage {
+            width: 1280px;
+            height: 720px;
+            max-width: 100vw;
+            max-height: 100vh;
+            background: rgba(15, 23, 42, .95);
+            border: 3px solid #22d3ee;
+            border-radius: 24px;
+            padding: 28px;
+            position: relative;
+            box-shadow: 0 0 40px rgba(34, 211, 238, .25);
+            overflow: hidden;
+        }
+
+        .header {
+            height: 76px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(255, 255, 255, .12);
+        }
+
+        .title {
+            font-size: 30px;
+            font-weight: 900;
+            color: #67e8f9;
+            text-shadow: 0 0 14px rgba(103, 232, 249, .7);
+        }
+
+        .badge {
+            padding: 12px 22px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #0891b2, #16a34a);
+            font-weight: 900;
+        }
+
+        .content {
+            margin-top: 28px;
+            height: 540px;
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 26px;
+        }
+
+        .left,
+        .right {
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 24px;
+            padding: 28px;
+        }
+
+        .mentor {
+            width: 210px;
+            display: block;
+            margin: 0 auto 22px;
+            animation: float 3s infinite ease-in-out;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        .status-title {
+            text-align: center;
+            font-size: 30px;
+            color: #67e8f9;
+            margin-bottom: 12px;
+        }
+
+        .status-desc {
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .right h1 {
+            font-size: 42px;
+            color: #67e8f9;
+            margin-bottom: 18px;
+        }
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .score-card {
+            padding: 22px;
+            border-radius: 20px;
+            background: rgba(15, 23, 42, .8);
+            border: 1px solid rgba(255, 255, 255, .1);
+            text-align: center;
+        }
+
+        .score-card h3 {
+            font-size: 18px;
+            color: #cbd5e1;
+            margin-bottom: 12px;
+        }
+
+        .score-card strong {
+            font-size: 42px;
+            color: #22c55e;
+        }
+
+        .predicate-box {
+            padding: 24px;
+            border-radius: 22px;
+            background: rgba(34, 211, 238, .1);
+            border: 2px solid rgba(34, 211, 238, .35);
+            margin-bottom: 24px;
+        }
+
+        .predicate-box h2 {
+            color: #67e8f9;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .predicate-box p {
+            color: #e2e8f0;
+            font-size: 20px;
+            line-height: 1.7;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .btn {
+            border: none;
+            padding: 17px;
+            border-radius: 16px;
+            font-size: 17px;
+            font-weight: 900;
+            cursor: pointer;
+            color: white;
+            background: linear-gradient(135deg, #22c55e, #06b6d4);
+            transition: .2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+        }
+
+        .btn.secondary {
+            background: #334155;
+        }
+
+        .btn.warning {
+            background: linear-gradient(135deg, #f97316, #ef4444);
+        }
+
+        .note {
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, .05);
+            color: #cbd5e1;
+            line-height: 1.7;
+            font-size: 17px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="page">
+        <section class="stage">
+            <header class="header">
+                <div class="title">LABYRINTH OF CHEMICAL TOOLS</div>
+                <div class="badge">RESULT PAGE</div>
+            </header>
+
+            <section class="content">
+                <aside class="left">
+                    <img class="mentor" src="../assets/images/profesor-kimia.png" alt="Profesor Kimia">
+
+                    <h2 id="statusTitle" class="status-title"></h2>
+
+                    <p id="statusDesc" class="status-desc"></p>
+                </aside>
+
+                <section class="right">
+                    <h1>Ringkasan Hasil</h1>
+
+                    <div class="score-grid">
+                        <div class="score-card">
+                            <h3>Skor Game</h3>
+                            <strong id="gameScore">0</strong>
+                        </div>
+
+                        <div class="score-card">
+                            <h3>Nilai Evaluasi</h3>
+                            <strong id="evalScore">0</strong>
+                        </div>
+
+                        <div class="score-card">
+                            <h3>Total Skor</h3>
+                            <strong id="totalScore">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="predicate-box">
+                        <h2>Predikat: <span id="predicate"></span></h2>
+                        <p id="predicateText"></p>
+                    </div>
+
+                    <div class="actions">
+                        <button id="certificateBtn" class="btn" onclick="goCertificate()">
+                            🏆 Sertifikat
+                        </button>
+
+                        <button class="btn secondary" onclick="window.location.href='leaderboard.html'">
+                            📊 Leaderboard
+                        </button>
+
+                        <button class="btn warning" onclick="restartGame()">
+                            🔁 Ulang Game
+                        </button>
+                    </div>
+
+                    <div class="note">
+                        Catatan: Sertifikat digital hanya terbuka jika nilai evaluasi minimal 75.
+                        Jika belum memenuhi, pelajari kembali materi dan ulangi evaluasi.
+                    </div>
+                </section>
+            </section>
+        </section>
+    </main>
+
+    <script>
+        const gameScore = Number(localStorage.getItem("labQuestScore") || 0);
+        const evalScore = Number(localStorage.getItem("evaluasiScore") || 0);
+        const totalScore = Number(localStorage.getItem("totalScore") || (gameScore + evalScore));
+
+        document.getElementById("gameScore").innerText = gameScore;
+        document.getElementById("evalScore").innerText = evalScore;
+        document.getElementById("totalScore").innerText = totalScore;
+
+        let predicate = "Pemula Lab";
+        let predicateText = "Kamu sudah mencoba menyelesaikan misi, tetapi masih perlu memperkuat pemahaman materi.";
+        let statusTitle = "⚠ Belum Lulus";
+        let statusDesc = "Nilai evaluasi belum memenuhi batas minimal untuk membuka sertifikat.";
+
+        if (evalScore >= 90) {
+            predicate = "Lab Master";
+            predicateText = "Luar biasa! Kamu menguasai nama, fungsi, spesifikasi, dan penggunaan alat laboratorium dengan sangat baik.";
+            statusTitle = "🏆 Misi Sempurna";
+            statusDesc = "Kamu berhasil menyelesaikan game dan evaluasi dengan hasil sangat baik.";
+        } else if (evalScore >= 80) {
+            predicate = "Lab Assistant";
+            predicateText = "Bagus! Kamu sudah memahami sebagian besar alat laboratorium dan siap mengikuti praktikum.";
+            statusTitle = "🎉 Misi Berhasil";
+            statusDesc = "Kamu berhasil menyelesaikan game dan evaluasi dengan baik.";
+        } else if (evalScore >= 75) {
+            predicate = "Junior Chemist";
+            predicateText = "Kamu sudah memenuhi standar minimal pemahaman materi dan berhak mendapatkan sertifikat.";
+            statusTitle = "✅ Lulus";
+            statusDesc = "Kamu berhasil membuka sertifikat digital.";
+        }
+
+        document.getElementById("predicate").innerText = predicate;
+        document.getElementById("predicateText").innerText = predicateText;
+        document.getElementById("statusTitle").innerText = statusTitle;
+        document.getElementById("statusDesc").innerText = statusDesc;
+
+        function goCertificate() {
+            if (evalScore >= 75) {
+                window.location.href = "sertifikat.html";
+            } else {
+                alert("Sertifikat belum terbuka. Nilai evaluasi minimal 75.");
+                window.location.href = "materi.html";
+            }
+        }
+
+        function restartGame() {
+            if (confirm("Ulang game dari awal? Skor sementara akan dihapus.")) {
+                localStorage.removeItem("labQuestScore");
+                localStorage.removeItem("evaluasiScore");
+                localStorage.removeItem("totalScore");
+                window.location.href = "mission-start.html";
+            }
+        }
+    </script>
+</body>
+
+</html>

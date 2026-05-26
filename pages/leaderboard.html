@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Poppins, Arial, sans-serif
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: #020617;
+            color: white
+        }
+
+        .page {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #020617
+        }
+
+        .stage {
+            width: 1280px;
+            height: 720px;
+            background: #0f172a;
+            border: 3px solid #22d3ee;
+            border-radius: 24px;
+            padding: 28px;
+            position: relative
+        }
+
+        .header {
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(255, 255, 255, .12)
+        }
+
+        .title {
+            font-size: 30px;
+            font-weight: 900;
+            color: #67e8f9
+        }
+
+        .badge {
+            padding: 12px 22px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #0891b2, #16a34a);
+            font-weight: 900
+        }
+
+        .content {
+            margin-top: 26px;
+            height: 540px;
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            gap: 24px
+        }
+
+        .panel {
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 22px;
+            padding: 24px
+        }
+
+        .panel h2 {
+            color: #67e8f9;
+            margin-bottom: 18px
+        }
+
+        input {
+            width: 100%;
+            padding: 16px;
+            border-radius: 14px;
+            border: 2px solid #22d3ee;
+            background: #020617;
+            color: white;
+            font-size: 18px;
+            margin-bottom: 14px
+        }
+
+        .btn {
+            width: 100%;
+            border: none;
+            padding: 16px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #22c55e, #06b6d4);
+            color: white;
+            font-size: 18px;
+            font-weight: 900;
+            cursor: pointer;
+            margin-bottom: 12px
+        }
+
+        .btn.secondary {
+            background: #334155
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 19px
+        }
+
+        th,
+        td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, .12)
+        }
+
+        th {
+            color: #67e8f9
+        }
+
+        .rank {
+            font-weight: 900;
+            color: #22c55e
+        }
+
+        .empty {
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 22px;
+            margin-top: 120px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <section class="stage">
+            <div class="header">
+                <div class="title">LABYRINTH OF CHEMICAL TOOLS</div>
+                <div class="badge">LEADERBOARD</div>
+            </div>
+
+            <div class="content">
+                <div class="panel">
+                    <h2>Input Skor</h2>
+                    <input id="studentName" placeholder="Nama siswa">
+                    <button class="btn" onclick="saveScore()">Simpan Skor</button>
+                    <button class="btn secondary" onclick="clearLeaderboard()">Reset Leaderboard</button>
+                    <button class="btn secondary" onclick="window.location.href='sertifikat.html'">← Sertifikat</button>
+                    <button class="btn secondary" onclick="window.location.href='../index.html'">Home</button>
+                </div>
+
+                <div class="panel">
+                    <h2>Ranking Siswa</h2>
+                    <div id="leaderboardBox"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const totalScore = Number(localStorage.getItem("totalScore") || 0);
+        const savedName = localStorage.getItem("studentName") || "";
+
+        document.getElementById("studentName").value = savedName;
+
+        function getLeaderboard() {
+            return JSON.parse(localStorage.getItem("leaderboard") || "[]");
+        }
+
+        function saveScore() {
+            const name = document.getElementById("studentName").value.trim();
+
+            if (!name) {
+                alert("Nama siswa harus diisi.");
+                return;
+            }
+
+            const data = getLeaderboard();
+
+            data.push({
+                name: name,
+                score: totalScore,
+                date: new Date().toLocaleDateString("id-ID")
+            });
+
+            data.sort((a, b) => b.score - a.score);
+
+            localStorage.setItem("studentName", name);
+            localStorage.setItem("leaderboard", JSON.stringify(data));
+
+            renderLeaderboard();
+        }
+
+        function renderLeaderboard() {
+            const data = getLeaderboard();
+            const box = document.getElementById("leaderboardBox");
+
+            if (data.length === 0) {
+                box.innerHTML = `<div class="empty">Belum ada data ranking.</div>`;
+                return;
+            }
+
+            let html = `
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Nama</th>
+            <th>Skor</th>
+            <th>Tanggal</th>
+          </tr>
+        </thead>
+        <tbody>
+    `;
+
+            data.forEach((item, index) => {
+                html += `
+        <tr>
+          <td class="rank">#${index + 1}</td>
+          <td>${item.name}</td>
+          <td>${item.score}</td>
+          <td>${item.date}</td>
+        </tr>
+      `;
+            });
+
+            html += `</tbody></table>`;
+            box.innerHTML = html;
+        }
+
+        function clearLeaderboard() {
+            if (confirm("Yakin ingin menghapus leaderboard?")) {
+                localStorage.removeItem("leaderboard");
+                renderLeaderboard();
+            }
+        }
+
+        renderLeaderboard();
+    </script>
+</body>
+
+</html>

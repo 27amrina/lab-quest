@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Game</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Poppins, Arial, sans-serif
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: #020617;
+            color: white
+        }
+
+        .page {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background:
+                linear-gradient(rgba(2, 6, 23, .82), rgba(2, 6, 23, .95)),
+                url("../assets/images/lab-modern.jpg");
+            background-size: cover;
+            background-position: center
+        }
+
+        .stage {
+            width: 1280px;
+            height: 720px;
+            background: rgba(15, 23, 42, .95);
+            border: 3px solid #22d3ee;
+            border-radius: 24px;
+            padding: 28px;
+            position: relative;
+            box-shadow: 0 0 40px rgba(34, 211, 238, .25)
+        }
+
+        .header {
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(255, 255, 255, .12)
+        }
+
+        .title h1 {
+            font-size: 34px;
+            color: #67e8f9
+        }
+
+        .title p {
+            color: #cbd5e1;
+            font-size: 17px;
+            margin-top: 6px
+        }
+
+        .logo-area {
+            display: flex;
+            gap: 16px;
+            align-items: center
+        }
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 14px;
+            object-fit: contain;
+            padding: 6px
+        }
+
+        .content {
+            margin-top: 26px;
+            height: 540px;
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            gap: 24px
+        }
+
+        .profile,
+        .menu {
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 24px;
+            padding: 24px
+        }
+
+        .professor {
+            width: 190px;
+            display: block;
+            margin: 0 auto 18px;
+            animation: float 3s infinite ease-in-out
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-10px)
+            }
+        }
+
+        .profile h2 {
+            text-align: center;
+            color: #67e8f9;
+            margin-bottom: 14px
+        }
+
+        .profile p {
+            text-align: center;
+            color: #cbd5e1;
+            line-height: 1.7;
+            font-size: 17px
+        }
+
+        .status {
+            margin-top: 22px;
+            display: grid;
+            gap: 12px
+        }
+
+        .status div {
+            padding: 13px;
+            border-radius: 14px;
+            background: rgba(15, 23, 42, .8);
+            font-weight: 800;
+            color: #e2e8f0
+        }
+
+        .menu h2 {
+            font-size: 30px;
+            color: #67e8f9;
+            margin-bottom: 20px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px
+        }
+
+        .card {
+            min-height: 130px;
+            border: none;
+            border-radius: 20px;
+            padding: 18px;
+            background: rgba(15, 23, 42, .85);
+            border: 2px solid rgba(255, 255, 255, .1);
+            color: white;
+            text-align: left;
+            cursor: pointer;
+            transition: .2s
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #22d3ee;
+            background: rgba(34, 211, 238, .12)
+        }
+
+        .card .icon {
+            font-size: 34px;
+            margin-bottom: 10px
+        }
+
+        .card h3 {
+            font-size: 20px;
+            color: #f8fafc;
+            margin-bottom: 8px
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #cbd5e1;
+            line-height: 1.5
+        }
+
+        .main-btn {
+            position: absolute;
+            right: 38px;
+            bottom: 30px;
+            border: none;
+            padding: 17px 36px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #22c55e, #06b6d4);
+            color: white;
+            font-size: 20px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #075985
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 38px;
+            bottom: 30px;
+            border: none;
+            padding: 16px 30px;
+            border-radius: 16px;
+            background: #334155;
+            color: white;
+            font-size: 18px;
+            font-weight: 900;
+            cursor: pointer
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <section class="stage">
+
+            <div class="header">
+                <div class="title">
+                    <h1>LABYRINTH OF CHEMICAL TOOLS</h1>
+                    <p>Game Edukasi Pengenalan Alat Laboratorium Kimia</p>
+                </div>
+
+                <div class="logo-area">
+                    <img class="logo" src="../assets/images/logo-btikp.png" alt="BTIKP">
+                    <img class="logo" src="../assets/images/logo-sekolah.png" alt="Sekolah">
+                </div>
+            </div>
+
+            <div class="content">
+                <aside class="profile">
+                    <img class="professor" src="../assets/images/profesor-kimia.png" alt="Profesor Kimia">
+
+                    <h2>Selamat Datang!</h2>
+                    <p>
+                        Pelajari alat laboratorium, pahami fungsinya,
+                        lalu selesaikan misi labirin untuk menemukan alat yang hilang.
+                    </p>
+
+                    <div class="status">
+                        <div>🎯 Target: Menjadi Lab Master</div>
+                        <div>🧪 Level: 3 Tingkatan</div>
+                        <div>⏱ Waktu: 15 Menit / Level</div>
+                        <div>🏆 Sertifikat: Aktif</div>
+                    </div>
+                </aside>
+
+                <main class="menu">
+                    <h2>Menu Utama</h2>
+
+                    <div class="grid">
+                        <button class="card" onclick="go('profil-guru.html')">
+                            <div class="icon">👨‍🏫</div>
+                            <h3>Profil Guru</h3>
+                            <p>Identitas pengembang dan sekolah.</p>
+                        </button>
+
+                        <button class="card" onclick="go('petunjuk.html')">
+                            <div class="icon">📖</div>
+                            <h3>Petunjuk</h3>
+                            <p>Cara menggunakan media pembelajaran.</p>
+                        </button>
+
+                        <button class="card" onclick="go('pemahaman.html')">
+                            <div class="icon">🧠</div>
+                            <h3>Pemahaman</h3>
+                            <p>Capaian, tujuan, indikator, dan peta konsep.</p>
+                        </button>
+
+                        <button class="card" onclick="go('materi.html')">
+                            <div class="icon">🧪</div>
+                            <h3>Materi</h3>
+                            <p>Card slider alat laboratorium.</p>
+                        </button>
+
+                        <button class="card" onclick="go('mini-quiz.html')">
+                            <div class="icon">✅</div>
+                            <h3>Mini Quiz</h3>
+                            <p>Uji pemahaman sebelum masuk labirin.</p>
+                        </button>
+
+                        <button class="card" onclick="go('mission-start.html')">
+                            <div class="icon">🧭</div>
+                            <h3>Misi Labirin</h3>
+                            <p>Mulai petualangan menemukan alat hilang.</p>
+                        </button>
+
+                        <button class="card" onclick="go('evaluasi.html')">
+                            <div class="icon">📝</div>
+                            <h3>Evaluasi</h3>
+                            <p>Evaluasi final dan skor otomatis.</p>
+                        </button>
+
+                        <button class="card" onclick="go('sertifikat.html')">
+                            <div class="icon">🏆</div>
+                            <h3>Sertifikat</h3>
+                            <p>Sertifikat digital pencapaian.</p>
+                        </button>
+
+                        <button class="card" onclick="go('leaderboard.html')">
+                            <div class="icon">📊</div>
+                            <h3>Leaderboard</h3>
+                            <p>Ranking skor siswa.</p>
+                        </button>
+                        <button class="card" onclick="go('tentang-aplikasi.html')">
+                            <div class="icon">ℹ️</div>
+                            <h3>Tentang Aplikasi</h3>
+                            <p>Deskripsi fitur, PWA, dan konsep game.</p>
+                        </button>
+                    </div>
+                </main>
+            </div>
+
+            <button class="back-btn" onclick="go('story.html')">← Story</button>
+            <button class="main-btn" onclick="go('pemahaman.html')">Mulai Belajar →</button>
+
+        </section>
+    </div>
+
+    <script>
+        function go(page) {
+            window.location.href = page;
+        }
+    </script>
+</body>
+
+</html>

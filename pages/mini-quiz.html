@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Mini Quiz Pemahaman</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", Arial, sans-serif;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: #020617;
+            color: white;
+        }
+
+        .page {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background:
+                linear-gradient(rgba(2, 6, 23, .85), rgba(2, 6, 23, .95)),
+                url("../assets/images/lab-modern.jpg");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .stage {
+            width: 1280px;
+            height: 720px;
+            max-width: 100vw;
+            max-height: 100vh;
+            background: rgba(15, 23, 42, .95);
+            border: 3px solid rgba(103, 232, 249, .5);
+            border-radius: 28px;
+            padding: 24px;
+            position: relative;
+            box-shadow: 0 0 40px rgba(34, 211, 238, .25);
+            overflow: hidden;
+        }
+
+        .header {
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(255, 255, 255, .1);
+            padding-bottom: 16px;
+        }
+
+        .title {
+            font-size: 28px;
+            font-weight: 800;
+            color: #67e8f9;
+            text-shadow: 0 0 14px rgba(103, 232, 249, .7);
+        }
+
+        .chapter {
+            padding: 12px 22px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #0891b2, #16a34a);
+            font-weight: 700;
+        }
+
+        .quiz-layout {
+            margin-top: 24px;
+            height: 560px;
+            display: grid;
+            grid-template-columns: 330px 1fr;
+            gap: 24px;
+        }
+
+        .left-panel {
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 24px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .mentor {
+            width: 180px;
+            margin-bottom: 18px;
+            animation: float 3s infinite ease-in-out;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .info-box {
+            padding: 18px;
+            border-radius: 18px;
+            background: rgba(15, 23, 42, .8);
+            border: 1px solid rgba(255, 255, 255, .1);
+            text-align: left;
+            line-height: 1.8;
+            color: #cbd5e1;
+            font-size: 16px;
+        }
+
+        .score-card {
+            margin-top: 18px;
+            padding: 18px;
+            border-radius: 18px;
+            background: rgba(34, 211, 238, .1);
+            border: 2px solid rgba(34, 211, 238, .35);
+        }
+
+        .score-card h3 {
+            color: #67e8f9;
+            margin-bottom: 8px;
+        }
+
+        .score-card strong {
+            font-size: 34px;
+            color: #22c55e;
+        }
+
+        .quiz-panel {
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 24px;
+            padding: 32px;
+            position: relative;
+        }
+
+        .progress-text {
+            font-size: 18px;
+            color: #cbd5e1;
+            margin-bottom: 14px;
+            font-weight: 700;
+        }
+
+        .progress {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, .12);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 26px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(135deg, #22c55e, #06b6d4);
+            transition: .3s;
+        }
+
+        .question {
+            font-size: 32px;
+            line-height: 1.4;
+            margin-bottom: 28px;
+            color: #f8fafc;
+            min-height: 90px;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .option {
+            border: 2px solid rgba(255, 255, 255, .12);
+            background: rgba(15, 23, 42, .82);
+            color: white;
+            padding: 20px;
+            border-radius: 18px;
+            font-size: 20px;
+            cursor: pointer;
+            text-align: left;
+            transition: .2s;
+        }
+
+        .option:hover {
+            border-color: #22d3ee;
+            background: rgba(34, 211, 238, .1);
+            transform: translateY(-3px);
+        }
+
+        .option.correct {
+            border-color: #22c55e;
+            background: rgba(34, 197, 94, .25);
+        }
+
+        .option.wrong {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, .25);
+        }
+
+        .feedback {
+            margin-top: 24px;
+            min-height: 38px;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .next-btn {
+            position: absolute;
+            right: 32px;
+            bottom: 28px;
+            border: none;
+            padding: 16px 34px;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            color: white;
+            background: linear-gradient(135deg, #22c55e, #06b6d4);
+            box-shadow: 0 7px 0 #075985;
+            transition: .2s;
+            display: none;
+        }
+
+        .next-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .result-screen {
+            display: none;
+            height: 100%;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            flex-direction: column;
+        }
+
+        .result-screen.show {
+            display: flex;
+        }
+
+        .result-icon {
+            font-size: 80px;
+            margin-bottom: 18px;
+        }
+
+        .result-title {
+            font-size: 42px;
+            color: #67e8f9;
+            margin-bottom: 14px;
+        }
+
+        .result-score {
+            font-size: 26px;
+            margin-bottom: 18px;
+            color: #e2e8f0;
+        }
+
+        .result-score strong {
+            color: #22c55e;
+            font-size: 46px;
+        }
+
+        .result-message {
+            font-size: 22px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+            color: #cbd5e1;
+        }
+
+        .action-btn {
+            border: none;
+            padding: 18px 36px;
+            border-radius: 18px;
+            font-size: 20px;
+            font-weight: 800;
+            cursor: pointer;
+            color: white;
+            background: linear-gradient(135deg, #22c55e, #06b6d4);
+            box-shadow: 0 8px 0 #075985;
+            transition: .2s;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .study-btn {
+            background: linear-gradient(135deg, #f97316, #ef4444);
+            box-shadow: 0 8px 0 #7f1d1d;
+        }
+
+        .quiz-content.hidden {
+            display: none;
+        }
+
+        @media(max-width: 900px) {
+            .stage {
+                width: 100vw;
+                height: 100vh;
+                border-radius: 0;
+                overflow-y: auto;
+            }
+
+            .quiz-layout {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+
+            .options {
+                grid-template-columns: 1fr;
+            }
+
+            .next-btn {
+                position: relative;
+                right: auto;
+                bottom: auto;
+                margin-top: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="page">
+        <section class="stage">
+            <header class="header">
+                <div class="title">LABYRINTH OF CHEMICAL TOOLS</div>
+                <div class="chapter">MINI QUIZ PEMAHAMAN</div>
+            </header>
+
+            <section class="quiz-layout">
+                <aside class="left-panel">
+                    <img class="mentor" src="../assets/images/profesor-kimia.png" alt="Profesor Kimia">
+
+                    <div class="info-box">
+                        👨‍🔬 <strong>Profesor Kimia:</strong><br>
+                        Jawab pertanyaan berikut untuk membuka akses menuju labirin.
+                        <br><br>
+                        Minimal nilai: <strong>70</strong>
+                    </div>
+
+                    <div class="score-card">
+                        <h3>Skor Sementara</h3>
+                        <strong id="scoreText">0</strong>
+                    </div>
+                </aside>
+
+                <section class="quiz-panel">
+                    <div id="quizContent" class="quiz-content">
+                        <div id="progressText" class="progress-text"></div>
+                        <div class="progress">
+                            <div id="progressBar" class="progress-bar"></div>
+                        </div>
+
+                        <h1 id="questionText" class="question"></h1>
+
+                        <div id="optionsBox" class="options"></div>
+
+                        <div id="feedback" class="feedback"></div>
+
+                        <button id="nextBtn" class="next-btn" onclick="nextQuestion()">
+                            LANJUT →
+                        </button>
+                    </div>
+
+                    <div id="resultScreen" class="result-screen">
+                        <div id="resultIcon" class="result-icon"></div>
+                        <h1 id="resultTitle" class="result-title"></h1>
+                        <div class="result-score">
+                            Nilai Akhir: <strong id="finalScore"></strong>
+                        </div>
+                        <p id="resultMessage" class="result-message"></p>
+                        <button id="resultButton" class="action-btn"></button>
+                    </div>
+                </section>
+            </section>
+        </section>
+    </main>
+
+    <script>
+        const questions = [
+            {
+                question: "Alat untuk menentukan pH larutan adalah:",
+                options: ["Buret", "Neraca", "Kertas indikator", "Mortar"],
+                answer: "Kertas indikator"
+            },
+            {
+                question: "Alat untuk menghaluskan zat adalah:",
+                options: ["Mortar dan Alu", "Bunsen", "Corong", "Statif"],
+                answer: "Mortar dan Alu"
+            },
+            {
+                question: "Alat untuk mengukur volume larutan adalah:",
+                options: ["Rak Tabung", "Gelas Ukur", "Kertas Saring", "Oven"],
+                answer: "Gelas Ukur"
+            },
+            {
+                question: "Buret digunakan terutama untuk kegiatan:",
+                options: ["Menimbang zat", "Titrasi", "Mendinginkan zat", "Mencuci alat"],
+                answer: "Titrasi"
+            },
+            {
+                question: "Alat untuk mengukur massa zat adalah:",
+                options: ["Neraca", "Erlenmeyer", "Pipet Tetes", "Cawan Porselin"],
+                answer: "Neraca"
+            },
+            {
+                question: "Saat menggunakan lemari asam, siswa harus:",
+                options: [
+                    "Membuka pintu penuh",
+                    "Tanpa sarung tangan",
+                    "Menggunakan masker dan sarung tangan",
+                    "Mematikan ventilasi"
+                ],
+                answer: "Menggunakan masker dan sarung tangan"
+            },
+            {
+                question: "Alat untuk menampung larutan dalam jumlah sedikit adalah:",
+                options: ["Tabung Reaksi", "Statif", "Kawat Kasa", "Botol Semprot"],
+                answer: "Tabung Reaksi"
+            },
+            {
+                question: "Alat untuk menyaring larutan adalah:",
+                options: ["Kertas Saring", "Neraca", "Bunsen", "Labu Ukur"],
+                answer: "Kertas Saring"
+            },
+            {
+                question: "Alat yang digunakan untuk memanaskan larutan dengan api adalah:",
+                options: ["Bunsen", "Corong Pisah", "Eksikator", "Mikropipet"],
+                answer: "Bunsen"
+            },
+            {
+                question: "Mikropipet digunakan untuk:",
+                options: [
+                    "Mengukur massa zat",
+                    "Memindahkan cairan volume sangat kecil",
+                    "Mengeringkan alat",
+                    "Menjepit tabung reaksi"
+                ],
+                answer: "Memindahkan cairan volume sangat kecil"
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let selected = false;
+
+        const questionText = document.getElementById("questionText");
+        const optionsBox = document.getElementById("optionsBox");
+        const feedback = document.getElementById("feedback");
+        const nextBtn = document.getElementById("nextBtn");
+        const scoreText = document.getElementById("scoreText");
+        const progressText = document.getElementById("progressText");
+        const progressBar = document.getElementById("progressBar");
+
+        function renderQuestion() {
+            selected = false;
+            feedback.innerHTML = "";
+            nextBtn.style.display = "none";
+
+            const q = questions[currentQuestion];
+
+            questionText.innerText = q.question;
+            progressText.innerText = `Soal ${currentQuestion + 1} dari ${questions.length}`;
+            progressBar.style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+
+            optionsBox.innerHTML = "";
+
+            q.options.forEach(option => {
+                const button = document.createElement("button");
+                button.className = "option";
+                button.innerText = "○ " + option;
+                button.onclick = () => checkAnswer(button, option);
+                optionsBox.appendChild(button);
+            });
+        }
+
+        function checkAnswer(button, answer) {
+            if (selected) return;
+
+            selected = true;
+            const correctAnswer = questions[currentQuestion].answer;
+            const buttons = document.querySelectorAll(".option");
+
+            buttons.forEach(btn => {
+                const text = btn.innerText.replace("○ ", "");
+
+                if (text === correctAnswer) {
+                    btn.classList.add("correct");
+                    btn.innerText = "✅ " + text;
+                }
+
+                if (btn === button && answer !== correctAnswer) {
+                    btn.classList.add("wrong");
+                    btn.innerText = "❌ " + answer;
+                }
+
+                btn.disabled = true;
+            });
+
+            if (answer === correctAnswer) {
+                score += 10;
+                feedback.innerHTML = "✅ Benar! Pemahamanmu semakin kuat.";
+                feedback.style.color = "#22c55e";
+            } else {
+                feedback.innerHTML = `❌ Kurang tepat. Jawaban benar: ${correctAnswer}`;
+                feedback.style.color = "#ef4444";
+            }
+
+            scoreText.innerText = score;
+            nextBtn.style.display = "inline-block";
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+                renderQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            const finalScore = score;
+
+            document.getElementById("quizContent").classList.add("hidden");
+            document.getElementById("resultScreen").classList.add("show");
+            document.getElementById("finalScore").innerText = finalScore;
+
+            const resultIcon = document.getElementById("resultIcon");
+            const resultTitle = document.getElementById("resultTitle");
+            const resultMessage = document.getElementById("resultMessage");
+            const resultButton = document.getElementById("resultButton");
+
+            if (finalScore >= 70) {
+                resultIcon.innerText = "🎉";
+                resultTitle.innerText = "Selamat! MISSION UNLOCKED";
+                resultMessage.innerText = "Kamu berhasil memahami materi dasar. Sekarang kamu dapat masuk ke labirin untuk menemukan alat laboratorium yang hilang.";
+                resultButton.innerText = "MASUK LABIRIN";
+                resultButton.className = "action-btn";
+                resultButton.onclick = () => {
+                    window.location.href = "mission-start.html";
+                };
+            } else {
+                resultIcon.innerText = "⚠";
+                resultTitle.innerText = "Kamu Harus Memahami Materi Terlebih Dahulu";
+                resultMessage.innerText = "Nilai minimal untuk membuka misi adalah 70. Pelajari kembali materi interaktif sebelum masuk ke labirin.";
+                resultButton.innerText = "PELAJARI LAGI";
+                resultButton.className = "action-btn study-btn";
+                resultButton.onclick = () => {
+                    window.location.href = "materi.html";
+                };
+            }
+        }
+
+        renderQuestion();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sertifikat Digital</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Poppins, Arial, sans-serif
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: #020617;
+            color: white
+        }
+
+        .page {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #020617
+        }
+
+        .stage {
+            width: 1280px;
+            height: 720px;
+            background: #0f172a;
+            border: 3px solid #22d3ee;
+            border-radius: 24px;
+            padding: 28px;
+            position: relative
+        }
+
+        .certificate {
+            width: 100%;
+            height: 100%;
+            background: white;
+            color: #0f172a;
+            border-radius: 22px;
+            padding: 45px;
+            text-align: center;
+            border: 12px double #0f766e;
+            position: relative;
+        }
+
+        .logos {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+        }
+
+        h1 {
+            font-size: 46px;
+            color: #0f766e;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 22px;
+            margin-bottom: 28px;
+            color: #334155;
+        }
+
+        .given {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .name {
+            font-size: 42px;
+            font-weight: 900;
+            color: #0f172a;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #0f766e;
+            display: inline-block;
+            padding: 0 60px 10px;
+        }
+
+        .text {
+            font-size: 21px;
+            line-height: 1.7;
+            max-width: 850px;
+            margin: 0 auto 24px;
+            color: #334155;
+        }
+
+        .score-box {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin: 25px 0;
+        }
+
+        .score-card {
+            min-width: 180px;
+            padding: 18px;
+            border-radius: 16px;
+            background: #ecfeff;
+            border: 2px solid #0f766e;
+        }
+
+        .score-card h3 {
+            font-size: 18px;
+            color: #0f766e;
+            margin-bottom: 8px;
+        }
+
+        .score-card strong {
+            font-size: 34px;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 35px;
+            padding: 0 60px;
+        }
+
+        .sign {
+            text-align: center;
+            font-size: 17px;
+            color: #334155;
+        }
+
+        .line {
+            width: 220px;
+            border-bottom: 2px solid #0f172a;
+            margin: 55px auto 8px;
+        }
+
+        .qr {
+            width: 105px;
+            height: 105px;
+            border: 3px solid #0f766e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 800;
+            color: #0f766e;
+        }
+
+        .actions {
+            position: absolute;
+            right: 28px;
+            bottom: 28px;
+            display: flex;
+            gap: 14px;
+        }
+
+        .btn {
+            border: none;
+            padding: 15px 26px;
+            border-radius: 14px;
+            font-size: 17px;
+            font-weight: 900;
+            cursor: pointer;
+            color: white;
+            background: linear-gradient(135deg, #22c55e, #06b6d4);
+        }
+
+        .btn.secondary {
+            background: #334155;
+        }
+
+        @media print {
+            body {
+                background: white
+            }
+
+            .stage {
+                border: none;
+                width: 100vw;
+                height: 100vh;
+                border-radius: 0;
+                padding: 0
+            }
+
+            .actions {
+                display: none
+            }
+
+            .certificate {
+                border-radius: 0
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="page">
+        <section class="stage">
+            <div class="certificate" id="certificate">
+                <div class="logos">
+                    <img class="logo" src="../assets/images/logo-btikp.png" alt="Logo BTIKP">
+                    <img class="logo" src="../assets/images/logo-sekolah.png" alt="Logo Sekolah">
+                </div>
+
+                <h1>SERTIFIKAT PENCAPAIAN</h1>
+                <p class="subtitle">LABYRINTH OF CHEMICAL TOOLS</p>
+
+                <p class="given">Diberikan kepada:</p>
+
+                <div class="name" id="studentName">Nama Siswa</div>
+
+                <p class="text">
+                    Telah berhasil menyelesaikan pembelajaran gamifikasi pengenalan alat laboratorium kimia,
+                    menemukan alat yang hilang di dalam labirin, serta menyelesaikan evaluasi akhir.
+                </p>
+
+                <div class="score-box">
+                    <div class="score-card">
+                        <h3>Nilai Evaluasi</h3>
+                        <strong id="evalScore">0</strong>
+                    </div>
+
+                    <div class="score-card">
+                        <h3>Total Skor Game</h3>
+                        <strong id="totalScore">0</strong>
+                    </div>
+
+                    <div class="score-card">
+                        <h3>Predikat</h3>
+                        <strong id="predicate">-</strong>
+                    </div>
+                </div>
+
+                <div class="footer">
+                    <div class="qr">
+                        QR<br>VERIFY
+                    </div>
+
+                    <div class="sign">
+                        Banjarmasin, <span id="dateNow"></span>
+                        <div class="line"></div>
+                        Guru Pembimbing
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn secondary" onclick="window.location.href='evaluasi.html'">← Kembali</button>
+                <button class="btn" onclick="editName()">Isi Nama</button>
+                <button class="btn" onclick="window.print()">Download / Print</button>
+                <button class="btn" onclick="window.location.href='leaderboard.html'">
+                    Lihat Leaderboard
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const savedName = localStorage.getItem("studentName") || "Nama Siswa";
+        const evalScore = Number(localStorage.getItem("evaluasiScore") || 0);
+        const totalScore = Number(localStorage.getItem("totalScore") || 0);
+
+        document.getElementById("studentName").innerText = savedName;
+        document.getElementById("evalScore").innerText = evalScore;
+        document.getElementById("totalScore").innerText = totalScore;
+
+        let predicate = "Pemula";
+        if (evalScore >= 90) predicate = "Lab Master";
+        else if (evalScore >= 80) predicate = "Lab Assistant";
+        else if (evalScore >= 75) predicate = "Junior Chemist";
+
+        document.getElementById("predicate").innerText = predicate;
+
+        const today = new Date();
+        document.getElementById("dateNow").innerText =
+            today.toLocaleDateString("id-ID", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+
+        function editName() {
+            const name = prompt("Masukkan nama siswa:");
+            if (name && name.trim() !== "") {
+                localStorage.setItem("studentName", name);
+                document.getElementById("studentName").innerText = name;
+            }
+        }
+    </script>
+</body>
+
+</html>

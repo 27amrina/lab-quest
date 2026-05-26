@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Aplikasi</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Poppins, Arial, sans-serif
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: #020617;
+            color: white
+        }
+
+        .page {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background:
+                linear-gradient(rgba(2, 6, 23, .84), rgba(2, 6, 23, .96)),
+                url("../assets/images/lab-modern.jpg");
+            background-size: cover;
+            background-position: center
+        }
+
+        .stage {
+            width: 1280px;
+            height: 720px;
+            background: rgba(15, 23, 42, .95);
+            border: 3px solid #22d3ee;
+            border-radius: 24px;
+            padding: 28px;
+            position: relative;
+            box-shadow: 0 0 40px rgba(34, 211, 238, .25)
+        }
+
+        .header {
+            height: 76px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(255, 255, 255, .12)
+        }
+
+        .title {
+            font-size: 30px;
+            font-weight: 900;
+            color: #67e8f9
+        }
+
+        .badge {
+            padding: 12px 22px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #0891b2, #16a34a);
+            font-weight: 900
+        }
+
+        .content {
+            margin-top: 28px;
+            height: 540px;
+            display: grid;
+            grid-template-columns: 420px 1fr;
+            gap: 26px
+        }
+
+        .left,
+        .right {
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 24px;
+            padding: 28px
+        }
+
+        .app-icon {
+            width: 180px;
+            height: 180px;
+            background: white;
+            border-radius: 36px;
+            display: block;
+            margin: 0 auto 24px;
+            padding: 18px;
+            object-fit: contain
+        }
+
+        .left h1 {
+            text-align: center;
+            color: #67e8f9;
+            font-size: 32px;
+            margin-bottom: 12px
+        }
+
+        .left p {
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 18px;
+            line-height: 1.7
+        }
+
+        .right h2 {
+            font-size: 36px;
+            color: #67e8f9;
+            margin-bottom: 18px
+        }
+
+        .desc {
+            font-size: 20px;
+            line-height: 1.8;
+            color: #e2e8f0;
+            margin-bottom: 22px
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px
+        }
+
+        .feature {
+            padding: 16px;
+            border-radius: 18px;
+            background: rgba(15, 23, 42, .8);
+            border-left: 5px solid #22c55e
+        }
+
+        .feature h3 {
+            font-size: 20px;
+            color: #67e8f9;
+            margin-bottom: 8px
+        }
+
+        .feature p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #cbd5e1
+        }
+
+        .actions {
+            position: absolute;
+            right: 34px;
+            bottom: 30px;
+            display: flex;
+            gap: 12px
+        }
+
+        .btn {
+            border: none;
+            padding: 16px 30px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #22c55e, #06b6d4);
+            color: white;
+            font-size: 18px;
+            font-weight: 900;
+            cursor: pointer
+        }
+
+        .btn.secondary {
+            background: #334155
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <section class="stage">
+            <div class="header">
+                <div class="title">LABYRINTH OF CHEMICAL TOOLS</div>
+                <div class="badge">TENTANG APLIKASI</div>
+            </div>
+
+            <div class="content">
+                <aside class="left">
+                    <img class="app-icon" src="../assets/icons/icon-512.png" alt="Icon Aplikasi">
+
+                    <h1>Labyrinth of Chemical Tools</h1>
+
+                    <p>
+                        Media pembelajaran berbasis gamifikasi untuk mengenalkan alat-alat
+                        laboratorium kimia melalui misi labirin interaktif.
+                    </p>
+                </aside>
+
+                <main class="right">
+                    <h2>Deskripsi Aplikasi</h2>
+
+                    <p class="desc">
+                        Aplikasi ini dikembangkan sebagai media pembelajaran interaktif berbasis
+                        HTML5 dan Progressive Web Apps. Peserta didik mempelajari capaian,
+                        tujuan, indikator, peta konsep, materi alat laboratorium, lalu masuk ke
+                        misi labirin untuk menemukan alat yang hilang.
+                    </p>
+
+                    <div class="features">
+                        <div class="feature">
+                            <h3>🧠 Pembelajaran Terstruktur</h3>
+                            <p>Memuat capaian pembelajaran, tujuan, indikator, peta konsep, dan materi interaktif.</p>
+                        </div>
+
+                        <div class="feature">
+                            <h3>🧪 Game 3 Level</h3>
+                            <p>Level 1 mencari 5 alat, Level 2 mencari 10 alat, dan Level 3 mencari 15 alat.</p>
+                        </div>
+
+                        <div class="feature">
+                            <h3>📱 PWA Offline</h3>
+                            <p>Dapat di-install seperti aplikasi dan dapat digunakan tanpa koneksi internet.</p>
+                        </div>
+
+                        <div class="feature">
+                            <h3>🏆 Sertifikat Digital</h3>
+                            <p>Siswa memperoleh sertifikat setelah menyelesaikan evaluasi dengan nilai minimal.</p>
+                        </div>
+
+                        <div class="feature">
+                            <h3>🎮 Gamifikasi</h3>
+                            <p>Memiliki skor, inventory, timer, popup alat, quiz, result page, dan leaderboard.</p>
+                        </div>
+
+                        <div class="feature">
+                            <h3>🖥 IFP Friendly</h3>
+                            <p>Desain landscape 1280×720 dengan tombol besar yang ramah layar sentuh.</p>
+                        </div>
+                    </div>
+                </main>
+            </div>
+
+            <div class="actions">
+                <button class="btn secondary" onclick="window.location.href='dashboard.html'">← Dashboard</button>
+                <button class="btn" onclick="window.location.href='pemahaman.html'">Mulai Belajar →</button>
+            </div>
+        </section>
+    </div>
+</body>
+
+</html>

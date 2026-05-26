@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 1 - Labirin</title>
+
+    <link rel="stylesheet" href="../css/maze.css">
+</head>
+
+<body>
+    <div class="page">
+        <div class="stage">
+            <div class="hud">
+                <div id="levelTitle" class="title"></div>
+
+                <div class="info">
+                    <div class="pill">⏱ <span id="timer">15:00</span></div>
+                    <div class="pill">🧪 <span id="found">0</span>/<span id="targetTotal">0</span></div>
+                    <div class="pill">⭐ Skor: <span id="score">0</span></div>
+                </div>
+            </div>
+
+            <div class="game">
+                <div id="maze" class="maze">
+                    <div id="player" class="player"></div>
+                </div>
+
+                <div class="side">
+                    <h2>Inventory</h2>
+                    <div id="inventory" class="inventory"></div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="ctrl up" onclick="move(0,-20)">▲</button>
+                <button class="ctrl left" onclick="move(-20,0)">◀</button>
+                <button class="ctrl down" onclick="move(0,20)">▼</button>
+                <button class="ctrl right" onclick="move(20,0)">▶</button>
+            </div>
+
+            <div id="popup" class="popup">
+                <div class="box">
+                    <h1>Alat Ditemukan!</h1>
+                    <img id="popupImage" class="tool-img" src="">
+                    <div class="question">Tebak nama alat laboratorium ini:</div>
+                    <div id="options" class="options"></div>
+                    <div id="feedback" class="feedback"></div>
+                    <div id="hint" class="hint"></div>
+                    <button class="skip" onclick="closePopup()">LEWATI</button>
+                </div>
+            </div>
+
+            <div id="result" class="result">
+                <div class="result-card">
+                    <h1 id="resultTitle"></h1>
+                    <p id="resultText"></p>
+                    <button id="resultBtn" class="btn"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/tools-data.js"></script>
+    <script src="../js/level-config.js"></script>
+    <script src="../js/maze-engine.js"></script>
+
+    <script>
+        startMazeGame(3);
+    </script>
+</body>
+
+</html>
