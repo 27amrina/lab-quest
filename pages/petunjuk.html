@@ -3,149 +3,701 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Petunjuk Penggunaan</title>
+
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#020617">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Labyrinth Chemical Tools">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Labyrinth Chemical Tools">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Poppins, Arial, sans-serif
+            font-family: Poppins, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
+        html,
         body {
-            width: 100vw;
-            height: 100vh;
+            width: 100%;
+            height: 100%;
             overflow: hidden;
             background: #020617;
-            color: white
+            color: white;
+            touch-action: manipulation;
+        }
+
+        button {
+            font-family: inherit;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
         }
 
         .page {
             width: 100vw;
             height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
             display: flex;
             justify-content: center;
-            align-items: center
+            align-items: center;
+            background:
+                linear-gradient(rgba(2, 6, 23, .85), rgba(2, 6, 23, .96)),
+                url("../assets/images/lab-modern.jpg");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .stage-wrap {
+            width: 1280px;
+            height: 720px;
+            transform-origin: center center;
+            flex: 0 0 auto;
         }
 
         .stage {
             width: 1280px;
             height: 720px;
-            background: #0f172a;
+            background: rgba(15, 23, 42, .95);
             border: 3px solid #22d3ee;
             border-radius: 24px;
-            padding: 28px
+            padding: 28px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 40px rgba(34, 211, 238, .25);
         }
 
         .header {
-            height: 70px;
+            height: 78px;
+            flex-shrink: 0;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid rgba(255, 255, 255, .12)
+            gap: 16px;
+            border-bottom: 2px solid rgba(255, 255, 255, .12);
+            padding-bottom: 14px;
+        }
+
+        .audio-btn {
+            border: none;
+            height: 42px;
+            min-width: 120px;
+            padding: 0 14px;
+            border-radius: 12px;
+            color: white;
+            font-size: 14px;
+            font-weight: 900;
+            cursor: pointer;
+            background: linear-gradient(135deg, #7c3aed, #06b6d4);
+            box-shadow: 0 4px 0 #075985;
+        }
+
+        .audio-btn.off {
+            background: #475569;
+            box-shadow: 0 4px 0 #1e293b;
         }
 
         .title {
             font-size: 30px;
             font-weight: 900;
-            color: #67e8f9
+            color: #67e8f9;
+            line-height: 1.15;
+            text-shadow: 0 0 12px rgba(103, 232, 249, .45);
         }
 
         .badge {
             padding: 12px 22px;
             border-radius: 16px;
             background: linear-gradient(135deg, #0891b2, #16a34a);
-            font-weight: 900
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .content {
+            margin-top: 22px;
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-right: 10px;
+        }
+
+        .content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .content::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, .08);
+            border-radius: 20px;
+        }
+
+        .content::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #22c55e, #06b6d4);
+            border-radius: 20px;
+        }
+
+        .intro {
+            padding: 18px;
+            margin-bottom: 18px;
+            border-radius: 20px;
+            background: rgba(34, 211, 238, .1);
+            border: 1px solid rgba(34, 211, 238, .35);
+            color: #cbd5e1;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .flow {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .flow-item {
+            padding: 12px 8px;
+            border-radius: 14px;
+            background: rgba(15, 23, 42, .85);
+            border: 1px solid rgba(34, 211, 238, .3);
+            text-align: center;
+            font-weight: 900;
+            color: #e0f2fe;
+            font-size: 13px;
         }
 
         .grid {
-            margin-top: 32px;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 22px
+            gap: 16px;
+            padding-bottom: 8px;
         }
 
         .card {
             background: rgba(255, 255, 255, .05);
             border: 1px solid rgba(255, 255, 255, .12);
-            border-radius: 22px;
-            padding: 24px;
-            min-height: 180px
+            border-radius: 20px;
+            padding: 18px;
+            min-height: 145px;
         }
 
         .card h2 {
             color: #67e8f9;
-            margin-bottom: 14px;
-            font-size: 25px
+            margin-bottom: 10px;
+            font-size: 20px;
         }
 
-        .card p {
-            font-size: 19px;
-            line-height: 1.7;
-            color: #cbd5e1
+        .card p,
+        .card li {
+            font-size: 15px;
+            line-height: 1.5;
+            color: #cbd5e1;
+        }
+
+        .teacher-card {
+            border: 2px solid rgba(251, 191, 36, .45);
+            background: rgba(251, 191, 36, .08);
+        }
+
+        .teacher-card h2 {
+            color: #facc15;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        .bottom-nav {
+            height: 48px;
+            flex-shrink: 0;
+            margin-top: 14px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .btn,
+        .back-btn {
+            width: 100%;
+            border: none;
+            padding: 10px 12px;
+            border-radius: 13px;
+            color: white;
+            font-size: 13px;
+            font-weight: 900;
+            cursor: pointer;
+            height: 44px;
+            min-height: 44px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .back-btn {
+            background: #334155;
+            box-shadow: 0 4px 0 #1e293b;
         }
 
         .btn {
-            position: absolute;
-            right: 50px;
-            bottom: 40px;
-            border: none;
-            padding: 16px 34px;
-            border-radius: 16px;
             background: linear-gradient(135deg, #22c55e, #06b6d4);
-            color: white;
-            font-size: 19px;
-            font-weight: 900;
-            cursor: pointer
+            box-shadow: 0 4px 0 #075985;
+        }
+
+        .btn:active,
+        .back-btn:active {
+            transform: scale(.97);
+            box-shadow: none;
+        }
+
+        @media (max-width: 900px) {
+
+            html,
+            body {
+                width: 100%;
+                height: 100%;
+                overflow: hidden;
+            }
+
+            .page {
+                width: 100vw;
+                height: 100vh;
+                height: 100dvh;
+                padding: 6px;
+                align-items: center;
+                overflow: hidden;
+            }
+
+            .stage-wrap {
+                width: 100%;
+                height: 100%;
+                max-width: 430px;
+                transform: none !important;
+                margin: 0 auto;
+            }
+
+            .stage {
+                width: 100%;
+                height: 100%;
+                padding: 8px;
+                border-radius: 16px;
+                border-width: 2px;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .header {
+                height: 64px;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                gap: 5px;
+                text-align: left;
+                padding-bottom: 6px;
+            }
+
+            .title {
+                font-size: 13px;
+                line-height: 1.1;
+                max-width: 42%;
+            }
+
+            .audio-btn {
+                height: 26px;
+                min-width: 72px;
+                padding: 0 6px;
+                border-radius: 8px;
+                font-size: 8px;
+                box-shadow: 0 2px 0 #075985;
+            }
+
+            .badge {
+                font-size: 8px;
+                padding: 5px 8px;
+                border-radius: 999px;
+            }
+
+            .content {
+                margin-top: 8px;
+                flex: 1;
+                min-height: 0;
+                overflow-y: auto;
+                overflow-x: hidden;
+                padding-right: 3px;
+            }
+
+            .content::-webkit-scrollbar {
+                width: 5px;
+            }
+
+            .intro {
+                padding: 10px;
+                margin-bottom: 8px;
+                border-radius: 12px;
+                font-size: 9px;
+                line-height: 1.35;
+                text-align: center;
+            }
+
+            .flow {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 6px;
+                margin-bottom: 8px;
+            }
+
+            .flow-item {
+                padding: 6px 5px;
+                border-radius: 9px;
+                font-size: 8px;
+                line-height: 1.1;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 7px;
+                padding-bottom: 4px;
+            }
+
+            .card {
+                min-height: auto;
+                padding: 9px;
+                border-radius: 12px;
+            }
+
+            .card h2 {
+                font-size: 12px;
+                margin-bottom: 4px;
+                line-height: 1.15;
+            }
+
+            .card p,
+            .card li {
+                font-size: 9px;
+                line-height: 1.35;
+            }
+
+            ul {
+                padding-left: 16px;
+            }
+
+            .bottom-nav {
+                height: 36px;
+                flex-shrink: 0;
+                margin-top: 8px;
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 6px;
+            }
+
+            .btn,
+            .back-btn {
+                height: 32px;
+                min-height: 32px;
+                padding: 4px 5px;
+                font-size: 8px;
+                border-radius: 8px;
+            }
+
+            .back-btn {
+                box-shadow: 0 3px 0 #1e293b;
+            }
+
+            .btn {
+                box-shadow: 0 3px 0 #075985;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .stage {
+                padding: 6px;
+            }
+
+            .header {
+                height: 52px;
+            }
+
+            .title {
+                font-size: 14px;
+            }
+
+            .badge {
+                font-size: 9px;
+                padding: 4px 10px;
+            }
+
+            .intro {
+                font-size: 8px;
+            }
+
+            .flow-item {
+                font-size: 7.5px;
+            }
+
+            .card h2 {
+                font-size: 11px;
+            }
+
+            .card p,
+            .card li {
+                font-size: 8.5px;
+            }
+
+            .bottom-nav {
+                height: 34px;
+            }
+
+            .btn,
+            .back-btn {
+                height: 30px;
+                min-height: 30px;
+                font-size: 7.5px;
+                border-radius: 7px;
+                padding: 3px 4px;
+            }
         }
     </style>
 </head>
 
 <body>
     <div class="page">
-        <section class="stage" style="position:relative">
-            <div class="header">
-                <div class="title">LABYRINTH OF CHEMICAL TOOLS</div>
-                <div class="badge">PETUNJUK PENGGUNAAN</div>
-            </div>
+        <div class="stage-wrap">
+            <section class="stage">
 
-            <div class="grid">
-                <div class="card">
-                    <h2>1. Pelajari Materi</h2>
-                    <p>Baca capaian, tujuan, indikator, peta konsep, dan materi alat laboratorium sebelum masuk game.
-                    </p>
+                <div class="header">
+                    <div class="title">LABYRINTH OF CHEMICAL TOOLS</div>
+
+                    <button id="audioToggleBtn" class="audio-btn" onclick="togglePetunjukAudio(event)" type="button">
+                        🔊 Audio ON
+                    </button>
+
+                    <div class="badge">PETUNJUK PENGGUNAAN</div>
                 </div>
 
-                <div class="card">
-                    <h2>2. Kerjakan Mini Quiz</h2>
-                    <p>Siswa harus mendapat nilai minimal 70 untuk membuka misi labirin.</p>
+                <div class="content">
+                    <div class="intro">
+                        <b>Labyrinth of Chemical Tools</b> adalah media pembelajaran berbasis game edukasi
+                        untuk mengenalkan alat laboratorium kimia melalui materi interaktif, quiz,
+                        permainan level, evaluasi, sertifikat, dan fitur khusus guru.
+                    </div>
+
+                    <div class="flow">
+                        <div class="flow-item">Opening</div>
+                        <div class="flow-item">Dashboard</div>
+                        <div class="flow-item">Profil Guru</div>
+                        <div class="flow-item">Petunjuk</div>
+                        <div class="flow-item">Materi</div>
+                        <div class="flow-item">Mini Quiz</div>
+                        <div class="flow-item">Level 1</div>
+                        <div class="flow-item">Level 2</div>
+                        <div class="flow-item">Level 3</div>
+                        <div class="flow-item">Evaluasi</div>
+                        <div class="flow-item">Sertifikat</div>
+                        <div class="flow-item">Leaderboard</div>
+                        <div class="flow-item">Teacher Mode</div>
+                    </div>
+
+                    <div class="grid">
+                        <div class="card">
+                            <h2>1. Opening</h2>
+                            <p>Halaman pembuka berisi cerita awal tentang misi menemukan alat laboratorium yang hilang.
+                            </p>
+                        </div>
+
+                        <div class="card">
+                            <h2>2. Dashboard</h2>
+                            <p>Pusat navigasi aplikasi untuk memilih materi, game, evaluasi, sertifikat, dan progress.
+                            </p>
+                        </div>
+
+                        <div class="card">
+                            <h2>3. Profil Guru</h2>
+                            <p>Berisi identitas guru, sekolah, serta informasi pendukung media pembelajaran.</p>
+                        </div>
+
+                        <div class="card">
+                            <h2>4. Petunjuk</h2>
+                            <p>Menjelaskan cara menggunakan aplikasi, urutan belajar, aturan game, dan fitur.</p>
+                        </div>
+
+                        <div class="card">
+                            <h2>5. Materi</h2>
+                            <p>Siswa mempelajari alat laboratorium kimia sebelum masuk ke quiz dan level game.</p>
+                        </div>
+
+                        <div class="card">
+                            <h2>6. Mini Quiz</h2>
+                            <p>
+                                Siswa menjawab soal pilihan ganda untuk mengukur pemahaman awal.
+                                Nilai minimal <b>70</b> untuk membuka misi game. Jika nilai belum
+                                mencapai batas minimal, siswa dapat mengulang Mini Quiz.
+                            </p>
+                        </div>
+
+                        <div class="card">
+                            <h2>7. Level 1</h2>
+                            <p>Siswa mencari alat laboratorium di labirin menggunakan keyboard atau touchscreen.</p>
+                        </div>
+
+                        <div class="card">
+                            <h2>8. Level 2</h2>
+                            <p>
+                                Siswa menggunakan fitur drag and drop untuk mencocokkan
+                                nama alat laboratorium dengan fungsi yang tepat. Jawaban dicek
+                                setelah siswa selesai menyusun pasangan alat dan fungsinya.
+                            </p>
+                        </div>
+
+                        <div class="card">
+                            <h2>9. Level 3</h2>
+                            <p>
+                                Siswa memilih alat yang tepat untuk kegiatan praktikum,
+                                kemudian menyusun urutan prosedur eksperimen dengan benar.
+                            </p>
+                        </div>
+
+                        <div class="card">
+                            <h2>10. Evaluasi</h2>
+                            <p>
+                                Siswa menjawab soal evaluasi akhir setelah menyelesaikan Level 1,
+                                Level 2, dan Level 3. Jika nilai belum mencapai batas ketuntasan,
+                                siswa dapat mengulang evaluasi.
+                            </p>
+                        </div>
+
+                        <div class="card">
+                            <h2>11. Sertifikat</h2>
+                            <p>Sertifikat digital dapat dibuka setelah siswa menyelesaikan evaluasi akhir.</p>
+                        </div>
+
+                        <div class="card">
+                            <h2>12. Sistem Game</h2>
+                            <ul>
+                                <li>Skor bertambah jika benar.</li>
+                                <li>Nyawa/timer membatasi permainan.</li>
+                                <li>Progress tersimpan otomatis.</li>
+                            </ul>
+                        </div>
+
+                        <div class="card teacher-card">
+                            <h2>13. Leaderboard 🔐</h2>
+                            <p>Leaderboard hanya dapat dilihat oleh guru menggunakan PIN.</p>
+                        </div>
+
+                        <div class="card teacher-card">
+                            <h2>14. Teacher Mode 🔐</h2>
+                            <p>Teacher Mode adalah fitur khusus guru yang dilindungi PIN.</p>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="card">
-                    <h2>3. Masuk Labirin</h2>
-                    <p>Gerakkan karakter menggunakan tombol arah, keyboard WASD, atau tombol touchscreen.</p>
+                <div class="bottom-nav">
+                    <button class="back-btn" onclick="window.location.href='dashboard.html'">Dashboard</button>
+                    <button class="btn" onclick="window.location.href='referensi.html'">Lanjut Referensi</button>
                 </div>
 
-                <div class="card">
-                    <h2>4. Temukan Alat</h2>
-                    <p>Saat alat ditemukan, tebak nama alat berdasarkan gambar yang muncul di popup.</p>
-                </div>
-
-                <div class="card">
-                    <h2>5. Selesaikan Level</h2>
-                    <p>Level 1 mencari 5 alat, Level 2 mencari 10 alat, dan Level 3 mencari 15 alat.</p>
-                </div>
-
-                <div class="card">
-                    <h2>6. Sertifikat</h2>
-                    <p>Setelah evaluasi final, siswa dapat membuka dan mencetak sertifikat digital.</p>
-                </div>
-            </div>
-
-            <button class="btn" onclick="window.location.href='referensi.html'">Lanjut Referensi →</button>
-        </section>
+            </section>
+        </div>
     </div>
+
+    <script>
+        const petunjukAudioState = {
+            enabled:
+                localStorage.getItem("petunjukAudioEnabled") === null
+                    ? true
+                    : localStorage.getItem("petunjukAudioEnabled") === "true",
+
+            sounds: {
+                bgm: new Audio("../assets/audio/bgm.mp3"),
+                click: new Audio("../assets/audio/click.mp3")
+            }
+        };
+
+        petunjukAudioState.sounds.bgm.loop = true;
+        petunjukAudioState.sounds.bgm.volume = 0.22;
+        petunjukAudioState.sounds.click.volume = 0.65;
+
+        function startPetunjukAudio() {
+            if (!petunjukAudioState.enabled) return;
+            petunjukAudioState.sounds.bgm.play().catch(() => { });
+        }
+
+        function stopPetunjukAudio() {
+            petunjukAudioState.sounds.bgm.pause();
+            petunjukAudioState.sounds.bgm.currentTime = 0;
+        }
+
+        function updatePetunjukAudioButton() {
+            const btn = document.getElementById("audioToggleBtn");
+            if (!btn) return;
+
+            btn.innerText = petunjukAudioState.enabled
+                ? "🔊 Audio ON"
+                : "🔇 Audio OFF";
+
+            btn.classList.toggle("off", !petunjukAudioState.enabled);
+        }
+
+        function togglePetunjukAudio(event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+
+            petunjukAudioState.enabled = !petunjukAudioState.enabled;
+            localStorage.setItem("petunjukAudioEnabled", petunjukAudioState.enabled);
+
+            if (petunjukAudioState.enabled) {
+                startPetunjukAudio();
+                petunjukAudioState.sounds.click.play().catch(() => { });
+            } else {
+                stopPetunjukAudio();
+            }
+
+            updatePetunjukAudioButton();
+        }
+        function scaleGame() {
+            const wrapper = document.querySelector(".stage-wrap");
+            if (!wrapper) return;
+
+            if (window.innerWidth <= 900) {
+                wrapper.style.transform = "none";
+                return;
+            }
+
+            const scaleX = window.innerWidth / 1280;
+            const scaleY = window.innerHeight / 720;
+            const scale = Math.min(scaleX, scaleY);
+
+            wrapper.style.transform = `scale(${scale})`;
+        }
+
+        window.addEventListener("load", () => {
+            scaleGame();
+            updatePetunjukAudioButton();
+
+            document.addEventListener("pointerdown", () => {
+                startPetunjukAudio();
+            }, { once: true });
+
+            if ("serviceWorker" in navigator) {
+                navigator.serviceWorker
+                    .register("../service-worker.js")
+                    .catch(() => {
+                        console.log("Service Worker belum ditemukan.");
+                    });
+            }
+        });
+
+        window.addEventListener("resize", scaleGame);
+        window.addEventListener("orientationchange", scaleGame);
+    </script>
 </body>
 
 </html>

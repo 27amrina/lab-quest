@@ -3,135 +3,530 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
     <title>Referensi</title>
+
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#020617">
+    <meta name="background-color" content="#020617">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Labyrinth Chemical Tools">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Labyrinth Chemical Tools">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Poppins, Arial, sans-serif
+            font-family: Poppins, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
+        html,
         body {
-            width: 100vw;
-            height: 100vh;
+            width: 100%;
+            height: 100%;
             overflow: hidden;
             background: #020617;
-            color: white
+            color: white;
+            touch-action: manipulation;
+        }
+
+        button {
+            font-family: inherit;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
         }
 
         .page {
             width: 100vw;
             height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
             display: flex;
             justify-content: center;
-            align-items: center
+            align-items: center;
+            background:
+                linear-gradient(rgba(2, 6, 23, .85), rgba(2, 6, 23, .96)),
+                url("../assets/images/lab-modern.jpg");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .stage-wrap {
+            width: 1280px;
+            height: 720px;
+            transform-origin: center center;
+            flex: 0 0 auto;
         }
 
         .stage {
             width: 1280px;
             height: 720px;
-            background: #0f172a;
+            background: rgba(15, 23, 42, .95);
             border: 3px solid #22d3ee;
             border-radius: 24px;
             padding: 28px;
-            position: relative
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 40px rgba(34, 211, 238, .25);
         }
 
         .header {
-            height: 70px;
+            height: 78px;
+            flex-shrink: 0;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid rgba(255, 255, 255, .12)
+            border-bottom: 2px solid rgba(255, 255, 255, .12);
+            padding-bottom: 14px;
+            gap: 18px;
         }
 
         .title {
             font-size: 30px;
             font-weight: 900;
-            color: #67e8f9
+            color: #67e8f9;
+            line-height: 1.2;
+            text-shadow: 0 0 12px rgba(103, 232, 249, .45);
         }
 
         .badge {
             padding: 12px 22px;
             border-radius: 16px;
             background: linear-gradient(135deg, #0891b2, #16a34a);
-            font-weight: 900
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .audio-btn {
+            border: none;
+            height: 42px;
+            min-width: 120px;
+            padding: 0 14px;
+            border-radius: 12px;
+            color: white;
+            font-size: 14px;
+            font-weight: 900;
+            cursor: pointer;
+            background: linear-gradient(135deg, #7c3aed, #06b6d4);
+            box-shadow: 0 4px 0 #075985;
+        }
+
+        .audio-btn.off {
+            background: #475569;
+            box-shadow: 0 4px 0 #1e293b;
         }
 
         .content {
-            margin-top: 34px;
+            margin-top: 22px;
+            flex: 1;
+            min-height: 0;
             background: rgba(255, 255, 255, .05);
             border: 1px solid rgba(255, 255, 255, .12);
-            border-radius: 24px;
-            padding: 34px;
-            height: 520px
+            border-radius: 22px;
+            padding: 28px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .content::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, .08);
+            border-radius: 20px;
+        }
+
+        .content::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #22c55e, #06b6d4);
+            border-radius: 20px;
         }
 
         h1 {
-            font-size: 42px;
+            font-size: 38px;
             color: #67e8f9;
-            margin-bottom: 24px
+            margin-bottom: 22px;
+            line-height: 1.2;
         }
 
         ul {
-            padding-left: 30px
+            padding-left: 28px;
         }
 
         li {
-            font-size: 22px;
-            line-height: 2;
-            color: #cbd5e1
+            font-size: 20px;
+            line-height: 1.9;
+            color: #cbd5e1;
+            margin-bottom: 6px;
+        }
+
+        .bottom-nav {
+            height: 48px;
+            flex-shrink: 0;
+            margin-top: 14px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .btn,
+        .back-btn {
+            width: 100%;
+            border: none;
+            padding: 10px 12px;
+            border-radius: 13px;
+            color: white;
+            font-size: 13px;
+            font-weight: 900;
+            cursor: pointer;
+            height: 44px;
+            min-height: 44px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .back-btn {
+            background: #334155;
+            box-shadow: 0 4px 0 #1e293b;
         }
 
         .btn {
-            position: absolute;
-            right: 50px;
-            bottom: 40px;
-            border: none;
-            padding: 16px 34px;
-            border-radius: 16px;
             background: linear-gradient(135deg, #22c55e, #06b6d4);
-            color: white;
-            font-size: 19px;
-            font-weight: 900;
-            cursor: pointer
+            box-shadow: 0 4px 0 #075985;
         }
 
-        .back {
-            right: auto;
-            left: 50px;
-            background: #334155
+        .btn:active,
+        .back-btn:active {
+            transform: scale(.97);
+            box-shadow: none;
+        }
+
+        @media (max-width: 900px) {
+
+            html,
+            body {
+                width: 100%;
+                height: 100%;
+                overflow: hidden;
+            }
+
+            .page {
+                width: 100vw;
+                height: 100vh;
+                height: 100dvh;
+                padding: 6px;
+                align-items: center;
+                overflow: hidden;
+            }
+
+            .stage-wrap {
+                width: 100%;
+                height: 100%;
+                max-width: 430px;
+                transform: none !important;
+                margin: 0 auto;
+            }
+
+            .stage {
+                width: 100%;
+                height: 100%;
+                padding: 8px;
+                border-radius: 16px;
+                border-width: 2px;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .header {
+                height: 64px;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                gap: 5px;
+                text-align: left;
+                padding-bottom: 6px;
+            }
+
+            .title {
+                font-size: 13px;
+                line-height: 1.1;
+                max-width: 42%;
+            }
+
+            .audio-btn {
+                height: 26px;
+                min-width: 72px;
+                padding: 0 6px;
+                border-radius: 8px;
+                font-size: 8px;
+                box-shadow: 0 2px 0 #075985;
+            }
+
+            .badge {
+                font-size: 8px;
+                padding: 5px 8px;
+                border-radius: 999px;
+            }
+
+            .content {
+                margin-top: 8px;
+                flex: 1;
+                min-height: 0;
+                padding: 10px;
+                border-radius: 14px;
+                overflow-y: auto;
+                overflow-x: hidden;
+            }
+
+            .content::-webkit-scrollbar {
+                width: 5px;
+            }
+
+            h1 {
+                font-size: 17px;
+                margin-bottom: 10px;
+                text-align: center;
+                line-height: 1.15;
+            }
+
+            ul {
+                padding-left: 18px;
+            }
+
+            li {
+                font-size: 10px;
+                line-height: 1.45;
+                margin-bottom: 8px;
+            }
+
+            .bottom-nav {
+                height: 36px;
+                flex-shrink: 0;
+                margin-top: 8px;
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 6px;
+            }
+
+            .btn,
+            .back-btn {
+                height: 32px;
+                min-height: 32px;
+                padding: 4px 5px;
+                font-size: 8px;
+                border-radius: 8px;
+            }
+
+            .back-btn {
+                box-shadow: 0 3px 0 #1e293b;
+            }
+
+            .btn {
+                box-shadow: 0 3px 0 #075985;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .stage {
+                padding: 6px;
+            }
+
+            .header {
+                height: 52px;
+            }
+
+            .title {
+                font-size: 14px;
+            }
+
+            .badge {
+                font-size: 9px;
+                padding: 4px 10px;
+            }
+
+            h1 {
+                font-size: 15px;
+            }
+
+            li {
+                font-size: 9px;
+                line-height: 1.4;
+            }
+
+            .bottom-nav {
+                height: 34px;
+            }
+
+            .btn,
+            .back-btn {
+                height: 30px;
+                min-height: 30px;
+                font-size: 7.5px;
+                border-radius: 7px;
+                padding: 3px 4px;
+            }
         }
     </style>
 </head>
 
 <body>
     <div class="page">
-        <section class="stage">
-            <div class="header">
-                <div class="title">LABYRINTH OF CHEMICAL TOOLS</div>
-                <div class="badge">REFERENSI</div>
-            </div>
+        <div class="stage-wrap">
+            <section class="stage">
 
-            <div class="content">
-                <h1>Daftar Pustaka / Referensi Aset</h1>
+                <div class="header">
+                    <div class="title">LABYRINTH OF CHEMICAL TOOLS</div>
 
-                <ul>
-                    <li>Panduan Praktikum Kimia Analitik Kualitatif — Pengenalan Alat-Alat di Laboratorium Kimia.</li>
-                    <li>Dokumen Petunjuk Teknis LKIB BTIKP Provinsi Kalimantan Selatan 2026.</li>
-                    <li>Aset visual karakter, ikon, dan latar menggunakan aset resmi Kawan Animasiku minimal 50%.</li>
-                    <li>Logo BTIKP, logo kompetisi, dan bumper opening menggunakan kelengkapan resmi panitia.</li>
-                    <li>Aset tambahan dibuat mandiri untuk mendukung tampilan game edukasi.</li>
-                    <li>Audio dan efek suara digunakan sebagai pendukung pembelajaran interaktif.</li>
-                </ul>
-            </div>
+                    <button id="audioToggleBtn" class="audio-btn" onclick="toggleReferensiAudio(event)" type="button">
+                        🔊 Audio ON
+                    </button>
 
-            <button class="btn back" onclick="window.location.href='petunjuk.html'">← Kembali</button>
-            <button class="btn" onclick="window.location.href='pemahaman.html'">Mulai Materi →</button>
-        </section>
+                    <div class="badge">REFERENSI</div>
+                </div>
+
+                <div class="content">
+                    <h1>Daftar Pustaka / Referensi Aset</h1>
+
+                    <ul>
+                        <li>Panduan Praktikum Kimia Analitik Kualitatif — Pengenalan Alat-Alat di Laboratorium Kimia.
+                        </li>
+                        <li>Dokumen Petunjuk Teknis LKIB BTIKP Provinsi Kalimantan Selatan 2026.</li>
+                        <li>Aset visual karakter, ikon, dan latar menggunakan aset resmi Kawan Animasiku minimal 50%.
+                        </li>
+                        <li>Logo BTIKP, logo kompetisi, dan bumper opening menggunakan kelengkapan resmi panitia.</li>
+                        <li>Aset tambahan dibuat mandiri untuk mendukung tampilan game edukasi.</li>
+                        <li>Audio dan efek suara digunakan sebagai pendukung pembelajaran interaktif.</li>
+                    </ul>
+                </div>
+
+                <div class="bottom-nav">
+                    <button class="back-btn" type="button" onclick="go('dashboard.html')">Dashboard</button>
+                    <button class="btn" type="button" onclick="go('pemahaman.html')">Mulai Materi</button>
+                </div>
+
+            </section>
+        </div>
     </div>
+
+    <script>
+        const referensiAudioState = {
+            enabled:
+                localStorage.getItem("referensiAudioEnabled") === null
+                    ? true
+                    : localStorage.getItem("referensiAudioEnabled") === "true",
+
+            sounds: {
+                bgm: new Audio("../assets/audio/bgm.mp3"),
+                click: new Audio("../assets/audio/click.mp3")
+            }
+        };
+
+        referensiAudioState.sounds.bgm.loop = true;
+        referensiAudioState.sounds.bgm.volume = 0.22;
+        referensiAudioState.sounds.click.volume = 0.65;
+
+        function startReferensiAudio() {
+            if (!referensiAudioState.enabled) return;
+
+            referensiAudioState.sounds.bgm.play().catch(() => { });
+        }
+
+        function stopReferensiAudio() {
+            referensiAudioState.sounds.bgm.pause();
+            referensiAudioState.sounds.bgm.currentTime = 0;
+        }
+
+        function updateReferensiAudioButton() {
+            const btn = document.getElementById("audioToggleBtn");
+            if (!btn) return;
+
+            btn.innerText =
+                referensiAudioState.enabled
+                    ? "🔊 Audio ON"
+                    : "🔇 Audio OFF";
+
+            btn.classList.toggle(
+                "off",
+                !referensiAudioState.enabled
+            );
+        }
+
+        function toggleReferensiAudio(event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+
+            referensiAudioState.enabled =
+                !referensiAudioState.enabled;
+
+            localStorage.setItem(
+                "referensiAudioEnabled",
+                referensiAudioState.enabled
+            );
+
+            if (referensiAudioState.enabled) {
+                startReferensiAudio();
+                referensiAudioState.sounds.click.play().catch(() => { });
+            } else {
+                stopReferensiAudio();
+            }
+
+            updateReferensiAudioButton();
+        }
+        function go(page) {
+            localStorage.setItem("lastPage", page);
+            window.location.href = page;
+        }
+
+        function scaleGame() {
+            const wrapper = document.querySelector(".stage-wrap");
+
+            if (!wrapper) return;
+
+            if (window.innerWidth <= 900) {
+                wrapper.style.transform = "none";
+                return;
+            }
+
+            const scaleX = window.innerWidth / 1280;
+            const scaleY = window.innerHeight / 720;
+            const scale = Math.min(scaleX, scaleY);
+
+            wrapper.style.transform = `scale(${scale})`;
+        }
+
+        window.addEventListener("load", () => {
+            updateReferensiAudioButton();
+
+            document.addEventListener("pointerdown", () => {
+                startReferensiAudio();
+            }, { once: true });
+            localStorage.setItem("lastPage", "referensi.html");
+
+            scaleGame();
+
+            if ("serviceWorker" in navigator) {
+                navigator.serviceWorker
+                    .register("../service-worker.js")
+                    .catch(() => {
+                        console.log("Service Worker belum ditemukan.");
+                    });
+            }
+        });
+
+        window.addEventListener("resize", scaleGame);
+        window.addEventListener("orientationchange", scaleGame);
+    </script>
 </body>
 
 </html>

@@ -3,9 +3,17 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Result Page</title>
+
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#020617">
+    <meta name="background-color" content="#020617">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Labyrinth Chemical Tools">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Labyrinth Chemical Tools">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
     <style>
         * {
@@ -13,22 +21,34 @@
             padding: 0;
             box-sizing: border-box;
             font-family: Poppins, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
+        html,
         body {
-            width: 100vw;
-            height: 100vh;
+            width: 100%;
+            height: 100%;
             overflow: hidden;
             background: #020617;
             color: white;
+            touch-action: manipulation;
+        }
+
+        button {
+            font-family: inherit;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
         }
 
         .page {
             width: 100vw;
             height: 100vh;
+            height: 100dvh;
             display: flex;
             justify-content: center;
             align-items: center;
+            overflow: hidden;
             background:
                 linear-gradient(rgba(2, 6, 23, .82), rgba(2, 6, 23, .95)),
                 url("../assets/images/lab-modern.jpg");
@@ -36,33 +56,42 @@
             background-position: center;
         }
 
+        .stage-wrapper {
+            width: 1280px;
+            height: 720px;
+            transform-origin: center center;
+            flex: 0 0 auto;
+        }
+
         .stage {
             width: 1280px;
             height: 720px;
-            max-width: 100vw;
-            max-height: 100vh;
             background: rgba(15, 23, 42, .95);
             border: 3px solid #22d3ee;
             border-radius: 24px;
             padding: 28px;
-            position: relative;
-            box-shadow: 0 0 40px rgba(34, 211, 238, .25);
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 40px rgba(34, 211, 238, .25);
         }
 
         .header {
-            height: 76px;
+            height: 78px;
+            flex-shrink: 0;
             display: flex;
             justify-content: space-between;
             align-items: center;
             border-bottom: 2px solid rgba(255, 255, 255, .12);
+            padding-bottom: 14px;
         }
 
         .title {
             font-size: 30px;
             font-weight: 900;
             color: #67e8f9;
-            text-shadow: 0 0 14px rgba(103, 232, 249, .7);
+            line-height: 1.15;
+            text-shadow: 0 0 12px rgba(103, 232, 249, .45);
         }
 
         .badge {
@@ -70,46 +99,56 @@
             border-radius: 16px;
             background: linear-gradient(135deg, #0891b2, #16a34a);
             font-weight: 900;
+            white-space: nowrap;
         }
 
         .content {
-            margin-top: 28px;
-            height: 540px;
+            margin-top: 22px;
+            flex: 1;
+            min-height: 0;
             display: grid;
-            grid-template-columns: 380px 1fr;
-            gap: 26px;
+            grid-template-columns: 330px 1fr;
+            gap: 22px;
+            overflow: hidden;
         }
 
         .left,
         .right {
             background: rgba(255, 255, 255, .05);
             border: 1px solid rgba(255, 255, 255, .12);
-            border-radius: 24px;
-            padding: 28px;
+            border-radius: 22px;
+            padding: 22px;
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        .left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right {
+            display: flex;
+            flex-direction: column;
         }
 
         .mentor {
-            width: 210px;
+            width: 155px;
             display: block;
-            margin: 0 auto 22px;
+            margin: 0 auto 18px;
             animation: float 3s infinite ease-in-out;
         }
 
         @keyframes float {
-
-            0%,
-            100% {
-                transform: translateY(0);
-            }
-
             50% {
-                transform: translateY(-12px);
+                transform: translateY(-8px);
             }
         }
 
         .status-title {
             text-align: center;
-            font-size: 30px;
+            font-size: 28px;
             color: #67e8f9;
             margin-bottom: 12px;
         }
@@ -117,173 +156,473 @@
         .status-desc {
             text-align: center;
             color: #cbd5e1;
-            font-size: 18px;
-            line-height: 1.7;
+            font-size: 16px;
+            line-height: 1.6;
         }
 
         .right h1 {
-            font-size: 42px;
+            font-size: 38px;
             color: #67e8f9;
             margin-bottom: 18px;
+            flex-shrink: 0;
+        }
+
+        .result-scroll {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-right: 4px;
+        }
+
+        .result-scroll::-webkit-scrollbar {
+            width: 7px;
+        }
+
+        .result-scroll::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #22c55e, #06b6d4);
+            border-radius: 20px;
         }
 
         .score-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-            margin-bottom: 24px;
+            gap: 16px;
+            margin-bottom: 20px;
         }
 
         .score-card {
-            padding: 22px;
-            border-radius: 20px;
-            background: rgba(15, 23, 42, .8);
+            padding: 20px;
+            border-radius: 18px;
+            background: rgba(15, 23, 42, .85);
             border: 1px solid rgba(255, 255, 255, .1);
             text-align: center;
         }
 
         .score-card h3 {
-            font-size: 18px;
+            font-size: 16px;
             color: #cbd5e1;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .score-card strong {
-            font-size: 42px;
+            font-size: 38px;
             color: #22c55e;
         }
 
         .predicate-box {
-            padding: 24px;
-            border-radius: 22px;
+            padding: 22px;
+            border-radius: 20px;
             background: rgba(34, 211, 238, .1);
             border: 2px solid rgba(34, 211, 238, .35);
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
 
         .predicate-box h2 {
             color: #67e8f9;
             margin-bottom: 10px;
-            font-size: 28px;
+            font-size: 26px;
         }
 
         .predicate-box p {
             color: #e2e8f0;
-            font-size: 20px;
-            line-height: 1.7;
+            font-size: 18px;
+            line-height: 1.6;
         }
 
         .actions {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
+            gap: 10px;
+            margin-bottom: 14px;
         }
 
-        .btn {
+        .btn,
+        .back-btn,
+        .main-btn {
+            width: 100%;
             border: none;
-            padding: 17px;
-            border-radius: 16px;
-            font-size: 17px;
+            padding: 10px 12px;
+            border-radius: 13px;
+            font-size: 13px;
             font-weight: 900;
             cursor: pointer;
             color: white;
+            height: 44px;
+            min-height: 44px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
             background: linear-gradient(135deg, #22c55e, #06b6d4);
-            transition: .2s;
+            box-shadow: 0 4px 0 #075985;
         }
 
-        .btn:hover {
-            transform: translateY(-4px);
-        }
-
-        .btn.secondary {
+        .btn.secondary,
+        .back-btn {
             background: #334155;
+            box-shadow: 0 4px 0 #1e293b;
         }
 
         .btn.warning {
             background: linear-gradient(135deg, #f97316, #ef4444);
+            box-shadow: 0 4px 0 #7f1d1d;
+        }
+
+        .btn:active,
+        .back-btn:active,
+        .main-btn:active {
+            transform: scale(.97);
+            box-shadow: none;
         }
 
         .note {
-            margin-top: 20px;
-            padding: 18px;
-            border-radius: 18px;
+            padding: 14px;
+            border-radius: 16px;
             background: rgba(255, 255, 255, .05);
             color: #cbd5e1;
-            line-height: 1.7;
-            font-size: 17px;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .bottom-nav {
+            height: 48px;
+            flex-shrink: 0;
+            margin-top: 14px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        @media (max-width: 900px) {
+
+            html,
+            body {
+                width: 100%;
+                height: 100%;
+                overflow: hidden;
+            }
+
+            .page {
+                width: 100vw;
+                height: 100vh;
+                height: 100dvh;
+                padding: 6px;
+                align-items: center;
+                overflow: hidden;
+            }
+
+            .stage-wrapper {
+                width: 100%;
+                height: 100%;
+                max-width: 430px;
+                transform: none !important;
+                margin: 0 auto;
+            }
+
+            .stage {
+                width: 100%;
+                height: 100%;
+                padding: 8px;
+                border-radius: 16px;
+                border-width: 2px;
+                overflow: hidden;
+            }
+
+            .header {
+                height: 58px;
+                flex-shrink: 0;
+                flex-direction: column;
+                justify-content: center;
+                gap: 5px;
+                text-align: center;
+                padding-bottom: 6px;
+            }
+
+            .title {
+                font-size: 16px;
+                line-height: 1.1;
+            }
+
+            .badge {
+                font-size: 10px;
+                padding: 5px 12px;
+                border-radius: 999px;
+            }
+
+            .content {
+                margin-top: 8px;
+                flex: 1;
+                min-height: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                overflow: hidden;
+            }
+
+            .left {
+                height: 145px;
+                flex-shrink: 0;
+                padding: 10px;
+                border-radius: 14px;
+            }
+
+            .right {
+                flex: 1;
+                min-height: 0;
+                padding: 10px;
+                border-radius: 14px;
+            }
+
+            .mentor {
+                width: 54px;
+                margin-bottom: 5px;
+            }
+
+            .status-title {
+                font-size: 15px;
+                margin-bottom: 4px;
+                line-height: 1.1;
+            }
+
+            .status-desc {
+                font-size: 9px;
+                line-height: 1.25;
+            }
+
+            .right h1 {
+                font-size: 17px;
+                text-align: center;
+                margin-bottom: 8px;
+                line-height: 1.1;
+            }
+
+            .result-scroll {
+                padding-right: 3px;
+            }
+
+            .score-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 6px;
+                margin-bottom: 8px;
+            }
+
+            .score-card {
+                padding: 7px 4px;
+                border-radius: 10px;
+            }
+
+            .score-card h3 {
+                font-size: 8px;
+                line-height: 1.1;
+                margin-bottom: 3px;
+            }
+
+            .score-card strong {
+                font-size: 16px;
+            }
+
+            .predicate-box {
+                padding: 9px;
+                border-radius: 11px;
+                margin-bottom: 8px;
+            }
+
+            .predicate-box h2 {
+                font-size: 12px;
+                margin-bottom: 4px;
+                line-height: 1.15;
+            }
+
+            .predicate-box p {
+                font-size: 9px;
+                line-height: 1.3;
+            }
+
+            .actions {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 5px;
+                margin-bottom: 8px;
+            }
+
+            .btn,
+            .back-btn,
+            .main-btn {
+                height: 32px;
+                min-height: 32px;
+                padding: 4px 5px;
+                font-size: 8px;
+                border-radius: 8px;
+                box-shadow: 0 3px 0 #075985;
+            }
+
+            .btn.secondary,
+            .back-btn {
+                box-shadow: 0 3px 0 #1e293b;
+            }
+
+            .btn.warning {
+                box-shadow: 0 3px 0 #7f1d1d;
+            }
+
+            .note {
+                padding: 8px;
+                border-radius: 10px;
+                font-size: 9px;
+                line-height: 1.25;
+            }
+
+            .bottom-nav {
+                height: 36px;
+                flex-shrink: 0;
+                margin-top: 8px;
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 6px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .stage {
+                padding: 6px;
+            }
+
+            .header {
+                height: 52px;
+            }
+
+            .title {
+                font-size: 14px;
+            }
+
+            .badge {
+                font-size: 9px;
+                padding: 4px 10px;
+            }
+
+            .left {
+                height: 132px;
+            }
+
+            .mentor {
+                width: 46px;
+            }
+
+            .status-title {
+                font-size: 13px;
+            }
+
+            .status-desc {
+                font-size: 8px;
+            }
+
+            .right h1 {
+                font-size: 15px;
+            }
+
+            .score-card h3 {
+                font-size: 7px;
+            }
+
+            .score-card strong {
+                font-size: 14px;
+            }
+
+            .predicate-box h2 {
+                font-size: 11px;
+            }
+
+            .predicate-box p,
+            .note {
+                font-size: 8px;
+            }
+
+            .btn,
+            .back-btn,
+            .main-btn {
+                height: 30px;
+                min-height: 30px;
+                font-size: 7.5px;
+                border-radius: 7px;
+                padding: 3px 4px;
+            }
+
+            .bottom-nav {
+                height: 34px;
+            }
         }
     </style>
 </head>
 
 <body>
     <main class="page">
-        <section class="stage">
-            <header class="header">
-                <div class="title">LABYRINTH OF CHEMICAL TOOLS</div>
-                <div class="badge">RESULT PAGE</div>
-            </header>
+        <div class="stage-wrapper">
+            <section class="stage">
+                <header class="header">
+                    <div class="title">LABYRINTH OF CHEMICAL TOOLS</div>
+                    <div class="badge">RESULT PAGE</div>
+                </header>
 
-            <section class="content">
-                <aside class="left">
-                    <img class="mentor" src="../assets/images/profesor-kimia.png" alt="Profesor Kimia">
+                <section class="content">
+                    <aside class="left">
+                        <img class="mentor" src="../assets/images/profesor-kimia.png" alt="Profesor Kimia">
+                        <h2 id="statusTitle" class="status-title"></h2>
+                        <p id="statusDesc" class="status-desc"></p>
+                    </aside>
 
-                    <h2 id="statusTitle" class="status-title"></h2>
+                    <section class="right">
+                        <h1>Ringkasan Hasil</h1>
 
-                    <p id="statusDesc" class="status-desc"></p>
-                </aside>
+                        <div class="result-scroll">
+                            <div class="score-grid">
+                                <div class="score-card">
+                                    <h3>Skor Game</h3>
+                                    <strong id="gameScore">0</strong>
+                                </div>
 
-                <section class="right">
-                    <h1>Ringkasan Hasil</h1>
+                                <div class="score-card">
+                                    <h3>Nilai Evaluasi</h3>
+                                    <strong id="evalScore">0</strong>
+                                </div>
 
-                    <div class="score-grid">
-                        <div class="score-card">
-                            <h3>Skor Game</h3>
-                            <strong id="gameScore">0</strong>
+                                <div class="score-card">
+                                    <h3>Total Skor</h3>
+                                    <strong id="totalScore">0</strong>
+                                </div>
+                            </div>
+
+                            <div class="predicate-box">
+                                <h2>Predikat: <span id="predicate"></span></h2>
+                                <p id="predicateText"></p>
+                            </div>
+
+                            <div class="actions">
+                                <button id="certificateBtn" class="btn" onclick="goCertificate()">Sertifikat</button>
+                                <button class="btn secondary" onclick="goLeaderboard()">Leaderboard</button>
+                                <button class="btn warning" onclick="restartGame()">Ulang</button>
+                            </div>
+
+                            <div class="note">
+                                Catatan: Sertifikat digital hanya terbuka jika nilai evaluasi minimal 75.
+                                Jika belum memenuhi, pelajari kembali materi dan ulangi evaluasi.
+                            </div>
                         </div>
-
-                        <div class="score-card">
-                            <h3>Nilai Evaluasi</h3>
-                            <strong id="evalScore">0</strong>
-                        </div>
-
-                        <div class="score-card">
-                            <h3>Total Skor</h3>
-                            <strong id="totalScore">0</strong>
-                        </div>
-                    </div>
-
-                    <div class="predicate-box">
-                        <h2>Predikat: <span id="predicate"></span></h2>
-                        <p id="predicateText"></p>
-                    </div>
-
-                    <div class="actions">
-                        <button id="certificateBtn" class="btn" onclick="goCertificate()">
-                            🏆 Sertifikat
-                        </button>
-
-                        <button class="btn secondary" onclick="window.location.href='leaderboard.html'">
-                            📊 Leaderboard
-                        </button>
-
-                        <button class="btn warning" onclick="restartGame()">
-                            🔁 Ulang Game
-                        </button>
-                    </div>
-
-                    <div class="note">
-                        Catatan: Sertifikat digital hanya terbuka jika nilai evaluasi minimal 75.
-                        Jika belum memenuhi, pelajari kembali materi dan ulangi evaluasi.
-                    </div>
+                    </section>
                 </section>
+
+                <div class="bottom-nav">
+                    <button class="back-btn" onclick="window.location.href='dashboard.html'">Dashboard</button>
+                    <button class="main-btn" onclick="window.location.href='materi.html'">Pelajari Lagi</button>
+                </div>
             </section>
-        </section>
+        </div>
     </main>
 
     <script>
         const gameScore = Number(localStorage.getItem("labQuestScore") || 0);
         const evalScore = Number(localStorage.getItem("evaluasiScore") || 0);
-        const totalScore = Number(localStorage.getItem("totalScore") || (gameScore + evalScore));
+        const totalScore = gameScore + evalScore;
+
+        localStorage.setItem("totalScore", totalScore);
 
         document.getElementById("gameScore").innerText = gameScore;
         document.getElementById("evalScore").innerText = evalScore;
@@ -299,17 +638,29 @@
             predicateText = "Luar biasa! Kamu menguasai nama, fungsi, spesifikasi, dan penggunaan alat laboratorium dengan sangat baik.";
             statusTitle = "🏆 Misi Sempurna";
             statusDesc = "Kamu berhasil menyelesaikan game dan evaluasi dengan hasil sangat baik.";
+            localStorage.setItem("evaluasiPassed", "true");
+            localStorage.setItem("sertifikatUnlocked", "true");
         } else if (evalScore >= 80) {
             predicate = "Lab Assistant";
             predicateText = "Bagus! Kamu sudah memahami sebagian besar alat laboratorium dan siap mengikuti praktikum.";
             statusTitle = "🎉 Misi Berhasil";
             statusDesc = "Kamu berhasil menyelesaikan game dan evaluasi dengan baik.";
+            localStorage.setItem("evaluasiPassed", "true");
+            localStorage.setItem("sertifikatUnlocked", "true");
         } else if (evalScore >= 75) {
             predicate = "Junior Chemist";
             predicateText = "Kamu sudah memenuhi standar minimal pemahaman materi dan berhak mendapatkan sertifikat.";
             statusTitle = "✅ Lulus";
             statusDesc = "Kamu berhasil membuka sertifikat digital.";
+            localStorage.setItem("evaluasiPassed", "true");
+            localStorage.setItem("sertifikatUnlocked", "true");
+        } else {
+            localStorage.setItem("evaluasiPassed", "false");
+            localStorage.setItem("sertifikatUnlocked", "false");
         }
+
+        localStorage.setItem("resultPredicate", predicate);
+        localStorage.setItem("resultStatus", statusTitle);
 
         document.getElementById("predicate").innerText = predicate;
         document.getElementById("predicateText").innerText = predicateText;
@@ -320,9 +671,23 @@
             if (evalScore >= 75) {
                 window.location.href = "sertifikat.html";
             } else {
-                alert("Sertifikat belum terbuka. Nilai evaluasi minimal 75.");
+                alert("🔒 Sertifikat belum terbuka. Nilai evaluasi minimal 75.");
                 window.location.href = "materi.html";
             }
+        }
+
+        function goLeaderboard() {
+            const password = prompt("🔒 Leaderboard Guru\n\nMasukkan kata sandi guru:");
+
+            if (password === null) return;
+
+            if (password !== "guru123") {
+                alert("❌ Kata sandi salah!");
+                return;
+            }
+
+            localStorage.setItem("teacherModeAccess", "true");
+            window.location.href = "leaderboard.html";
         }
 
         function restartGame() {
@@ -330,9 +695,45 @@
                 localStorage.removeItem("labQuestScore");
                 localStorage.removeItem("evaluasiScore");
                 localStorage.removeItem("totalScore");
+                localStorage.removeItem("evaluasiPassed");
+                localStorage.removeItem("sertifikatUnlocked");
+                localStorage.removeItem("resultPredicate");
+                localStorage.removeItem("resultStatus");
+
                 window.location.href = "mission-start.html";
             }
         }
+
+        function scaleGame() {
+            const wrapper = document.querySelector(".stage-wrapper");
+            if (!wrapper) return;
+
+            if (window.innerWidth <= 900) {
+                wrapper.style.transform = "none";
+                return;
+            }
+
+            const scaleX = window.innerWidth / 1280;
+            const scaleY = window.innerHeight / 720;
+            const scale = Math.min(scaleX, scaleY);
+
+            wrapper.style.transform = `scale(${scale})`;
+        }
+
+        window.addEventListener("load", () => {
+            scaleGame();
+
+            if ("serviceWorker" in navigator) {
+                navigator.serviceWorker
+                    .register("../service-worker.js")
+                    .catch(() => {
+                        console.log("Service Worker belum ditemukan.");
+                    });
+            }
+        });
+
+        window.addEventListener("resize", scaleGame);
+        window.addEventListener("orientationchange", scaleGame);
     </script>
 </body>
 

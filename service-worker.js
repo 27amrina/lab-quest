@@ -1,8 +1,9 @@
-const CACHE_NAME = "labyrinth-chemical-tools-v1";
+const CACHE_NAME = "labyrinth-chemical-tools-v5";
 
 const FILES_TO_CACHE = [
     "./",
     "./index.html",
+    "./home.html",
     "./manifest.json",
 
     "./pages/story.html",
@@ -22,14 +23,24 @@ const FILES_TO_CACHE = [
     "./pages/dashboard.html",
     "./pages/result-page.html",
     "./pages/tentang-aplikasi.html",
+    "./pages/teacher-mode.html",
 
     "./js/tools-data.js",
     "./js/level-config.js",
     "./js/maze-engine.js",
+    "./js/progress-system.js",
+    "./js/audio-system.js",
+    "./js/transition.js",
 
     "./css/maze.css",
-    "./bumper.html",
+
     "./assets/video/Opening Lomba.mp4",
+
+    "./assets/audio/click.mp3",
+    "./assets/audio/correct.mp3",
+    "./assets/audio/wrong.mp3",
+    "./assets/audio/reward.mp3",
+    "./assets/audio/win.mp3",
 
     "./assets/images/logo-btikp.png",
     "./assets/images/logo-sekolah.png",
@@ -75,31 +86,74 @@ const FILES_TO_CACHE = [
 ];
 
 self.addEventListener("install", event => {
+    self.skipWaiting();
+
     event.waitUntil(
         caches.open(CACHE_NAME)
-            .then(cache => cache.addAll(FILES_TO_CACHE))
+            .then(cache => {
+                return Promise.all(
+                    FILES_TO_CACHE.map(file => {
+                        return cache.add(file).catch(error => {
+                            console.warn("Gagal cache:", file, error);
+                        });
+                    })
+                );
+            })
     );
 });
 
 self.addEventListener("activate", event => {
     event.waitUntil(
-        caches.keys().then(keys => {
-            return Promise.all(
-                keys.map(key => {
-                    if (key !== CACHE_NAME) {
-                        return caches.delete(key);
-                    }
-                })
-            );
-        })
+        caches.keys()
+            .then(keys => {
+                return Promise.all(
+                    keys.map(key => caches.delete(key))
+                );
+            })
+            .then(() => self.clients.claim())
     );
 });
 
 self.addEventListener("fetch", event => {
+    if (event.request.method !== "GET") return;
+
+    const requestUrl = new URL(event.request.url);
+
+    if (requestUrl.protocol !== "http:" && requestUrl.protocol !== "https:") {
+        return;
+    }
+
+    if (event.request.mode === "navigate") {
+        event.respondWith(
+            fetch(event.request)
+                .then(response => {
+                    const clone = response.clone();
+
+                    caches.open(CACHE_NAME).then(cache => {
+                        cache.put(event.request, clone);
+                    });
+
+                    return response;
+                })
+                .catch(() => {
+                    return caches.match(event.request)
+                        .then(cached => cached || caches.match("./index.html"));
+                })
+        );
+        return;
+    }
+
     event.respondWith(
-        caches.match(event.request)
+        fetch(event.request)
             .then(response => {
-                return response || fetch(event.request);
+                const clone = response.clone();
+
+                caches.open(CACHE_NAME).then(cache => {
+                    cache.put(event.request, clone);
+                });
+
+                return response;
             })
+            .catch(() => caches.match(event.request))
     );
 });

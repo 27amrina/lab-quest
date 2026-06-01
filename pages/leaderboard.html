@@ -3,178 +3,745 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
     <title>Leaderboard</title>
+
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#020617">
+    <meta name="background-color" content="#020617">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Labyrinth Chemical Tools">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Labyrinth Chemical Tools">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Poppins, Arial, sans-serif
+            font-family: Poppins, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
+        html,
         body {
-            width: 100vw;
-            height: 100vh;
+            width: 100%;
+            height: 100%;
             overflow: hidden;
             background: #020617;
-            color: white
+            color: white;
+            touch-action: manipulation;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+        button {
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
         }
 
         .page {
             width: 100vw;
             height: 100vh;
+            height: 100dvh;
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #020617
+            overflow: hidden;
+            background:
+                linear-gradient(rgba(2, 6, 23, .85), rgba(2, 6, 23, .96)),
+                url("../assets/images/lab-modern.jpg");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .stage-wrapper {
+            width: 1280px;
+            height: 720px;
+            transform-origin: center center;
+            flex: 0 0 auto;
         }
 
         .stage {
             width: 1280px;
             height: 720px;
-            background: #0f172a;
+            background: rgba(15, 23, 42, .95);
             border: 3px solid #22d3ee;
             border-radius: 24px;
             padding: 28px;
-            position: relative
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 40px rgba(34, 211, 238, .25);
         }
 
         .header {
-            height: 70px;
+            height: 78px;
+            flex-shrink: 0;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid rgba(255, 255, 255, .12)
+            border-bottom: 2px solid rgba(255, 255, 255, .12);
+            padding-bottom: 14px;
+            gap: 18px;
         }
 
         .title {
             font-size: 30px;
             font-weight: 900;
-            color: #67e8f9
+            color: #67e8f9;
+            line-height: 1.15;
+            text-shadow: 0 0 12px rgba(103, 232, 249, .45);
         }
 
         .badge {
             padding: 12px 22px;
             border-radius: 16px;
             background: linear-gradient(135deg, #0891b2, #16a34a);
-            font-weight: 900
+            font-weight: 900;
+            white-space: nowrap;
         }
 
         .content {
-            margin-top: 26px;
-            height: 540px;
+            margin-top: 22px;
+            flex: 1;
+            min-height: 0;
             display: grid;
             grid-template-columns: 360px 1fr;
-            gap: 24px
+            gap: 22px;
+            overflow: hidden;
         }
 
         .panel {
             background: rgba(255, 255, 255, .05);
             border: 1px solid rgba(255, 255, 255, .12);
             border-radius: 22px;
-            padding: 24px
+            padding: 22px;
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        .panel-left,
+        .panel-right {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
         }
 
         .panel h2 {
             color: #67e8f9;
-            margin-bottom: 18px
+            margin-bottom: 16px;
+            font-size: 26px;
+            flex-shrink: 0;
+        }
+
+        .info-box {
+            padding: 14px;
+            border-radius: 16px;
+            background: rgba(15, 23, 42, .85);
+            color: #cbd5e1;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 14px;
+            flex-shrink: 0;
         }
 
         input {
             width: 100%;
-            padding: 16px;
-            border-radius: 14px;
-            border: 2px solid #22d3ee;
+            height: 44px;
+            padding: 0 14px;
+            border-radius: 13px;
+            border: 2px solid rgba(34, 211, 238, .65);
             background: #020617;
             color: white;
-            font-size: 18px;
-            margin-bottom: 14px
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            outline: none;
+            flex-shrink: 0;
         }
 
-        .btn {
+        input:focus {
+            border-color: #67e8f9;
+            box-shadow: 0 0 18px rgba(34, 211, 238, .28);
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-shrink: 0;
+        }
+
+        .stat {
+            padding: 12px;
+            border-radius: 15px;
+            background: rgba(15, 23, 42, .85);
+            border: 1px solid rgba(255, 255, 255, .1);
+            text-align: center;
+        }
+
+        .stat span {
+            display: block;
+            font-size: 13px;
+            color: #cbd5e1;
+            margin-bottom: 6px;
+        }
+
+        .stat strong {
+            font-size: 26px;
+            color: #22c55e;
+        }
+
+        #leaderboardBox {
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .table-wrap {
             width: 100%;
-            border: none;
-            padding: 16px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, #22c55e, #06b6d4);
-            color: white;
-            font-size: 18px;
-            font-weight: 900;
-            cursor: pointer;
-            margin-bottom: 12px
+            height: 100%;
+            overflow: auto;
+            border-radius: 16px;
         }
 
-        .btn.secondary {
-            background: #334155
+        .table-wrap::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        .table-wrap::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #22c55e, #06b6d4);
+            border-radius: 20px;
         }
 
         table {
             width: 100%;
+            min-width: 720px;
             border-collapse: collapse;
-            font-size: 19px
+            font-size: 16px;
         }
 
         th,
         td {
-            padding: 16px;
+            padding: 14px;
             text-align: left;
-            border-bottom: 1px solid rgba(255, 255, 255, .12)
+            border-bottom: 1px solid rgba(255, 255, 255, .12);
+            color: #e2e8f0;
         }
 
         th {
-            color: #67e8f9
+            color: #67e8f9;
+            font-weight: 900;
+            position: sticky;
+            top: 0;
+            background: rgba(15, 23, 42, .98);
+            z-index: 2;
         }
 
         .rank {
             font-weight: 900;
-            color: #22c55e
+            color: #22c55e;
         }
 
         .empty {
-            text-align: center;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             color: #cbd5e1;
             font-size: 22px;
-            margin-top: 120px
+            text-align: center;
+        }
+
+        .button-area {
+            margin-top: 10px;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            flex-shrink: 0;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, .1);
+        }
+
+        .btn {
+            width: 100%;
+            height: 44px;
+            min-height: 44px;
+            border: none;
+            padding: 10px 12px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #22c55e, #06b6d4);
+            color: white;
+            font-size: 13px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #075985;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .btn.secondary {
+            background: #334155;
+            box-shadow: 0 4px 0 #1e293b;
+        }
+
+        .btn.danger {
+            background: linear-gradient(135deg, #f97316, #ef4444);
+            box-shadow: 0 4px 0 #7f1d1d;
+        }
+
+        .btn:active {
+            transform: scale(.97);
+            box-shadow: none;
+        }
+
+        .access-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background:
+                linear-gradient(rgba(2, 6, 23, .9), rgba(2, 6, 23, .97)),
+                url("../assets/images/lab-modern.jpg");
+            background-size: cover;
+            background-position: center;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .access-box {
+            width: 440px;
+            max-width: 100%;
+            padding: 30px;
+            border-radius: 24px;
+            background: rgba(15, 23, 42, .96);
+            border: 3px solid #22d3ee;
+            box-shadow: 0 0 40px rgba(34, 211, 238, .3);
+            text-align: center;
+        }
+
+        .access-box h2 {
+            color: #67e8f9;
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .access-box p {
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .error-text {
+            min-height: 24px;
+            color: #f87171;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 900px) {
+
+            html,
+            body {
+                width: 100%;
+                height: 100%;
+                overflow: hidden;
+            }
+
+            .page {
+                width: 100vw;
+                height: 100vh;
+                height: 100dvh;
+                padding: 6px;
+                align-items: center;
+                overflow: hidden;
+            }
+
+            .stage-wrapper {
+                width: 100%;
+                height: 100%;
+                max-width: 430px;
+                transform: none !important;
+                margin: 0 auto;
+            }
+
+            .stage {
+                width: 100%;
+                height: 100%;
+                padding: 8px;
+                border-radius: 16px;
+                border-width: 2px;
+                overflow: hidden;
+            }
+
+            .header {
+                height: 58px;
+                flex-shrink: 0;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 5px;
+                text-align: center;
+                padding-bottom: 6px;
+            }
+
+            .title {
+                font-size: 16px;
+                line-height: 1.1;
+            }
+
+            .badge {
+                font-size: 10px;
+                padding: 5px 12px;
+                border-radius: 999px;
+            }
+
+            .content {
+                margin-top: 8px;
+                flex: 1;
+                min-height: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                overflow: hidden;
+            }
+
+            .panel {
+                padding: 10px;
+                border-radius: 14px;
+            }
+
+            .panel-left {
+                height: 115px;
+                flex-shrink: 0;
+            }
+
+            .panel-right {
+                flex: 1;
+                min-height: 0;
+            }
+
+            .panel h2 {
+                font-size: 16px;
+                text-align: center;
+                margin-bottom: 8px;
+                line-height: 1.1;
+            }
+
+            .info-box {
+                display: none;
+            }
+
+            input {
+                height: 32px;
+                min-height: 32px;
+                font-size: 9px;
+                border-radius: 8px;
+                padding: 0 8px;
+                margin-bottom: 0;
+            }
+
+            .summary {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 6px;
+                margin-bottom: 8px;
+            }
+
+            .stat {
+                padding: 7px;
+                border-radius: 10px;
+            }
+
+            .stat span {
+                font-size: 8px;
+                line-height: 1.1;
+                margin-bottom: 3px;
+            }
+
+            .stat strong {
+                font-size: 16px;
+            }
+
+            .table-wrap {
+                height: 100%;
+                overflow: auto;
+            }
+
+            .table-wrap::-webkit-scrollbar {
+                width: 6px;
+                height: 6px;
+            }
+
+            table {
+                min-width: 560px;
+                font-size: 10px;
+            }
+
+            th,
+            td {
+                padding: 7px;
+            }
+
+            .empty {
+                font-size: 13px;
+            }
+
+            .button-area {
+                margin-top: 8px;
+                padding-top: 8px;
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 6px;
+            }
+
+            .button-area .btn:last-child {
+                grid-column: span 2;
+            }
+
+            .btn {
+                height: 32px;
+                min-height: 32px;
+                padding: 4px 5px;
+                font-size: 8px;
+                border-radius: 8px;
+                box-shadow: 0 3px 0 #075985;
+            }
+
+            .btn.secondary {
+                box-shadow: 0 3px 0 #1e293b;
+            }
+
+            .btn.danger {
+                box-shadow: 0 3px 0 #7f1d1d;
+            }
+
+            .access-screen {
+                padding: 12px;
+            }
+
+            .access-box {
+                width: 100%;
+                max-width: 430px;
+                padding: 20px;
+                border-radius: 18px;
+                border-width: 2px;
+            }
+
+            .access-box h2 {
+                font-size: 22px;
+            }
+
+            .access-box p {
+                font-size: 13px;
+            }
+
+            .access-box input {
+                height: 42px;
+                font-size: 14px;
+                margin-bottom: 10px;
+            }
+
+            .access-box .btn {
+                height: 34px;
+                min-height: 34px;
+                font-size: 9px;
+                margin-bottom: 8px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .stage {
+                padding: 6px;
+            }
+
+            .header {
+                height: 52px;
+            }
+
+            .title {
+                font-size: 14px;
+            }
+
+            .badge {
+                font-size: 9px;
+                padding: 4px 10px;
+            }
+
+            .panel-left {
+                height: 105px;
+            }
+
+            .panel h2 {
+                font-size: 14px;
+            }
+
+            .btn {
+                height: 30px;
+                min-height: 30px;
+                font-size: 7.5px;
+                border-radius: 7px;
+            }
+
+            table {
+                min-width: 520px;
+                font-size: 9.5px;
+            }
+
+            th,
+            td {
+                padding: 6px;
+            }
         }
     </style>
 </head>
 
 <body>
+    <div id="accessScreen" class="access-screen">
+        <div class="access-box">
+            <h2>🔒 Leaderboard Guru</h2>
+            <p>Masukkan PIN guru untuk membuka ranking siswa.</p>
+
+            <input id="passwordInput" type="password" placeholder="PIN Guru">
+
+            <div id="errorText" class="error-text"></div>
+
+            <button class="btn" onclick="checkPassword()">Masuk</button>
+            <button class="btn secondary" onclick="window.location.href='dashboard.html'">Dashboard</button>
+        </div>
+    </div>
+
     <div class="page">
-        <section class="stage">
-            <div class="header">
-                <div class="title">LABYRINTH OF CHEMICAL TOOLS</div>
-                <div class="badge">LEADERBOARD</div>
-            </div>
-
-            <div class="content">
-                <div class="panel">
-                    <h2>Input Skor</h2>
-                    <input id="studentName" placeholder="Nama siswa">
-                    <button class="btn" onclick="saveScore()">Simpan Skor</button>
-                    <button class="btn secondary" onclick="clearLeaderboard()">Reset Leaderboard</button>
-                    <button class="btn secondary" onclick="window.location.href='sertifikat.html'">← Sertifikat</button>
-                    <button class="btn secondary" onclick="window.location.href='../index.html'">Home</button>
+        <div class="stage-wrapper">
+            <section class="stage">
+                <div class="header">
+                    <div class="title">LABYRINTH OF CHEMICAL TOOLS</div>
+                    <div class="badge">LEADERBOARD</div>
                 </div>
 
-                <div class="panel">
-                    <h2>Ranking Siswa</h2>
-                    <div id="leaderboardBox"></div>
+                <div class="content">
+                    <div class="panel panel-left">
+                        <h2>Input Skor</h2>
+
+                        <div class="info-box">
+                            Data leaderboard tersimpan di <b>LocalStorage</b>.
+                            Isi nama siswa, lalu simpan skor dari hasil evaluasi dan game.
+                        </div>
+
+                        <input id="studentName" placeholder="Nama siswa">
+                    </div>
+
+                    <div class="panel panel-right">
+                        <h2>Ranking Siswa</h2>
+
+                        <div class="summary">
+                            <div class="stat">
+                                <span>Total</span>
+                                <strong id="totalStudents">0</strong>
+                            </div>
+
+                            <div class="stat">
+                                <span>Tertinggi</span>
+                                <strong id="highestScore">0</strong>
+                            </div>
+
+                            <div class="stat">
+                                <span>Rata-rata</span>
+                                <strong id="averageScore">0</strong>
+                            </div>
+                        </div>
+
+                        <div id="leaderboardBox"></div>
+
+                        <div class="button-area">
+                            <button class="btn" onclick="saveScore()">Simpan</button>
+                            <button class="btn secondary" onclick="exportCSV()">CSV</button>
+                            <button class="btn danger" onclick="clearLeaderboard()">Reset</button>
+                            <button class="btn secondary" onclick="logoutTeacher()">Keluar</button>
+                            <button class="btn secondary"
+                                onclick="window.location.href='dashboard.html'">Dashboard</button>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        </div>
     </div>
 
     <script>
+        const TEACHER_PASSWORD = "guru123";
+
         const totalScore = Number(localStorage.getItem("totalScore") || 0);
+        const evalScore = Number(localStorage.getItem("evaluasiScore") || 0);
         const savedName = localStorage.getItem("studentName") || "";
 
         document.getElementById("studentName").value = savedName;
 
+        function checkAccess() {
+            const access = localStorage.getItem("teacherModeAccess");
+
+            if (access === "true") {
+                document.getElementById("accessScreen").style.display = "none";
+                renderLeaderboard();
+            } else {
+                document.getElementById("accessScreen").style.display = "flex";
+                setTimeout(() => {
+                    document.getElementById("passwordInput").focus();
+                }, 100);
+            }
+        }
+
+        function checkPassword() {
+            const input = document.getElementById("passwordInput").value.trim();
+            const errorText = document.getElementById("errorText");
+
+            if (input !== TEACHER_PASSWORD) {
+                errorText.innerText = "❌ PIN salah!";
+                localStorage.setItem("teacherModeAccess", "false");
+                return;
+            }
+
+            localStorage.setItem("teacherModeAccess", "true");
+            localStorage.setItem("teacherLoginTime", new Date().toLocaleString("id-ID"));
+
+            document.getElementById("accessScreen").style.display = "none";
+            renderLeaderboard();
+        }
+
+        document.getElementById("passwordInput").addEventListener("keydown", function (e) {
+            if (e.key === "Enter") {
+                checkPassword();
+            }
+        });
+
+        function logoutTeacher() {
+            localStorage.removeItem("teacherModeAccess");
+            localStorage.removeItem("teacherLoginTime");
+            window.location.href = "dashboard.html";
+        }
+
         function getLeaderboard() {
             return JSON.parse(localStorage.getItem("leaderboard") || "[]");
+        }
+
+        function saveLeaderboard(data) {
+            localStorage.setItem("leaderboard", JSON.stringify(data));
+        }
+
+        function getPredicate(score) {
+            if (score >= 500) return "Lab Master";
+            if (score >= 350) return "Lab Assistant";
+            if (score >= 200) return "Junior Chemist";
+            return "Pemula Lab";
         }
 
         function saveScore() {
@@ -185,19 +752,37 @@
                 return;
             }
 
+            if (totalScore <= 0) {
+                alert("Skor belum tersedia. Selesaikan evaluasi atau simpan sertifikat terlebih dahulu.");
+                return;
+            }
+
             const data = getLeaderboard();
 
-            data.push({
+            const newData = {
                 name: name,
                 score: totalScore,
+                evalScore: evalScore,
+                predicate: getPredicate(totalScore),
                 date: new Date().toLocaleDateString("id-ID")
-            });
+            };
 
-            data.sort((a, b) => b.score - a.score);
+            const existingIndex = data.findIndex(
+                item => item.name.toLowerCase() === name.toLowerCase()
+            );
+
+            if (existingIndex >= 0) {
+                data[existingIndex] = newData;
+            } else {
+                data.push(newData);
+            }
+
+            data.sort((a, b) => Number(b.score) - Number(a.score));
 
             localStorage.setItem("studentName", name);
-            localStorage.setItem("leaderboard", JSON.stringify(data));
+            saveLeaderboard(data);
 
+            alert("✅ Skor berhasil disimpan / diperbarui.");
             renderLeaderboard();
         }
 
@@ -205,47 +790,129 @@
             const data = getLeaderboard();
             const box = document.getElementById("leaderboardBox");
 
+            document.getElementById("totalStudents").innerText = data.length;
+
             if (data.length === 0) {
+                document.getElementById("highestScore").innerText = 0;
+                document.getElementById("averageScore").innerText = 0;
                 box.innerHTML = `<div class="empty">Belum ada data ranking.</div>`;
                 return;
             }
 
+            const highest = Math.max(...data.map(item => Number(item.score) || 0));
+            const average = Math.round(
+                data.reduce((sum, item) => sum + (Number(item.score) || 0), 0) / data.length
+            );
+
+            document.getElementById("highestScore").innerText = highest;
+            document.getElementById("averageScore").innerText = average;
+
             let html = `
-      <table>
-        <thead>
-          <tr>
-            <th>Rank</th>
-            <th>Nama</th>
-            <th>Skor</th>
-            <th>Tanggal</th>
-          </tr>
-        </thead>
-        <tbody>
-    `;
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Nama</th>
+                                <th>Total</th>
+                                <th>Evaluasi</th>
+                                <th>Predikat</th>
+                                <th>Tanggal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
 
             data.forEach((item, index) => {
                 html += `
-        <tr>
-          <td class="rank">#${index + 1}</td>
-          <td>${item.name}</td>
-          <td>${item.score}</td>
-          <td>${item.date}</td>
-        </tr>
-      `;
+                    <tr>
+                        <td class="rank">#${index + 1}</td>
+                        <td>${item.name || "-"}</td>
+                        <td>${item.score || 0}</td>
+                        <td>${item.evalScore || 0}</td>
+                        <td>${item.predicate || getPredicate(Number(item.score) || 0)}</td>
+                        <td>${item.date || "-"}</td>
+                    </tr>
+                `;
             });
 
-            html += `</tbody></table>`;
+            html += `
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
             box.innerHTML = html;
         }
 
         function clearLeaderboard() {
-            if (confirm("Yakin ingin menghapus leaderboard?")) {
+            if (confirm("Yakin ingin menghapus semua data leaderboard?")) {
                 localStorage.removeItem("leaderboard");
                 renderLeaderboard();
             }
         }
 
-        renderLeaderboard();
+        function exportCSV() {
+            const data = getLeaderboard();
+
+            if (data.length === 0) {
+                alert("Belum ada data untuk diexport.");
+                return;
+            }
+
+            let csv = "Rank,Nama,Total Skor,Nilai Evaluasi,Predikat,Tanggal\n";
+
+            data.forEach((item, index) => {
+                csv += `${index + 1},"${item.name || "-"}",${item.score || 0},${item.evalScore || 0},"${item.predicate || getPredicate(Number(item.score) || 0)}","${item.date || "-"}"\n`;
+            });
+
+            const blob = new Blob([csv], {
+                type: "text/csv;charset=utf-8"
+            });
+
+            const url = URL.createObjectURL(blob);
+
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "leaderboard-labyrinth-chemical-tools.csv";
+            a.click();
+
+            URL.revokeObjectURL(url);
+        }
+
+        function scaleGame() {
+            const wrapper = document.querySelector(".stage-wrapper");
+            if (!wrapper) return;
+
+            if (window.innerWidth <= 900) {
+                wrapper.style.transform = "none";
+                return;
+            }
+
+            const scaleX = window.innerWidth / 1280;
+            const scaleY = window.innerHeight / 720;
+            const scale = Math.min(scaleX, scaleY);
+
+            wrapper.style.transform = `scale(${scale})`;
+        }
+
+        window.addEventListener("load", () => {
+            localStorage.setItem("lastPage", "leaderboard.html");
+
+            scaleGame();
+            checkAccess();
+
+            if ("serviceWorker" in navigator) {
+                navigator.serviceWorker
+                    .register("../service-worker.js")
+                    .catch(() => {
+                        console.log("Service Worker belum ditemukan.");
+                    });
+            }
+        });
+
+        window.addEventListener("resize", scaleGame);
+        window.addEventListener("orientationchange", scaleGame);
     </script>
 </body>
 

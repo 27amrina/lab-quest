@@ -3,36 +3,62 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
     <title>Dashboard Game</title>
+
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#020617">
+    <meta name="background-color" content="#020617">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Labyrinth Chemical Tools">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Labyrinth Chemical Tools">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Poppins, Arial, sans-serif
+            font-family: Poppins, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
+        html,
         body {
-            width: 100vw;
-            height: 100vh;
+            width: 100%;
+            height: 100%;
             overflow: hidden;
             background: #020617;
-            color: white
+            color: white;
+            touch-action: manipulation;
+        }
+
+        button {
+            font-family: inherit;
         }
 
         .page {
             width: 100vw;
             height: 100vh;
+            height: 100dvh;
             display: flex;
             justify-content: center;
             align-items: center;
+            overflow: hidden;
             background:
                 linear-gradient(rgba(2, 6, 23, .82), rgba(2, 6, 23, .95)),
                 url("../assets/images/lab-modern.jpg");
             background-size: cover;
-            background-position: center
+            background-position: center;
+        }
+
+        .stage-wrapper {
+            width: 1280px;
+            height: 720px;
+            transform-origin: center center;
+            flex: 0 0 auto;
         }
 
         .stage {
@@ -42,296 +68,1057 @@
             border: 3px solid #22d3ee;
             border-radius: 24px;
             padding: 28px;
-            position: relative;
-            box-shadow: 0 0 40px rgba(34, 211, 238, .25)
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 40px rgba(34, 211, 238, .25);
         }
 
         .header {
-            height: 80px;
+            height: 78px;
+            flex-shrink: 0;
             display: flex;
+            gap: 20px;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid rgba(255, 255, 255, .12)
+            border-bottom: 2px solid rgba(255, 255, 255, .12);
+            padding-bottom: 14px;
+        }
+
+        .title {
+            flex: 1;
+            min-width: 280px;
         }
 
         .title h1 {
-            font-size: 34px;
-            color: #67e8f9
+            font-size: 32px;
+            color: #67e8f9;
+            line-height: 1.2;
+            text-shadow: 0 0 12px rgba(103, 232, 249, .55);
         }
 
         .title p {
             color: #cbd5e1;
-            font-size: 17px;
-            margin-top: 6px
+            font-size: 16px;
+            margin-top: 5px;
         }
 
         .logo-area {
             display: flex;
-            gap: 16px;
-            align-items: center
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            flex-wrap: wrap;
+            max-width: 620px;
         }
 
         .logo {
-            width: 70px;
-            height: 70px;
-            background: white;
-            border-radius: 14px;
+            width: 54px;
+            height: 54px;
+            background: rgba(255, 255, 255, .95);
+            border-radius: 12px;
             object-fit: contain;
-            padding: 6px
+            padding: 5px;
+            border: 1px solid rgba(255, 255, 255, .2);
+            transition: .2s;
+        }
+
+        .logo:hover {
+            transform: scale(1.08);
+        }
+
+        .audio-btn {
+            border: none;
+            height: 52px;
+            min-width: 130px;
+            padding: 0 18px;
+            border-radius: 14px;
+
+            color: white;
+            font-size: 15px;
+            font-weight: 900;
+            cursor: pointer;
+
+            background: linear-gradient(135deg, #7c3aed, #06b6d4);
+            box-shadow: 0 4px 0 #075985;
+
+            transition: .2s;
+        }
+
+        .audio-btn.off {
+            background: #475569;
+            box-shadow: 0 4px 0 #1e293b;
+        }
+
+        .audio-btn:active {
+            transform: scale(.96);
+            box-shadow: none;
         }
 
         .content {
-            margin-top: 26px;
-            height: 540px;
+            margin-top: 22px;
+            flex: 1;
+            min-height: 0;
             display: grid;
-            grid-template-columns: 360px 1fr;
-            gap: 24px
+            grid-template-columns: 330px 1fr;
+            gap: 22px;
+            overflow: hidden;
         }
 
         .profile,
         .menu {
             background: rgba(255, 255, 255, .05);
             border: 1px solid rgba(255, 255, 255, .12);
-            border-radius: 24px;
-            padding: 24px
+            border-radius: 22px;
+            padding: 20px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scrollbar-width: thin;
+        }
+
+        .menu::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .menu::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #22c55e, #06b6d4);
+            border-radius: 20px;
+        }
+
+        .menu::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, .08);
+            border-radius: 20px;
         }
 
         .professor {
-            width: 190px;
+            width: 135px;
             display: block;
-            margin: 0 auto 18px;
-            animation: float 3s infinite ease-in-out
+            margin: 0 auto 10px;
+            animation: float 3s infinite ease-in-out;
         }
 
         @keyframes float {
-
-            0%,
-            100% {
-                transform: translateY(0)
-            }
-
             50% {
-                transform: translateY(-10px)
+                transform: translateY(-8px);
             }
         }
 
         .profile h2 {
             text-align: center;
             color: #67e8f9;
-            margin-bottom: 14px
+            margin-bottom: 8px;
+            font-size: 24px;
         }
 
         .profile p {
             text-align: center;
             color: #cbd5e1;
-            line-height: 1.7;
-            font-size: 17px
+            line-height: 1.45;
+            font-size: 14px;
         }
 
         .status {
-            margin-top: 22px;
+            margin-top: 12px;
             display: grid;
-            gap: 12px
+            gap: 7px;
         }
 
-        .status div {
-            padding: 13px;
-            border-radius: 14px;
-            background: rgba(15, 23, 42, .8);
+        .status-item {
+            padding: 9px 11px;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, .85);
             font-weight: 800;
-            color: #e2e8f0
+            color: #e2e8f0;
+            font-size: 14px;
+        }
+
+        .progress-track {
+            height: 11px;
+            background: rgba(255, 255, 255, .15);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        #progressBar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(135deg, #22c55e, #06b6d4);
+            transition: .3s;
+        }
+
+        #badgeList {
+            max-height: 88px;
+            overflow-y: auto;
+            padding: 9px 11px;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, .85);
+            color: #e2e8f0;
+            font-weight: 800;
+            font-size: 14px;
         }
 
         .menu h2 {
-            font-size: 30px;
+            font-size: 28px;
             color: #67e8f9;
-            margin-bottom: 20px
+            margin-bottom: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(15, 23, 42, .95);
+            padding-bottom: 8px;
         }
 
         .grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 16px
+            gap: 13px;
         }
 
         .card {
-            min-height: 130px;
-            border: none;
-            border-radius: 20px;
-            padding: 18px;
+            min-height: 105px;
+            border-radius: 18px;
+            padding: 14px;
             background: rgba(15, 23, 42, .85);
             border: 2px solid rgba(255, 255, 255, .1);
             color: white;
             text-align: left;
             cursor: pointer;
-            transition: .2s
+            transition: .2s;
+            position: relative;
+            overflow: hidden;
         }
 
         .card:hover {
-            transform: translateY(-6px);
+            transform: translateY(-4px);
             border-color: #22d3ee;
-            background: rgba(34, 211, 238, .12)
+            background: rgba(34, 211, 238, .12);
+        }
+
+        .card.locked {
+            opacity: .58;
+            filter: grayscale(.35);
+        }
+
+        .lock-icon {
+            position: absolute;
+            top: 9px;
+            right: 10px;
+            font-size: 18px;
+            z-index: 2;
         }
 
         .card .icon {
-            font-size: 34px;
-            margin-bottom: 10px
+            font-size: 28px;
+            margin-bottom: 5px;
         }
 
         .card h3 {
-            font-size: 20px;
+            font-size: 17px;
             color: #f8fafc;
-            margin-bottom: 8px
+            margin-bottom: 4px;
         }
 
         .card p {
-            font-size: 14px;
+            font-size: 12px;
             color: #cbd5e1;
-            line-height: 1.5
+            line-height: 1.35;
+        }
+
+        .bottom-nav {
+            height: 54px;
+            flex-shrink: 0;
+            margin-top: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .main-btn,
+        .back-btn {
+            border: none;
+            padding: 14px 28px;
+            border-radius: 15px;
+            color: white;
+            font-size: 17px;
+            font-weight: 900;
+            cursor: pointer;
+            min-width: 180px;
+            height: 52px;
         }
 
         .main-btn {
-            position: absolute;
-            right: 38px;
-            bottom: 30px;
-            border: none;
-            padding: 17px 36px;
-            border-radius: 18px;
             background: linear-gradient(135deg, #22c55e, #06b6d4);
-            color: white;
-            font-size: 20px;
-            font-weight: 900;
-            cursor: pointer;
-            box-shadow: 0 8px 0 #075985
+            box-shadow: 0 6px 0 #075985;
         }
 
         .back-btn {
-            position: absolute;
-            left: 38px;
-            bottom: 30px;
-            border: none;
-            padding: 16px 30px;
-            border-radius: 16px;
             background: #334155;
-            color: white;
-            font-size: 18px;
-            font-weight: 900;
-            cursor: pointer
+            box-shadow: 0 6px 0 #1e293b;
+        }
+
+        .main-btn:active,
+        .back-btn:active,
+        .card:active {
+            transform: scale(.97);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 900px) {
+
+            html,
+            body {
+                width: 100%;
+                height: 100%;
+                overflow: hidden !important;
+            }
+
+            .page {
+                width: 100vw;
+                height: 100vh;
+                height: 100dvh;
+                padding: 6px;
+                overflow: hidden !important;
+                align-items: center;
+            }
+
+            .stage-wrapper {
+                width: 100%;
+                height: 100%;
+                max-width: 430px;
+                transform: none !important;
+            }
+
+            .stage {
+                width: 100%;
+                height: 100%;
+                min-height: auto;
+                background: rgba(15, 23, 42, .95);
+                border: 2px solid #22d3ee;
+                border-radius: 18px;
+                padding: 8px;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .header {
+                min-height: 74px;
+                height: auto;
+                padding: 6px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 6px;
+                overflow: hidden;
+            }
+
+            .header-right {
+                width: 62%;
+                max-width: 62%;
+                display: flex;
+                align-items: center;
+                justify-content: flex-start;
+                gap: 5px;
+                overflow: hidden;
+            }
+
+
+            .title {
+                flex: 0 0 38%;
+                max-width: 38%;
+                min-width: 0;
+            }
+
+            .title h1 {
+                font-size: 8px;
+                line-height: 1.15;
+            }
+
+            .title p {
+                font-size: 4.8px;
+                line-height: 1.15;
+            }
+
+            .audio-btn {
+                height: 28px;
+                min-width: 74px;
+                padding: 0 8px;
+                border-radius: 8px;
+                font-size: 8px;
+                flex-shrink: 0;
+                box-shadow: 0 2px 0 #075985;
+            }
+
+            .logo-area {
+                display: grid;
+                grid-template-columns: repeat(5, 20px);
+                grid-template-rows: repeat(2, 20px);
+                gap: 3px;
+
+                flex: 1;
+                justify-content: start;
+                align-content: center;
+
+                max-height: 43px;
+                overflow: hidden;
+            }
+
+            .logo {
+                width: 20px;
+                height: 20px;
+                padding: 2px;
+                border-radius: 6px;
+                flex: none;
+            }
+
+            .audio-btn {
+                height: 24px;
+                min-width: 64px;
+                padding: 0 8px;
+                border-radius: 8px;
+                font-size: 8px;
+                box-shadow: 0 2px 0 #075985;
+            }
+
+            .content {
+                margin-top: 6px;
+                flex: 1;
+                min-height: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+                overflow: hidden !important;
+            }
+
+            .profile {
+                width: 100%;
+                max-height: 200px;
+                flex-shrink: 0;
+                padding: 10px;
+                border-radius: 14px;
+                overflow-y: auto;
+            }
+
+            .professor {
+                width: 45px;
+                margin: 0 auto 3px;
+            }
+
+            .profile h2 {
+                font-size: 16px;
+                margin-bottom: 3px;
+                line-height: 1.1;
+            }
+
+            .profile p {
+                font-size: 8px;
+                line-height: 1.2;
+                margin-bottom: 4px;
+            }
+
+            .status {
+                margin-top: 4px;
+                gap: 4px;
+            }
+
+            .status-item {
+                padding: 5px 8px;
+                border-radius: 8px;
+                font-size: 9px;
+                line-height: 1.1;
+            }
+
+            .progress-track {
+                height: 7px;
+            }
+
+            #badgeList {
+                max-height: 36px;
+                padding: 4px 8px;
+                font-size: 9px;
+                line-height: 1.15;
+                overflow-y: auto;
+            }
+
+            .menu {
+                width: 100%;
+                flex: 1;
+                min-height: 0;
+                padding: 10px;
+                border-radius: 14px;
+                overflow-y: auto !important;
+                overflow-x: hidden !important;
+            }
+
+            .menu::-webkit-scrollbar,
+            #badgeList::-webkit-scrollbar {
+                width: 6px;
+            }
+
+            .menu::-webkit-scrollbar-thumb,
+            #badgeList::-webkit-scrollbar-thumb {
+                background: linear-gradient(135deg, #22c55e, #06b6d4);
+                border-radius: 20px;
+            }
+
+            .menu h2 {
+                font-size: 16px;
+                margin-bottom: 8px;
+                text-align: center;
+                line-height: 1.1;
+                position: sticky;
+                top: 0;
+                background: rgba(15, 23, 42, .96);
+                z-index: 5;
+                padding: 4px 0 6px;
+            }
+
+            .grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+                padding-bottom: 20px;
+            }
+
+            .card {
+                min-height: 90px;
+                padding: 10px;
+                border-radius: 14px;
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .card .icon {
+                font-size: 19px;
+                margin-bottom: 2px;
+                line-height: 1;
+            }
+
+            .card h3 {
+                font-size: 10px;
+                line-height: 1.1;
+                margin: 0;
+            }
+
+            .card p {
+                display: none;
+            }
+
+            .lock-icon {
+                top: 3px;
+                right: 4px;
+                font-size: 10px;
+            }
+
+            .bottom-nav {
+                height: 38px;
+                flex-shrink: 0;
+                margin-top: 6px;
+                gap: 6px;
+            }
+
+            .main-btn,
+            .back-btn {
+                width: 50%;
+                min-width: 0;
+                height: 34px;
+                padding: 5px;
+                font-size: 10px;
+                border-radius: 9px;
+                box-shadow: 0 3px 0 #075985;
+            }
+
+            .back-btn {
+                box-shadow: 0 3px 0 #1e293b;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .profile {
+                height: 215px;
+            }
+
+            .professor {
+                width: 38px;
+            }
+
+            .profile h2 {
+                font-size: 14px;
+            }
+
+            .profile p {
+                font-size: 7.5px;
+            }
+
+            .status-item {
+                font-size: 8px;
+                padding: 4px 7px;
+            }
+
+            #badgeList {
+                max-height: 30px;
+                font-size: 8px;
+            }
+
+            .card {
+                min-height: 65px;
+            }
+
+            .card h3 {
+                font-size: 9px;
+            }
         }
     </style>
 </head>
 
 <body>
     <div class="page">
-        <section class="stage">
+        <div class="stage-wrapper">
+            <section class="stage">
 
-            <div class="header">
-                <div class="title">
-                    <h1>LABYRINTH OF CHEMICAL TOOLS</h1>
-                    <p>Game Edukasi Pengenalan Alat Laboratorium Kimia</p>
+                <div class="header">
+                    <div class="title">
+                        <h1>LABYRINTH OF CHEMICAL TOOLS</h1>
+                        <p>Game Edukasi Pengenalan Alat Laboratorium Kimia</p>
+                    </div>
+
+                    <div class="header-right">
+                        <button id="audioToggleBtn" class="audio-btn" onclick="toggleDashboardAudio(event)"
+                            type="button">
+                            🔊 Audio ON
+                        </button>
+
+                        <div class="logo-area">
+                            <img class="logo" src="../assets/images/logo-smk.png" alt="SMK"
+                                onerror=" this.style.display='none'">
+                            <img class="logo" src="../assets/images/logo-provinsi.png" alt="dinasPendidikan"
+                                onerror=" this.style.display='none'">
+                            <img class="logo" src="../assets/images/logo-btkip.png" alt="BTIKP"
+                                onerror="this.style.display='none'">
+                            <img class="logo" src="../assets/images/logo-tutuwuri.png" alt="SMK"
+                                onerror=" this.style.display='none'">
+                            <img class="logo" src="../assets/images/logo-berakhlak.png" alt="BerAKHLAK"
+                                onerror="this.style.display='none'">
+
+                            <img class="logo" src="../assets/images/logo-kawan-animasiku.png" alt="Kawan Animasiku"
+                                onerror="this.style.display='none'">
+                            <img class="logo" src="../assets/images/logo-lomba-lki.png" alt="LKI"
+                                onerror="this.style.display='none'">
+                            <img class="logo" src="../assets/images/logo-pendidikan.png" alt="dinasPendidikan"
+                                onerror=" this.style.display='none'">
+                            <img class="logo" src="../assets/images/logo-materi-logo-kalsel.png" alt="Kalsel"
+                                onerror="this.style.display='none'">
+                            <img class="logo" src="../assets/images/logo-melayani-bangsa.png" alt="Melayani Bangsa"
+                                onerror="this.style.display='none'">
+                            <img class="logo" src="../assets/images/logo-moto.png" alt="Moto"
+                                onerror="this.style.display='none'">
+
+
+                        </div>
+                    </div>
+                </div>
+                <div class="content">
+                    <aside class="profile">
+                        <img class="professor" src="../assets/images/profesor-kimia.png" alt="Profesor Kimia">
+
+                        <h2>Selamat Datang!</h2>
+                        <p>
+                            Pelajari alat laboratorium, pahami fungsinya,
+                            lalu selesaikan misi labirin untuk menemukan alat yang hilang.
+                        </p>
+
+                        <div class="status">
+                            <div class="status-item">🎯 Target: Menjadi Lab Master</div>
+                            <div class="status-item">🧪 Level: 3 Tingkatan</div>
+                            <div class="status-item">⏱ Waktu: 15 Menit / Level</div>
+                            <div class="status-item">🏆 Sertifikat: Aktif</div>
+
+                            <div class="status-item">
+                                📈 Progress: <span id="progressText">0%</span>
+                            </div>
+
+                            <div class="progress-track">
+                                <div id="progressBar"></div>
+                            </div>
+
+                            <div id="badgeList">Belum ada badge</div>
+                        </div>
+                    </aside>
+
+                    <main class="menu">
+                        <h2>Menu Utama</h2>
+
+                        <div class="grid">
+                            <button class="card" onclick="go('profil-guru.html')">
+                                <div class="icon">👨‍🏫</div>
+                                <h3>Profil Guru</h3>
+                                <p>Identitas pengembang dan sekolah.</p>
+                            </button>
+
+                            <button class="card" onclick="go('petunjuk.html')">
+                                <div class="icon">📖</div>
+                                <h3>Petunjuk</h3>
+                                <p>Cara menggunakan media pembelajaran.</p>
+                            </button>
+
+                            <button class="card" onclick="go('referensi.html')">
+                                <div class="icon">📚</div>
+                                <h3>Referensi</h3>
+                                <p>Daftar pustaka dan sumber aset.</p>
+                            </button>
+
+                            <button class="card" onclick="go('pemahaman.html')">
+                                <div class="icon">🧠</div>
+                                <h3>Pemahaman</h3>
+                                <p>Capaian, tujuan, dan peta konsep.</p>
+                            </button>
+
+                            <button class="card" onclick="go('materi.html')">
+                                <div class="icon">🧪</div>
+                                <h3>Materi</h3>
+                                <p>Card slider alat laboratorium.</p>
+                            </button>
+
+                            <button id="miniQuizCard" class="card" onclick="go('mini-quiz.html')">
+                                <div class="lock-icon">🔒</div>
+                                <div class="icon">✅</div>
+                                <h3>Mini Quiz</h3>
+                                <p>Selesaikan materi terlebih dahulu.</p>
+                            </button>
+
+                            <button id="missionCard" class="card" onclick="go('mission-start.html')">
+                                <div class="lock-icon">🔒</div>
+                                <div class="icon">🧭</div>
+                                <h3>Misi Labirin</h3>
+                                <p>Lulus Mini Quiz terlebih dahulu.</p>
+                            </button>
+
+                            <button id="evaluasiCard" class="card" onclick="go('evaluasi.html')">
+                                <div class="lock-icon">🔒</div>
+                                <div class="icon">📝</div>
+                                <h3>Evaluasi</h3>
+                                <p>Selesaikan level 3 terlebih dahulu.</p>
+                            </button>
+
+                            <button id="sertifikatCard" class="card" onclick="go('sertifikat.html')">
+                                <div class="lock-icon">🔒</div>
+                                <div class="icon">🏆</div>
+                                <h3>Sertifikat</h3>
+                                <p>Lulus evaluasi terlebih dahulu.</p>
+                            </button>
+
+                            <button class="card" onclick="go('leaderboard.html')">
+                                <div class="icon">📊</div>
+                                <h3>Leaderboard 🔐</h3>
+                                <p>Ranking skor siswa khusus guru.</p>
+                            </button>
+
+                            <button class="card" onclick="go('tentang-aplikasi.html')">
+                                <div class="icon">ℹ️</div>
+                                <h3>Tentang</h3>
+                                <p>Deskripsi fitur dan konsep game.</p>
+                            </button>
+
+                            <button class="card" onclick="go('teacher-mode.html')">
+                                <div class="icon">👩‍🏫</div>
+                                <h3>Teacher Mode 🔐</h3>
+                                <p>Dashboard guru melihat skor siswa.</p>
+                            </button>
+                        </div>
+                    </main>
                 </div>
 
-                <div class="logo-area">
-                    <img class="logo" src="../assets/images/logo-btikp.png" alt="BTIKP">
-                    <img class="logo" src="../assets/images/logo-sekolah.png" alt="Sekolah">
+                <div class="bottom-nav">
+                    <button class="back-btn" onclick="go('story.html')">← Story</button>
+                    <button class="main-btn" onclick="go('pemahaman.html')">Mulai Belajar →</button>
                 </div>
-            </div>
 
-            <div class="content">
-                <aside class="profile">
-                    <img class="professor" src="../assets/images/profesor-kimia.png" alt="Profesor Kimia">
-
-                    <h2>Selamat Datang!</h2>
-                    <p>
-                        Pelajari alat laboratorium, pahami fungsinya,
-                        lalu selesaikan misi labirin untuk menemukan alat yang hilang.
-                    </p>
-
-                    <div class="status">
-                        <div>🎯 Target: Menjadi Lab Master</div>
-                        <div>🧪 Level: 3 Tingkatan</div>
-                        <div>⏱ Waktu: 15 Menit / Level</div>
-                        <div>🏆 Sertifikat: Aktif</div>
-                    </div>
-                </aside>
-
-                <main class="menu">
-                    <h2>Menu Utama</h2>
-
-                    <div class="grid">
-                        <button class="card" onclick="go('profil-guru.html')">
-                            <div class="icon">👨‍🏫</div>
-                            <h3>Profil Guru</h3>
-                            <p>Identitas pengembang dan sekolah.</p>
-                        </button>
-
-                        <button class="card" onclick="go('petunjuk.html')">
-                            <div class="icon">📖</div>
-                            <h3>Petunjuk</h3>
-                            <p>Cara menggunakan media pembelajaran.</p>
-                        </button>
-
-                        <button class="card" onclick="go('pemahaman.html')">
-                            <div class="icon">🧠</div>
-                            <h3>Pemahaman</h3>
-                            <p>Capaian, tujuan, indikator, dan peta konsep.</p>
-                        </button>
-
-                        <button class="card" onclick="go('materi.html')">
-                            <div class="icon">🧪</div>
-                            <h3>Materi</h3>
-                            <p>Card slider alat laboratorium.</p>
-                        </button>
-
-                        <button class="card" onclick="go('mini-quiz.html')">
-                            <div class="icon">✅</div>
-                            <h3>Mini Quiz</h3>
-                            <p>Uji pemahaman sebelum masuk labirin.</p>
-                        </button>
-
-                        <button class="card" onclick="go('mission-start.html')">
-                            <div class="icon">🧭</div>
-                            <h3>Misi Labirin</h3>
-                            <p>Mulai petualangan menemukan alat hilang.</p>
-                        </button>
-
-                        <button class="card" onclick="go('evaluasi.html')">
-                            <div class="icon">📝</div>
-                            <h3>Evaluasi</h3>
-                            <p>Evaluasi final dan skor otomatis.</p>
-                        </button>
-
-                        <button class="card" onclick="go('sertifikat.html')">
-                            <div class="icon">🏆</div>
-                            <h3>Sertifikat</h3>
-                            <p>Sertifikat digital pencapaian.</p>
-                        </button>
-
-                        <button class="card" onclick="go('leaderboard.html')">
-                            <div class="icon">📊</div>
-                            <h3>Leaderboard</h3>
-                            <p>Ranking skor siswa.</p>
-                        </button>
-                        <button class="card" onclick="go('tentang-aplikasi.html')">
-                            <div class="icon">ℹ️</div>
-                            <h3>Tentang Aplikasi</h3>
-                            <p>Deskripsi fitur, PWA, dan konsep game.</p>
-                        </button>
-                    </div>
-                </main>
-            </div>
-
-            <button class="back-btn" onclick="go('story.html')">← Story</button>
-            <button class="main-btn" onclick="go('pemahaman.html')">Mulai Belajar →</button>
-
-        </section>
+            </section>
+        </div>
     </div>
 
+    <script src="../js/progress-system.js"></script>
+
     <script>
+        const TEACHER_PASSWORD = "guru123";
+
+        function safeUnlocked(key) {
+            return (
+                localStorage.getItem(key) === "true" ||
+                localStorage.getItem(key.replace("Done", "Status")) === "done" ||
+                localStorage.getItem(key.replace("Unlocked", "Status")) === "done" ||
+                (typeof isUnlocked === "function" && isUnlocked(key))
+            );
+        }
+
+        function checkTeacherAccess(targetPage) {
+            const password = prompt("🔒 Akses Khusus Guru\n\nMasukkan PIN / kata sandi guru:");
+
+            if (password === null) return false;
+
+            if (password !== TEACHER_PASSWORD) {
+                alert("❌ PIN salah!");
+                return false;
+            }
+
+            localStorage.setItem("teacherModeAccess", "true");
+            localStorage.setItem("lastPage", targetPage);
+            window.location.href = targetPage;
+            return true;
+        }
+
         function go(page) {
+            if (page === "mini-quiz.html" && !safeUnlocked("materiDone")) {
+                alert("🔒 Selesaikan materi terlebih dahulu!");
+                return;
+            }
+
+            if (page === "mission-start.html" && !safeUnlocked("miniQuizPassed")) {
+                alert("🔒 Lulus Mini Quiz terlebih dahulu!");
+                return;
+            }
+            if (page === "evaluasi.html") {
+                const levelDone =
+                    safeUnlocked("level1Done") &&
+                    safeUnlocked("level2Done") &&
+                    safeUnlocked("level3Done");
+
+                if (!levelDone) {
+                    alert("🔒 Evaluasi terbuka setelah Level 1, Level 2, dan Level 3 selesai!");
+                    return;
+                }
+            }
+
+            if (page === "sertifikat.html") {
+                const allDone =
+                    safeUnlocked("miniQuizPassed") &&
+                    safeUnlocked("level1Done") &&
+                    safeUnlocked("level2Done") &&
+                    safeUnlocked("level3Done") &&
+                    safeUnlocked("evaluasiPassed");
+
+                if (!allDone) {
+                    alert("🔒 Sertifikat terbuka setelah Mini Quiz, Level 1, Level 2, Level 3, dan Evaluasi selesai!");
+                    return;
+                }
+            }
+
+            if (page === "leaderboard.html" || page === "teacher-mode.html") {
+                checkTeacherAccess(page);
+                return;
+            }
+
+            localStorage.setItem("lastPage", page);
             window.location.href = page;
         }
+
+        function setCardState(cardId, unlocked, newText) {
+            const card = document.getElementById(cardId);
+            if (!card) return;
+
+            const lockIcon = card.querySelector(".lock-icon");
+            const desc = card.querySelector("p");
+
+            if (unlocked) {
+                card.classList.remove("locked");
+                if (lockIcon) lockIcon.remove();
+                if (newText && desc) desc.innerText = newText;
+            } else {
+                card.classList.add("locked");
+            }
+        }
+
+        function updateMenuLock() {
+            setCardState("miniQuizCard", safeUnlocked("materiDone"), "Uji pemahaman sebelum masuk labirin.");
+            setCardState("missionCard", safeUnlocked("miniQuizPassed"), "Mulai petualangan menemukan alat hilang.");
+            setCardState(
+                "evaluasiCard",
+                safeUnlocked("level1Done") &&
+                safeUnlocked("level2Done") &&
+                safeUnlocked("level3Done"),
+                "Evaluasi final dan skor otomatis."
+            );
+            setCardState(
+                "sertifikatCard",
+                safeUnlocked("miniQuizPassed") &&
+                safeUnlocked("level1Done") &&
+                safeUnlocked("level2Done") &&
+                safeUnlocked("level3Done") &&
+                safeUnlocked("evaluasiPassed"),
+                "Sertifikat digital pencapaian."
+            );
+        }
+
+        function scaleGame() {
+            const wrapper = document.querySelector(".stage-wrapper");
+            if (!wrapper) return;
+
+            if (window.innerWidth <= 900) {
+                wrapper.style.transform = "none";
+                return;
+            }
+
+            const baseWidth = 1280;
+            const baseHeight = 720;
+
+            const scaleX = window.innerWidth / baseWidth;
+            const scaleY = window.innerHeight / baseHeight;
+            const scale = Math.min(scaleX, scaleY);
+
+            wrapper.style.transform = `scale(${scale})`;
+        }
+
+        function loadDashboardProgress() {
+            const progressText = document.getElementById("progressText");
+            const progressBar = document.getElementById("progressBar");
+            const badgeList = document.getElementById("badgeList");
+
+            if (typeof getProgress !== "function" || typeof getBadges !== "function") {
+                progressText.innerText = "0%";
+                progressBar.style.width = "0%";
+                badgeList.innerHTML = "Belum ada badge";
+                return;
+            }
+
+            const progress = getProgress();
+
+            progressText.innerText = progress + "%";
+            progressBar.style.width = progress + "%";
+
+            const badges = getBadges();
+
+            badgeList.innerHTML = badges.length
+                ? badges.map(b => `<div class="badge-item">${b.icon} ${b.name}</div>`).join("")
+                : "Belum ada badge";
+        }
+        // ===== AUDIO DASHBOARD =====
+        const dashboardAudioState = {
+            enabled:
+                localStorage.getItem("dashboardAudioEnabled") === null
+                    ? true
+                    : localStorage.getItem("dashboardAudioEnabled") === "true",
+
+            started: false,
+
+            sounds: {
+                bgm: new Audio("../assets/audio/bgm.mp3"),
+                click: new Audio("../assets/audio/click.mp3")
+            }
+        };
+
+        dashboardAudioState.sounds.bgm.loop = true;
+        dashboardAudioState.sounds.bgm.volume = 0.22;
+        dashboardAudioState.sounds.click.volume = 0.65;
+
+        function startDashboardAudio() {
+            if (!dashboardAudioState.enabled) return;
+
+            dashboardAudioState.sounds.bgm.play().catch(() => { });
+            dashboardAudioState.started = true;
+        }
+
+        function stopDashboardAudio() {
+            dashboardAudioState.sounds.bgm.pause();
+            dashboardAudioState.sounds.bgm.currentTime = 0;
+        }
+
+        function playDashboardSound(name) {
+            if (!dashboardAudioState.enabled) return;
+
+            const sound = dashboardAudioState.sounds[name];
+            if (!sound) return;
+
+            sound.currentTime = 0;
+            sound.play().catch(() => { });
+        }
+
+        function updateDashboardAudioButton() {
+            const btn = document.getElementById("audioToggleBtn");
+            if (!btn) return;
+
+            btn.innerText =
+                dashboardAudioState.enabled
+                    ? "🔊 Audio ON"
+                    : "🔇 Audio OFF";
+
+            btn.classList.toggle(
+                "off",
+                !dashboardAudioState.enabled
+            );
+        }
+
+        function toggleDashboardAudio(event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+
+            dashboardAudioState.enabled =
+                !dashboardAudioState.enabled;
+
+            localStorage.setItem(
+                "dashboardAudioEnabled",
+                dashboardAudioState.enabled
+            );
+
+            if (dashboardAudioState.enabled) {
+                startDashboardAudio();
+                playDashboardSound("click");
+            } else {
+                stopDashboardAudio();
+            }
+
+            updateDashboardAudioButton();
+        }
+
+        function prepareDashboardAudio() {
+            const startOnce = () => {
+                if (dashboardAudioState.enabled) {
+                    startDashboardAudio();
+                }
+
+                document.removeEventListener(
+                    "pointerdown",
+                    startOnce
+                );
+            };
+
+            document.addEventListener(
+                "pointerdown",
+                startOnce
+            );
+        }
+        window.addEventListener("load", () => {
+            localStorage.setItem("lastPage", "dashboard.html");
+            scaleGame();
+            loadDashboardProgress();
+            updateMenuLock();
+
+            updateDashboardAudioButton();
+            prepareDashboardAudio();
+            if ("serviceWorker" in navigator) {
+                navigator.serviceWorker
+                    .register("../service-worker.js")
+                    .catch(() => {
+                        console.log("Service Worker belum ditemukan.");
+                    });
+            }
+        });
+
+        window.addEventListener("resize", scaleGame);
+        window.addEventListener("orientationchange", scaleGame);
     </script>
+
 </body>
 
 </html>

@@ -3,204 +3,568 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Sertifikat Digital</title>
+
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#020617">
+    <meta name="background-color" content="#020617">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Labyrinth Chemical Tools">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Labyrinth Chemical Tools">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Poppins, Arial, sans-serif
+            font-family: Poppins, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
+        html,
         body {
-            width: 100vw;
-            height: 100vh;
+            width: 100%;
+            height: 100%;
             overflow: hidden;
             background: #020617;
-            color: white
+            color: white;
+            touch-action: manipulation;
+        }
+
+        button {
+            font-family: inherit;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
         }
 
         .page {
             width: 100vw;
             height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #020617
+            background:
+                linear-gradient(rgba(2, 6, 23, .85), rgba(2, 6, 23, .95)),
+                url("../assets/images/lab-modern.jpg");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .stage-wrapper {
+            width: 1280px;
+            height: 720px;
+            transform-origin: center center;
+            flex: 0 0 auto;
         }
 
         .stage {
             width: 1280px;
             height: 720px;
-            background: #0f172a;
+            background: rgba(15, 23, 42, .95);
             border: 3px solid #22d3ee;
             border-radius: 24px;
-            padding: 28px;
-            position: relative
+            padding: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 40px rgba(34, 211, 238, .25);
         }
 
         .certificate {
             width: 100%;
-            height: 100%;
-            background: white;
+            flex: 1;
+            min-height: 0;
+            background: #ffffff;
             color: #0f172a;
             border-radius: 22px;
-            padding: 45px;
+            padding: 26px 42px;
             text-align: center;
-            border: 12px double #0f766e;
+            border: 10px double #0f766e;
             position: relative;
+            overflow-y: auto;
+            overflow-x: hidden;
         }
 
-        .logos {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
+        .certificate::before {
+            content: "";
+            position: absolute;
+            inset: 22px;
+            border: 2px solid rgba(15, 118, 110, .22);
+            border-radius: 14px;
+            pointer-events: none;
         }
 
-        .logo {
-            width: 90px;
-            height: 90px;
-            object-fit: contain;
-        }
+
 
         h1 {
-            font-size: 46px;
+            font-size: 42px;
             color: #0f766e;
-            margin-bottom: 12px;
+            margin-bottom: 8px;
             letter-spacing: 2px;
+            position: relative;
+            z-index: 2;
         }
 
         .subtitle {
-            font-size: 22px;
-            margin-bottom: 28px;
+            font-size: 20px;
+            margin-bottom: 18px;
             color: #334155;
+            font-weight: 800;
+            position: relative;
+            z-index: 2;
         }
 
         .given {
-            font-size: 20px;
-            margin-bottom: 12px;
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #334155;
+            position: relative;
+            z-index: 2;
         }
 
         .name {
-            font-size: 42px;
+            font-size: 40px;
             font-weight: 900;
             color: #0f172a;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
             border-bottom: 3px solid #0f766e;
             display: inline-block;
-            padding: 0 60px 10px;
+            padding: 0 60px 8px;
+            min-width: 420px;
+            position: relative;
+            z-index: 2;
         }
 
         .text {
-            font-size: 21px;
-            line-height: 1.7;
-            max-width: 850px;
-            margin: 0 auto 24px;
+            font-size: 18px;
+            line-height: 1.55;
+            max-width: 900px;
+            margin: 0 auto 18px;
             color: #334155;
+            position: relative;
+            z-index: 2;
         }
 
         .score-box {
-            display: flex;
-            justify-content: center;
-            gap: 24px;
-            margin: 25px 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin: 14px auto;
+            max-width: 760px;
         }
 
         .score-card {
-            min-width: 180px;
-            padding: 18px;
+            min-width: 165px;
+            padding: 14px 18px;
             border-radius: 16px;
             background: #ecfeff;
             border: 2px solid #0f766e;
         }
 
         .score-card h3 {
-            font-size: 18px;
+            font-size: 15px;
             color: #0f766e;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
         .score-card strong {
-            font-size: 34px;
+            font-size: 28px;
+            color: #0f172a;
         }
 
         .footer {
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
-            margin-top: 35px;
+            margin-top: 18px;
             padding: 0 60px;
+            position: relative;
+            z-index: 2;
         }
 
         .sign {
             text-align: center;
-            font-size: 17px;
+            font-size: 15px;
             color: #334155;
         }
 
         .line {
             width: 220px;
             border-bottom: 2px solid #0f172a;
-            margin: 55px auto 8px;
+            margin: 42px auto 8px;
         }
 
-        .qr {
-            width: 105px;
-            height: 105px;
+        .verify-box {
+            width: 150px;
+            min-height: 76px;
             border: 3px solid #0f766e;
+            border-radius: 14px;
+            background: #ecfeff;
             display: flex;
-            align-items: center;
+            flex-direction: column;
             justify-content: center;
-            font-size: 13px;
-            font-weight: 800;
+            align-items: center;
+            gap: 6px;
             color: #0f766e;
+            font-weight: 900;
+            padding: 8px;
+        }
+
+        .verify-title {
+            font-size: 11px;
+        }
+
+        .verify-code {
+            font-size: 10px;
+            color: #0f172a;
+            word-break: break-word;
+            line-height: 1.25;
         }
 
         .actions {
-            position: absolute;
-            right: 28px;
-            bottom: 28px;
-            display: flex;
-            gap: 14px;
+            height: 48px;
+            flex-shrink: 0;
+            margin-top: 12px;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
         }
 
         .btn {
+            width: 100%;
             border: none;
-            padding: 15px 26px;
-            border-radius: 14px;
-            font-size: 17px;
+            padding: 10px 12px;
+            border-radius: 13px;
+            font-size: 13px;
             font-weight: 900;
             cursor: pointer;
             color: white;
             background: linear-gradient(135deg, #22c55e, #06b6d4);
+            box-shadow: 0 4px 0 #075985;
+            height: 44px;
+            min-height: 44px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .btn.secondary {
             background: #334155;
+            box-shadow: 0 4px 0 #1e293b;
         }
 
-        @media print {
+        .btn:active {
+            transform: scale(.97);
+            box-shadow: none;
+        }
+
+        @media (max-width: 900px) {
+
+            html,
             body {
-                background: white
+                width: 100%;
+                height: 100%;
+                overflow: hidden;
+            }
+
+            .page {
+                width: 100vw;
+                height: 100vh;
+                height: 100dvh;
+                padding: 6px;
+                align-items: center;
+                overflow: hidden;
+            }
+
+            .stage-wrapper {
+                width: 100%;
+                height: 100%;
+                max-width: 430px;
+                transform: none !important;
+                margin: 0 auto;
             }
 
             .stage {
-                border: none;
-                width: 100vw;
-                height: 100vh;
-                border-radius: 0;
-                padding: 0
-            }
-
-            .actions {
-                display: none
+                width: 100%;
+                height: 100%;
+                padding: 8px;
+                border-radius: 16px;
+                border-width: 2px;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
             }
 
             .certificate {
-                border-radius: 0
+                flex: 1;
+                min-height: 0;
+                padding: 14px 10px;
+                border-radius: 15px;
+                border-width: 5px;
+                overflow-y: auto;
+                overflow-x: hidden;
+            }
+
+            .certificate::-webkit-scrollbar {
+                width: 5px;
+            }
+
+            .certificate::-webkit-scrollbar-thumb {
+                background: linear-gradient(135deg, #22c55e, #06b6d4);
+                border-radius: 20px;
+            }
+
+            .certificate::before {
+                inset: 10px;
+                border-radius: 9px;
+            }
+
+
+
+            h1 {
+                font-size: 20px;
+                line-height: 1.15;
+                letter-spacing: 1px;
+                margin-bottom: 5px;
+            }
+
+            .subtitle {
+                font-size: 12px;
+                margin-bottom: 10px;
+            }
+
+            .given {
+                font-size: 11px;
+                margin-bottom: 5px;
+            }
+
+            .name {
+                font-size: 20px;
+                min-width: 0;
+                width: 100%;
+                padding: 0 8px 6px;
+                margin-bottom: 10px;
+                word-break: break-word;
+            }
+
+            .text {
+                font-size: 10px;
+                line-height: 1.35;
+                margin-bottom: 10px;
+            }
+
+            .score-box {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 6px;
+                margin: 8px auto;
+                max-width: 100%;
+            }
+
+
+            .score-card {
+                min-width: 0;
+                padding: 7px 4px;
+                border-radius: 10px;
+            }
+
+            .score-card h3 {
+                font-size: 8px;
+                margin-bottom: 3px;
+                line-height: 1.1;
+            }
+
+            .score-card strong {
+                font-size: 14px;
+            }
+
+            .footer {
+                margin-top: 8px;
+                padding: 0;
+                gap: 8px;
+                display: grid;
+                grid-template-columns: 55px 1fr;
+                align-items: end;
+            }
+
+            .verify-box {
+                width: 88px;
+                min-height: 46px;
+                border-width: 2px;
+                border-radius: 8px;
+                padding: 4px;
+                gap: 2px;
+            }
+
+            .verify-title {
+                font-size: 6px;
+            }
+
+            .verify-code {
+                font-size: 6px;
+            }
+
+            .sign {
+                font-size: 9px;
+            }
+
+            .line {
+                width: 110px;
+                margin: 22px auto 5px;
+            }
+
+            .actions {
+                height: auto;
+                flex-shrink: 0;
+                margin-top: 8px;
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 6px;
+            }
+
+            .btn {
+                width: 100%;
+                min-width: 0;
+                height: 34px;
+                min-height: 34px;
+                padding: 4px 5px;
+                font-size: 9px;
+                border-radius: 8px;
+                box-shadow: 0 3px 0 #075985;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .btn.secondary {
+                box-shadow: 0 3px 0 #1e293b;
+            }
+
+            .actions .btn:last-child {
+                grid-column: span 2;
+            }
+
+        }
+
+        @media (max-width: 360px) {
+            .stage {
+                padding: 6px;
+            }
+
+            .certificate {
+                padding: 14px 10px;
+                border-width: 5px;
+            }
+
+            .logo {
+                width: 36px;
+                height: 36px;
+            }
+
+            h1 {
+                font-size: 18px;
+            }
+
+            .subtitle {
+                font-size: 11px;
+            }
+
+            .name {
+                font-size: 18px;
+            }
+
+            .text {
+                font-size: 9px;
+            }
+
+            .score-card h3 {
+                font-size: 7px;
+            }
+
+            .score-card strong {
+                font-size: 12px;
+            }
+
+            .qr {
+                width: 42px;
+                height: 42px;
+                font-size: 6px;
+            }
+
+            .sign {
+                font-size: 8px;
+            }
+
+            .line {
+                width: 95px;
+                margin: 18px auto 4px;
+            }
+
+            .btn {
+                height: 31px;
+                min-height: 31px;
+                font-size: 8px;
+                border-radius: 7px;
+                padding: 3px 4px;
+            }
+        }
+
+        @media print {
+            @page {
+                size: A4 landscape;
+                margin: 0;
+            }
+
+            html,
+            body {
+                width: 297mm;
+                height: 210mm;
+                background: white;
+                overflow: hidden;
+            }
+
+            .page {
+                width: 297mm;
+                height: 210mm;
+                padding: 0;
+                background: white;
+                display: block;
+            }
+
+            .stage-wrapper {
+                width: 297mm;
+                height: 210mm;
+                transform: none !important;
+            }
+
+            .stage {
+                width: 297mm;
+                height: 210mm;
+                border: none;
+                border-radius: 0;
+                padding: 8mm;
+                box-shadow: none;
+                background: white;
+            }
+
+            .certificate {
+                width: 281mm;
+                height: 194mm;
+                border-radius: 0;
+                padding: 12mm 16mm;
+                overflow: hidden;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .actions {
+                display: none;
             }
         }
     </style>
@@ -208,98 +572,384 @@
 
 <body>
     <main class="page">
-        <section class="stage">
-            <div class="certificate" id="certificate">
-                <div class="logos">
-                    <img class="logo" src="../assets/images/logo-btikp.png" alt="Logo BTIKP">
-                    <img class="logo" src="../assets/images/logo-sekolah.png" alt="Logo Sekolah">
+        <div class="stage-wrapper">
+            <section class="stage">
+                <div class="certificate" id="certificate">
+
+
+                    <h1>SERTIFIKAT PENCAPAIAN</h1>
+                    <p class="subtitle">LABYRINTH OF CHEMICAL TOOLS</p>
+
+                    <p class="given">Diberikan kepada:</p>
+
+                    <div class="name" id="studentName">Nama Siswa</div>
+
+                    <p class="text">
+                        Telah berhasil menyelesaikan pembelajaran gamifikasi pengenalan alat laboratorium kimia,
+                        menemukan alat yang hilang di dalam labirin, serta menyelesaikan evaluasi akhir.
+                    </p>
+
+                    <div class="score-box">
+                        <div class="score-card">
+                            <h3>Nilai Evaluasi</h3>
+                            <strong id="evalScore">0</strong>
+                        </div>
+
+                        <div class="score-card">
+                            <h3>Total Skor Game</h3>
+                            <strong id="totalScore">0</strong>
+                        </div>
+
+                        <div class="score-card">
+                            <h3>Predikat</h3>
+                            <strong id="predicate">-</strong>
+                        </div>
+                    </div>
+
+                    <div class="footer">
+                        <div class="verify-box">
+                            <div class="verify-title">KODE VERIFIKASI</div>
+                            <div class="verify-code" id="verifyCode">LCT-2026</div>
+                        </div>
+
+                        <div class="sign">
+                            Banjarmasin, <span id="dateNow"></span>
+                            <div class="line"></div>
+                            Guru Pembimbing
+                        </div>
+                    </div>
                 </div>
 
-                <h1>SERTIFIKAT PENCAPAIAN</h1>
-                <p class="subtitle">LABYRINTH OF CHEMICAL TOOLS</p>
-
-                <p class="given">Diberikan kepada:</p>
-
-                <div class="name" id="studentName">Nama Siswa</div>
-
-                <p class="text">
-                    Telah berhasil menyelesaikan pembelajaran gamifikasi pengenalan alat laboratorium kimia,
-                    menemukan alat yang hilang di dalam labirin, serta menyelesaikan evaluasi akhir.
-                </p>
-
-                <div class="score-box">
-                    <div class="score-card">
-                        <h3>Nilai Evaluasi</h3>
-                        <strong id="evalScore">0</strong>
-                    </div>
-
-                    <div class="score-card">
-                        <h3>Total Skor Game</h3>
-                        <strong id="totalScore">0</strong>
-                    </div>
-
-                    <div class="score-card">
-                        <h3>Predikat</h3>
-                        <strong id="predicate">-</strong>
-                    </div>
+                <div class="actions">
+                    <button class="btn secondary" onclick="window.location.href='result-page.html'">Hasil</button>
+                    <button class="btn" onclick="editName()">Isi Nama</button>
+                    <button class="btn" onclick="saveCertificateData()">Simpan</button>
+                    <button class="btn" onclick="downloadCertificatePDF()">Download PDF</button> <button
+                        class="btn secondary" onclick="goLeaderboard()">Leaderboard</button>
                 </div>
-
-                <div class="footer">
-                    <div class="qr">
-                        QR<br>VERIFY
-                    </div>
-
-                    <div class="sign">
-                        Banjarmasin, <span id="dateNow"></span>
-                        <div class="line"></div>
-                        Guru Pembimbing
-                    </div>
-                </div>
-            </div>
-
-            <div class="actions">
-                <button class="btn secondary" onclick="window.location.href='evaluasi.html'">← Kembali</button>
-                <button class="btn" onclick="editName()">Isi Nama</button>
-                <button class="btn" onclick="window.print()">Download / Print</button>
-                <button class="btn" onclick="window.location.href='leaderboard.html'">
-                    Lihat Leaderboard
-                </button>
-            </div>
-        </section>
+            </section>
+        </div>
     </main>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
     <script>
-        const savedName = localStorage.getItem("studentName") || "Nama Siswa";
-        const evalScore = Number(localStorage.getItem("evaluasiScore") || 0);
-        const totalScore = Number(localStorage.getItem("totalScore") || 0);
+        const savedName =
+            localStorage.getItem("certificateName") ||
+            localStorage.getItem("studentName") ||
+            "Nama Siswa";
+
+        const evalScore = Number(
+            localStorage.getItem("certificateEvalScore") ||
+            localStorage.getItem("evaluasiScore") ||
+            0
+        );
+
+        const totalScore = Number(
+            localStorage.getItem("certificateTotalScore") ||
+            localStorage.getItem("totalScore") ||
+            0
+        );
+
+        let predicate =
+            localStorage.getItem("certificatePredicate") ||
+            localStorage.getItem("resultPredicate") ||
+            "Pemula";
+        // cek akses sertifikat
+        const level1Done =
+            localStorage.getItem("level1Done") === "true" ||
+            localStorage.getItem("level1Status") === "done";
+
+        const level2Done =
+            localStorage.getItem("level2Done") === "true" ||
+            localStorage.getItem("level2Status") === "done";
+
+        const level3Done =
+            localStorage.getItem("level3Done") === "true" ||
+            localStorage.getItem("level3Status") === "done";
+
+        const evaluasiDone =
+            localStorage.getItem("evaluasiPassed") === "true" ||
+            localStorage.getItem("certificateUnlocked") === "true";
+
+        const certificateAllowed =
+            level1Done &&
+            level2Done &&
+            level3Done &&
+            evaluasiDone;
+
+        if (!certificateAllowed) {
+            alert("🔒 Sertifikat terbuka setelah Level 1, Level 2, Level 3, dan Evaluasi selesai!");
+            window.location.href = "dashboard.html";
+        }
+
+        if (!localStorage.getItem("resultPredicate")) {
+            if (evalScore >= 90) predicate = "Lab Master";
+            else if (evalScore >= 80) predicate = "Lab Assistant";
+            else if (evalScore >= 75) predicate = "Junior Chemist";
+        }
 
         document.getElementById("studentName").innerText = savedName;
         document.getElementById("evalScore").innerText = evalScore;
         document.getElementById("totalScore").innerText = totalScore;
-
-        let predicate = "Pemula";
-        if (evalScore >= 90) predicate = "Lab Master";
-        else if (evalScore >= 80) predicate = "Lab Assistant";
-        else if (evalScore >= 75) predicate = "Junior Chemist";
-
         document.getElementById("predicate").innerText = predicate;
 
         const today = new Date();
-        document.getElementById("dateNow").innerText =
+        const certificateDate = localStorage.getItem("certificateDate") ||
             today.toLocaleDateString("id-ID", {
                 day: "numeric",
                 month: "long",
                 year: "numeric"
             });
 
+        localStorage.setItem("certificateDate", certificateDate);
+        document.getElementById("dateNow").innerText = certificateDate;
+        const verifyCode =
+            localStorage.getItem("certificateVerifyCode") ||
+            `LCT-${new Date().getFullYear()}-${savedName
+                .replace(/\s+/g, "")
+                .toUpperCase()}-${totalScore}`;
+
+        localStorage.setItem("certificateVerifyCode", verifyCode);
+
+        document.getElementById("verifyCode").innerText = verifyCode;
+
         function editName() {
-            const name = prompt("Masukkan nama siswa:");
+            const name = prompt("Masukkan nama siswa:", localStorage.getItem("studentName") || "");
+
             if (name && name.trim() !== "") {
-                localStorage.setItem("studentName", name);
-                document.getElementById("studentName").innerText = name;
+                localStorage.setItem("studentName", name.trim());
+                document.getElementById("studentName").innerText = name.trim();
             }
         }
+
+        function saveCertificateData() {
+            const name = localStorage.getItem("studentName") || "Nama Siswa";
+
+            localStorage.setItem("certificateUnlocked", "true");
+            localStorage.setItem("certificateSaved", "true");
+            localStorage.setItem("certificateName", name);
+            localStorage.setItem("certificateEvalScore", evalScore);
+            localStorage.setItem("certificateTotalScore", totalScore);
+            localStorage.setItem("certificatePredicate", predicate);
+            localStorage.setItem("certificateDate", certificateDate);
+
+            saveToLeaderboard();
+
+            alert("✅ Data sertifikat berhasil disimpan.");
+        }
+
+        function saveToLeaderboard() {
+            const name = localStorage.getItem("studentName") || "Nama Siswa";
+            const leaderboard = JSON.parse(localStorage.getItem("leaderboard") || "[]");
+
+            const existingIndex = leaderboard.findIndex(item => item.name === name);
+
+            const data = {
+                name: name,
+                score: totalScore,
+                evalScore: evalScore,
+                predicate: predicate,
+                date: certificateDate
+            };
+
+            if (existingIndex >= 0) {
+                leaderboard[existingIndex] = data;
+            } else {
+                leaderboard.push(data);
+            }
+
+            leaderboard.sort((a, b) => Number(b.score) - Number(a.score));
+            localStorage.setItem("leaderboard", JSON.stringify(leaderboard));
+        }
+
+
+        function downloadCertificatePDF() {
+            const btn = document.querySelector('button[onclick="downloadCertificatePDF()"]');
+            btn.disabled = true;
+            btn.innerText = "Membuat PDF...";
+
+            const name = localStorage.getItem("studentName") || "Nama Siswa";
+            localStorage.setItem("certificateName", name);
+            localStorage.setItem("certificateEvalScore", evalScore);
+            localStorage.setItem("certificateTotalScore", totalScore);
+            localStorage.setItem("certificatePredicate", predicate);
+            localStorage.setItem("certificateDate", certificateDate);
+            localStorage.setItem("certificateUnlocked", "true");
+            localStorage.setItem("certificateSaved", "true");
+            saveToLeaderboard();
+
+            const { jsPDF } = window.jspdf;
+
+            const pdf = new jsPDF({
+                orientation: "landscape",
+                unit: "mm",
+                format: "a4"
+            });
+
+            const studentName = localStorage.getItem("certificateName") || "Peserta";
+            const finalScore = localStorage.getItem("certificateEvalScore") || "0";
+            const totalScorePDF = localStorage.getItem("certificateTotalScore") || "0";
+            const predicatePDF = localStorage.getItem("certificatePredicate") || "Pemula";
+            const date = localStorage.getItem("certificateDate") || certificateDate;
+
+            pdf.setFillColor(255, 255, 255);
+            pdf.rect(0, 0, 297, 210, "F");
+
+            pdf.setDrawColor(15, 118, 110);
+            pdf.setLineWidth(2);
+            pdf.roundedRect(6, 6, 285, 198, 6, 6);
+
+            pdf.setDrawColor(180, 220, 215);
+            pdf.setLineWidth(0.6);
+            pdf.roundedRect(13, 13, 271, 184, 4, 4);
+            function logoBox(x, label) {
+                pdf.setDrawColor(15, 118, 110);
+                pdf.setLineWidth(1);
+                pdf.roundedRect(x, 16, 24, 24, 3, 3);
+
+                pdf.setTextColor(15, 118, 110);
+                pdf.setFont("helvetica", "bold");
+                pdf.setFontSize(7);
+                pdf.text(label, x + 12, 27, { align: "center" });
+            }
+
+            logoBox(18, "BTIKP");
+            logoBox(255, "SMK");
+
+            pdf.setTextColor(15, 118, 110);
+            pdf.setFont("helvetica", "bold");
+            pdf.setFontSize(26);
+            pdf.text("SERTIFIKAT PENCAPAIAN", 148.5, 43, { align: "center" });
+
+            pdf.setTextColor(30, 41, 59);
+            pdf.setFontSize(14);
+            pdf.text("LABYRINTH OF CHEMICAL TOOLS", 148.5, 55, { align: "center" });
+
+            pdf.setFont("helvetica", "normal");
+            pdf.setFontSize(12);
+            pdf.text("Diberikan kepada:", 148.5, 68, { align: "center" });
+
+            pdf.setTextColor(15, 23, 42);
+            pdf.setFont("helvetica", "bold");
+            pdf.setFontSize(26);
+            pdf.text(studentName, 148.5, 84, { align: "center" });
+
+            pdf.setDrawColor(15, 118, 110);
+            pdf.line(98, 90, 199, 90);
+
+            pdf.setTextColor(51, 65, 85);
+            pdf.setFont("helvetica", "normal");
+            pdf.setFontSize(11);
+            pdf.text("Telah berhasil menyelesaikan pembelajaran gamifikasi", 148.5, 103, { align: "center" });
+            pdf.text("pengenalan alat laboratorium kimia dan evaluasi akhir.", 148.5, 111, { align: "center" });
+
+            function scoreCard(x, title, value) {
+                pdf.setFillColor(236, 254, 255);
+                pdf.setDrawColor(15, 118, 110);
+                pdf.roundedRect(x, 124, 58, 26, 4, 4, "FD");
+
+                pdf.setTextColor(15, 118, 110);
+                pdf.setFont("helvetica", "bold");
+                pdf.setFontSize(8);
+                pdf.text(title, x + 29, 132, { align: "center" });
+
+                pdf.setTextColor(0, 0, 0);
+                pdf.setFontSize(16);
+                pdf.text(String(value), x + 29, 143, { align: "center" });
+            }
+
+            scoreCard(58, "Nilai Evaluasi", finalScore);
+            scoreCard(119, "Total Skor", totalScorePDF);
+            scoreCard(180, "Predikat", predicatePDF);
+
+            const certId =
+                localStorage.getItem("certificateVerifyCode") ||
+                `LCT-${new Date().getFullYear()}-${studentName
+                    .replace(/\s+/g, "")
+                    .toUpperCase()}-${totalScorePDF}`;
+
+            pdf.setDrawColor(15, 118, 110);
+            pdf.setFillColor(236, 254, 255);
+            pdf.setLineWidth(1);
+            pdf.roundedRect(22, 160, 52, 25, 4, 4, "FD");
+
+            pdf.setTextColor(15, 118, 110);
+            pdf.setFont("helvetica", "bold");
+            pdf.setFontSize(7);
+            pdf.text("KODE VERIFIKASI", 48, 168, { align: "center" });
+
+            pdf.setTextColor(15, 23, 42);
+            pdf.setFontSize(7);
+            pdf.text(certId, 48, 176, { align: "center", maxWidth: 46 });
+
+            localStorage.setItem("certificateVerifyCode", certId);
+
+
+            localStorage.setItem("certificateVerifyCode", certId);
+            pdf.setTextColor(15, 23, 42);
+            pdf.setFont("helvetica", "normal");
+            pdf.setFontSize(11);
+            pdf.text(`Banjarmasin, ${date}`, 230, 165, { align: "center" });
+
+            pdf.line(203, 183, 257, 183);
+            pdf.text("Guru Pembimbing", 230, 190, { align: "center" });
+
+            btn.disabled = false;
+            btn.innerText = "Download PDF";
+
+            pdf.save(`Sertifikat-${studentName}.pdf`);
+        }
+
+        function goLeaderboard() {
+            const password = prompt("🔒 Leaderboard Guru\n\nMasukkan kata sandi guru:");
+
+            if (password === null) return;
+
+            if (password !== "guru123") {
+                alert("❌ Kata sandi salah!");
+                return;
+            }
+
+            localStorage.setItem("teacherModeAccess", "true");
+            window.location.href = "leaderboard.html";
+        }
+
+        function scaleGame() {
+            const wrapper = document.querySelector(".stage-wrapper");
+            if (!wrapper) return;
+
+            if (window.innerWidth <= 900) {
+                wrapper.style.transform = "none";
+                return;
+            }
+
+            const scaleX = window.innerWidth / 1280;
+            const scaleY = window.innerHeight / 720;
+            const scale = Math.min(scaleX, scaleY);
+
+            wrapper.style.transform = `scale(${scale})`;
+        }
+
+        window.addEventListener("load", () => {
+            scaleGame();
+
+            if ("serviceWorker" in navigator) {
+                navigator.serviceWorker
+                    .register("../service-worker.js")
+                    .catch(() => {
+                        console.log("Service Worker belum ditemukan.");
+                    });
+            }
+        });
+
+
+        window.addEventListener("resize", scaleGame);
+        window.addEventListener("orientationchange", scaleGame);
     </script>
+
+    <script src="../js/audio-system.js"></script>
+    <script src="../js/transition.js"></script>
 </body>
 
 </html>

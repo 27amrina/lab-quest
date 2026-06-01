@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Teacher Mode</title>
+
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#020617">
+    <meta name="background-color" content="#020617">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Labyrinth Chemical Tools">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Labyrinth Chemical Tools">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Poppins, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #020617;
+            color: white;
+            touch-action: manipulation;
+        }
+
+        button {
+            font-family: inherit;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .page {
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background:
+                linear-gradient(rgba(2, 6, 23, .82), rgba(2, 6, 23, .95)),
+                url("../assets/images/lab-modern.jpg");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .stage-wrapper {
+            width: 1280px;
+            height: 720px;
+            transform-origin: center center;
+            flex: 0 0 auto;
+        }
+
+        .stage {
+            width: 1280px;
+            height: 720px;
+            background: rgba(15, 23, 42, .95);
+            border: 3px solid #22d3ee;
+            border-radius: 24px;
+            padding: 28px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 40px rgba(34, 211, 238, .25);
+        }
+
+        .header {
+            height: 78px;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(255, 255, 255, .12);
+            padding-bottom: 14px;
+        }
+
+        .title {
+            font-size: 30px;
+            font-weight: 900;
+            color: #67e8f9;
+            line-height: 1.15;
+            text-shadow: 0 0 12px rgba(103, 232, 249, .45);
+        }
+
+        .badge {
+            padding: 12px 22px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #0891b2, #16a34a);
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .audio-btn {
+            border: none;
+            height: 42px;
+            min-width: 120px;
+            padding: 0 14px;
+            border-radius: 12px;
+            color: white;
+            font-size: 14px;
+            font-weight: 900;
+            cursor: pointer;
+            background: linear-gradient(135deg, #7c3aed, #06b6d4);
+            box-shadow: 0 4px 0 #075985;
+        }
+
+        .audio-btn.off {
+            background: #475569;
+            box-shadow: 0 4px 0 #1e293b;
+        }
+
+        .content {
+            margin-top: 22px;
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: 330px 1fr;
+            gap: 22px;
+            overflow: hidden;
+        }
+
+        .panel {
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 22px;
+            padding: 22px;
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        .panel-left,
+        .panel-right {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .panel h2 {
+            color: #67e8f9;
+            margin-bottom: 18px;
+            font-size: 26px;
+            flex-shrink: 0;
+        }
+
+        .stats-area {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .stat {
+            padding: 16px;
+            border-radius: 16px;
+            background: rgba(15, 23, 42, .85);
+            margin-bottom: 14px;
+            border: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .stat span {
+            display: block;
+            color: #cbd5e1;
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .stat strong {
+            font-size: 32px;
+            color: #22c55e;
+        }
+
+        #tableBox {
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .table-wrap {
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            border-radius: 14px;
+        }
+
+        .table-wrap::-webkit-scrollbar,
+        .stats-area::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        .table-wrap::-webkit-scrollbar-thumb,
+        .stats-area::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #22c55e, #06b6d4);
+            border-radius: 20px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 720px;
+            border-collapse: collapse;
+            font-size: 16px;
+        }
+
+        th,
+        td {
+            padding: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, .12);
+            text-align: left;
+        }
+
+        th {
+            color: #67e8f9;
+            font-weight: 900;
+            position: sticky;
+            top: 0;
+            background: rgba(15, 23, 42, .98);
+            z-index: 2;
+        }
+
+        td {
+            color: #e2e8f0;
+        }
+
+        .empty {
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #cbd5e1;
+            font-size: 22px;
+            text-align: center;
+        }
+
+        .button-area {
+            margin-top: auto;
+            flex-shrink: 0;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            border-top: 1px solid rgba(255, 255, 255, .1);
+            padding-top: 12px;
+        }
+
+        .btn {
+            width: 100%;
+            border: none;
+            padding: 10px 12px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #22c55e, #06b6d4);
+            color: white;
+            font-size: 13px;
+            font-weight: 900;
+            cursor: pointer;
+            height: 44px;
+            min-height: 44px;
+            box-shadow: 0 4px 0 #075985;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .btn.secondary {
+            background: #334155;
+            box-shadow: 0 4px 0 #1e293b;
+        }
+
+        .btn.danger {
+            background: linear-gradient(135deg, #f97316, #ef4444);
+            box-shadow: 0 4px 0 #7f1d1d;
+        }
+
+        .btn:active {
+            transform: scale(.97);
+            box-shadow: none;
+        }
+
+        .access-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background:
+                linear-gradient(rgba(2, 6, 23, .9), rgba(2, 6, 23, .97)),
+                url("../assets/images/lab-modern.jpg");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .access-box {
+            width: 440px;
+            max-width: 100%;
+            padding: 30px;
+            border-radius: 24px;
+            background: rgba(15, 23, 42, .96);
+            border: 3px solid #22d3ee;
+            box-shadow: 0 0 40px rgba(34, 211, 238, .3);
+            text-align: center;
+        }
+
+        .access-box h2 {
+            color: #67e8f9;
+            margin-bottom: 12px;
+            font-size: 28px;
+        }
+
+        .access-box p {
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .password-input {
+            width: 100%;
+            height: 52px;
+            border: 2px solid rgba(34, 211, 238, .4);
+            border-radius: 15px;
+            background: rgba(2, 6, 23, .8);
+            color: white;
+            font-size: 18px;
+            font-weight: 800;
+            padding: 0 16px;
+            outline: none;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        .error-text {
+            min-height: 24px;
+            color: #f87171;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 900px) {
+
+            html,
+            body {
+                width: 100%;
+                min-height: 100%;
+                height: auto;
+                overflow-x: hidden;
+                overflow-y: auto;
+            }
+
+            .page {
+                width: 100%;
+                min-height: 100dvh;
+                height: auto;
+                padding: 8px;
+                align-items: flex-start;
+                overflow-y: auto;
+                overflow-x: hidden;
+            }
+
+            .stage-wrapper {
+                width: 100%;
+                max-width: 430px;
+                height: auto;
+                transform: none !important;
+                margin: 0 auto;
+            }
+
+            .stage {
+                width: 100%;
+                height: auto;
+                min-height: calc(100dvh - 16px);
+                padding: 12px;
+                border-radius: 20px;
+                border-width: 2px;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .header {
+                height: 64px;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                gap: 5px;
+                text-align: left;
+                padding-bottom: 6px;
+            }
+
+            .title {
+                font-size: 13px;
+                line-height: 1.1;
+                max-width: 42%;
+            }
+
+            .audio-btn {
+                height: 26px;
+                min-width: 72px;
+                padding: 0 6px;
+                border-radius: 8px;
+                font-size: 8px;
+                box-shadow: 0 2px 0 #075985;
+            }
+
+            .badge {
+                font-size: 8px;
+                padding: 5px 8px;
+                border-radius: 999px;
+            }
+
+            .badge {
+                font-size: 13px;
+                padding: 10px 16px;
+                border-radius: 999px;
+            }
+
+            .content {
+                margin-top: 14px;
+                flex: 1;
+                min-height: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+                overflow: hidden;
+            }
+
+            .panel {
+                width: 100%;
+                border-radius: 18px;
+                padding: 14px;
+            }
+
+            .panel-left {
+                flex-shrink: 0;
+            }
+
+            .panel-right {
+                flex: 1;
+                min-height: 420px;
+                max-height: 56vh;
+            }
+
+            .panel h2 {
+                font-size: 22px;
+                text-align: center;
+                margin-bottom: 12px;
+            }
+
+            .stats-area {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+                overflow: visible;
+                padding-right: 0;
+            }
+
+            .stat {
+                padding: 10px;
+                border-radius: 14px;
+                margin-bottom: 0;
+                text-align: center;
+            }
+
+            .stat span {
+                font-size: 10px;
+                line-height: 1.25;
+                margin-bottom: 5px;
+            }
+
+            .stat strong {
+                font-size: 22px;
+            }
+
+            #tableBox {
+                flex: 1;
+                min-height: 260px;
+                overflow: hidden;
+            }
+
+            .table-wrap {
+                height: 100%;
+                overflow: auto;
+                scrollbar-width: thin;
+            }
+
+            .table-wrap::-webkit-scrollbar {
+                width: 6px;
+                height: 6px;
+            }
+
+            table {
+                min-width: 560px;
+                font-size: 12px;
+            }
+
+            th,
+            td {
+                padding: 9px;
+            }
+
+            .empty {
+                font-size: 15px;
+                min-height: 240px;
+            }
+
+            .button-area {
+                margin-top: auto;
+                padding-top: 8px;
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 6px;
+                border-top: 1px solid rgba(255, 255, 255, .1);
+            }
+
+            .btn {
+                width: 100%;
+                min-width: 0;
+                height: 34px;
+                min-height: 34px;
+                padding: 4px 5px;
+                font-size: 9px;
+                border-radius: 8px;
+                box-shadow: 0 3px 0 #075985;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .btn.secondary {
+                box-shadow: 0 3px 0 #1e293b;
+            }
+
+            .btn.danger {
+                box-shadow: 0 3px 0 #7f1d1d;
+            }
+
+            .access-screen {
+                padding: 12px;
+            }
+
+            .access-box {
+                width: 100%;
+                max-width: 430px;
+                padding: 20px;
+                border-radius: 18px;
+                border-width: 2px;
+            }
+
+            .access-box h2 {
+                font-size: 22px;
+            }
+
+            .access-box p {
+                font-size: 13px;
+            }
+
+            .password-input {
+                height: 46px;
+                font-size: 15px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .stage {
+                max-width: 360px;
+                padding: 10px;
+            }
+
+            .title {
+                font-size: 20px;
+            }
+
+            .badge {
+                font-size: 12px;
+                padding: 8px 14px;
+            }
+
+            .panel h2 {
+                font-size: 18px;
+            }
+
+            .stat span {
+                font-size: 9px;
+            }
+
+            .stat strong {
+                font-size: 19px;
+            }
+
+            .panel-right {
+                min-height: 400px;
+                max-height: 58vh;
+            }
+
+            table {
+                min-width: 520px;
+                font-size: 11px;
+            }
+
+            th,
+            td {
+                padding: 8px;
+            }
+
+            .button-area {
+                gap: 5px;
+            }
+
+            .btn {
+                height: 31px;
+                min-height: 31px;
+                font-size: 8px;
+                border-radius: 7px;
+                padding: 3px 4px;
+            }
+        }
+
+        @media (min-width: 431px) and (max-width: 900px) {
+            .stage-wrapper {
+                max-width: 480px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="accessScreen" class="access-screen">
+        <div class="access-box">
+            <h2>🔒 Teacher Mode</h2>
+            <p>Masukkan kata sandi guru untuk membuka dashboard data siswa.</p>
+
+            <input id="passwordInput" class="password-input" type="password" placeholder="Kata sandi guru">
+
+            <div id="errorText" class="error-text"></div>
+
+            <button class="btn" onclick="checkTeacherPassword()">Masuk</button>
+            <button class="btn secondary" onclick="window.location.href='dashboard.html'">Dashboard</button>
+        </div>
+    </div>
+
+    <div class="page">
+        <div class="stage-wrapper">
+            <section class="stage">
+                <div class="header">
+                    <div class="title">LABYRINTH OF CHEMICAL TOOLS</div>
+                    <div class="badge">TEACHER MODE</div>
+                </div>
+
+                <div class="content">
+                    <aside class="panel panel-left">
+                        <h2>Dashboard Guru</h2>
+
+                        <div class="stats-area">
+                            <div class="stat">
+                                <span>Total Data Siswa</span>
+                                <strong id="totalStudents">0</strong>
+                            </div>
+
+                            <div class="stat">
+                                <span>Skor Tertinggi</span>
+                                <strong id="highestScore">0</strong>
+                            </div>
+
+                            <div class="stat">
+                                <span>Rata-rata Skor</span>
+                                <strong id="averageScore">0</strong>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <main class="panel panel-right">
+                        <h2>Data Hasil Belajar Siswa</h2>
+
+                        <div id="tableBox"></div>
+
+                        <div class="button-area">
+                            <button class="btn" onclick="exportCSV()">CSV</button>
+                            <button class="btn danger" onclick="resetAll()">Reset</button>
+
+                            <button class="btn secondary" onclick="window.location.href='dashboard.html'">
+                                ← Dashboard
+                            </button>
+
+                            <button class="btn secondary" onclick="logoutTeacher()">Keluar →</button>
+                        </div>
+                    </main>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        const teacherAudioState = {
+            enabled:
+                localStorage.getItem("teacherAudioEnabled") === null
+                    ? true
+                    : localStorage.getItem("teacherAudioEnabled") === "true",
+
+            sounds: {
+                bgm: new Audio("../assets/audio/bgm.mp3"),
+                click: new Audio("../assets/audio/click.mp3")
+            }
+        };
+
+        teacherAudioState.sounds.bgm.loop = true;
+        teacherAudioState.sounds.bgm.volume = 0.22;
+        teacherAudioState.sounds.click.volume = 0.65;
+
+        function startTeacherAudio() {
+            if (!teacherAudioState.enabled) return;
+            teacherAudioState.sounds.bgm.play().catch(() => { });
+        }
+
+        function stopTeacherAudio() {
+            teacherAudioState.sounds.bgm.pause();
+            teacherAudioState.sounds.bgm.currentTime = 0;
+        }
+
+        function updateTeacherAudioButton() {
+            const btn = document.getElementById("audioToggleBtn");
+            if (!btn) return;
+
+            btn.innerText = teacherAudioState.enabled
+                ? "🔊 Audio ON"
+                : "🔇 Audio OFF";
+
+            btn.classList.toggle("off", !teacherAudioState.enabled);
+        }
+
+        function toggleTeacherAudio(event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+
+            teacherAudioState.enabled = !teacherAudioState.enabled;
+
+            localStorage.setItem("teacherAudioEnabled", teacherAudioState.enabled);
+
+            if (teacherAudioState.enabled) {
+                startTeacherAudio();
+                teacherAudioState.sounds.click.play().catch(() => { });
+            } else {
+                stopTeacherAudio();
+            }
+
+            updateTeacherAudioButton();
+        }
+        const TEACHER_PASSWORD = "guru123";
+
+        function checkAccess() {
+            const access = localStorage.getItem("teacherModeAccess");
+
+            if (access === "true") {
+                document.getElementById("accessScreen").style.display = "none";
+                renderTeacherMode();
+            } else {
+                document.getElementById("accessScreen").style.display = "flex";
+                document.getElementById("passwordInput").focus();
+            }
+        }
+
+        function checkTeacherPassword() {
+            const input = document.getElementById("passwordInput").value.trim();
+            const errorText = document.getElementById("errorText");
+
+            if (input !== TEACHER_PASSWORD) {
+                errorText.innerText = "❌ Kata sandi salah!";
+                localStorage.setItem("teacherModeAccess", "false");
+                return;
+            }
+
+            localStorage.setItem("teacherModeAccess", "true");
+            localStorage.setItem("teacherLoginTime", new Date().toLocaleString("id-ID"));
+
+            document.getElementById("accessScreen").style.display = "none";
+            renderTeacherMode();
+        }
+
+        document.getElementById("passwordInput").addEventListener("keydown", function (e) {
+            if (e.key === "Enter") {
+                checkTeacherPassword();
+            }
+        });
+
+        function logoutTeacher() {
+            localStorage.removeItem("teacherModeAccess");
+            localStorage.removeItem("teacherLoginTime");
+
+            document.getElementById("passwordInput").value = "";
+            document.getElementById("errorText").innerText = "";
+            document.getElementById("accessScreen").style.display = "flex";
+
+            window.location.href = "dashboard.html";
+        }
+
+        function getLeaderboard() {
+            return JSON.parse(localStorage.getItem("leaderboard") || "[]");
+        }
+
+        function renderTeacherMode() {
+            const data = getLeaderboard();
+            const tableBox = document.getElementById("tableBox");
+
+            document.getElementById("totalStudents").innerText = data.length;
+
+            if (data.length === 0) {
+                document.getElementById("highestScore").innerText = 0;
+                document.getElementById("averageScore").innerText = 0;
+                tableBox.innerHTML = `<div class="empty">Belum ada data siswa.</div>`;
+                return;
+            }
+
+            const highest = Math.max(...data.map(item => Number(item.score) || 0));
+            const average = Math.round(
+                data.reduce((sum, item) => sum + (Number(item.score) || 0), 0) / data.length
+            );
+
+            document.getElementById("highestScore").innerText = highest;
+            document.getElementById("averageScore").innerText = average;
+
+            let html = `
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama</th>
+                                <th>Skor</th>
+                                <th>Tanggal</th>
+                                <th>Predikat</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+
+            data.forEach((item, index) => {
+                const score = Number(item.score) || 0;
+
+                html += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${item.name || "-"}</td>
+                        <td>${score}</td>
+                        <td>${item.date || "-"}</td>
+                        <td>${getPredicate(score)}</td>
+                    </tr>
+                `;
+            });
+
+            html += `
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            tableBox.innerHTML = html;
+        }
+
+        function getPredicate(score) {
+            if (score >= 500) return "Lab Master";
+            if (score >= 350) return "Lab Assistant";
+            if (score >= 200) return "Junior Chemist";
+            return "Pemula Lab";
+        }
+
+        function resetAll() {
+            const confirmReset = confirm(
+                "Yakin ingin menghapus SEMUA data siswa?\n\nData leaderboard, sertifikat, skor, evaluasi, progress, dan level akan dihapus."
+            );
+
+            if (!confirmReset) return;
+
+            localStorage.removeItem("leaderboard");
+
+            localStorage.removeItem("studentName");
+            localStorage.removeItem("certificateSaved");
+            localStorage.removeItem("certificateName");
+            localStorage.removeItem("certificateEvalScore");
+            localStorage.removeItem("certificateTotalScore");
+            localStorage.removeItem("certificatePredicate");
+            localStorage.removeItem("certificateDate");
+
+            localStorage.removeItem("miniQuizScore");
+            localStorage.removeItem("miniQuizPassed");
+            localStorage.removeItem("evaluasiScore");
+            localStorage.removeItem("evaluasiPassed");
+
+            localStorage.removeItem("level1Done");
+            localStorage.removeItem("level2Done");
+            localStorage.removeItem("level3Done");
+
+            localStorage.removeItem("level2Unlocked");
+            localStorage.removeItem("level3Unlocked");
+            localStorage.removeItem("evaluasiUnlocked");
+
+            localStorage.removeItem("level1Score");
+            localStorage.removeItem("level2Score");
+            localStorage.removeItem("level3Score");
+            localStorage.removeItem("labQuestScore");
+            localStorage.removeItem("totalScore");
+
+            localStorage.removeItem("learningProgress");
+            localStorage.removeItem("badges");
+
+            localStorage.removeItem("level1SavedState");
+            localStorage.removeItem("level2SavedState");
+            localStorage.removeItem("level3SavedState");
+            localStorage.removeItem("miniQuizSavedState");
+            localStorage.removeItem("evaluasiSavedState");
+
+            localStorage.removeItem("level1FinalResult");
+            localStorage.removeItem("level2FinalResult");
+            localStorage.removeItem("level3FinalResult");
+            localStorage.removeItem("evaluasiFinalResult");
+
+            alert("✅ Semua data siswa berhasil dihapus.");
+
+            renderTeacherMode();
+        }
+
+        function exportCSV() {
+            const data = getLeaderboard();
+
+            if (data.length === 0) {
+                alert("Belum ada data untuk diexport.");
+                return;
+            }
+
+            let csv = "No,Nama,Skor,Tanggal,Predikat\n";
+
+            data.forEach((item, index) => {
+                const score = Number(item.score) || 0;
+                csv += `${index + 1},${item.name || "-"},${score},${item.date || "-"},${getPredicate(score)}\n`;
+            });
+
+            const blob = new Blob([csv], {
+                type: "text/csv;charset=utf-8"
+            });
+
+            const url = URL.createObjectURL(blob);
+
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "hasil-belajar-labyrinth.csv";
+            a.click();
+
+            URL.revokeObjectURL(url);
+        }
+
+        function scaleGame() {
+            const wrapper = document.querySelector(".stage-wrapper");
+            if (!wrapper) return;
+
+            if (window.innerWidth <= 900) {
+                wrapper.style.transform = "none";
+                return;
+            }
+
+            const scaleX = window.innerWidth / 1280;
+            const scaleY = window.innerHeight / 720;
+            const scale = Math.min(scaleX, scaleY);
+
+            wrapper.style.transform = `scale(${scale})`;
+        }
+
+        window.addEventListener("load", () => {
+            scaleGame();
+            updateTeacherAudioButton();
+
+            document.addEventListener("pointerdown", () => {
+                startTeacherAudio();
+            }, { once: true });
+            const loginTime = localStorage.getItem("teacherLoginTime");
+
+            if (loginTime) {
+                const lastLogin = new Date(loginTime).getTime();
+                const now = Date.now();
+
+                const maxSession = 1000 * 60 * 60 * 12; // 12 jam
+
+                if ((now - lastLogin) > maxSession) {
+                    localStorage.removeItem("teacherModeAccess");
+                    localStorage.removeItem("teacherLoginTime");
+                }
+            }
+            checkAccess();
+
+
+            if ("serviceWorker" in navigator) {
+                navigator.serviceWorker
+                    .register("../service-worker.js")
+                    .catch(() => {
+                        console.log("Service Worker belum ditemukan.");
+                    });
+            }
+        });
+
+        window.addEventListener("resize", scaleGame);
+        window.addEventListener("orientationchange", scaleGame);
+    </script>
+</body>
+
+</html>

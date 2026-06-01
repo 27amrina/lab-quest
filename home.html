@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#0f766e">
+    <title>Labyrinth of Chemical Tools</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", Arial, sans-serif;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(135deg, #071827, #0f766e);
+            color: white;
+        }
+
+        .splash-screen {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .lab-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.25), transparent 30%),
+                radial-gradient(circle at 80% 70%, rgba(16, 185, 129, 0.25), transparent 30%);
+            animation: bgMove 6s infinite alternate ease-in-out;
+        }
+
+        @keyframes bgMove {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.08);
+            }
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -80px;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+            animation: bubbleUp 8s infinite ease-in;
+        }
+
+        .bubble:nth-child(1) {
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .bubble:nth-child(2) {
+            left: 25%;
+            animation-delay: 2s;
+            width: 18px;
+            height: 18px;
+        }
+
+        .bubble:nth-child(3) {
+            left: 45%;
+            animation-delay: 1s;
+            width: 30px;
+            height: 30px;
+        }
+
+        .bubble:nth-child(4) {
+            left: 70%;
+            animation-delay: 3s;
+        }
+
+        .bubble:nth-child(5) {
+            left: 85%;
+            animation-delay: 1.5s;
+            width: 15px;
+            height: 15px;
+        }
+
+        @keyframes bubbleUp {
+            0% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-110vh);
+                opacity: 0;
+            }
+        }
+
+        .content {
+            z-index: 2;
+            width: 90%;
+            max-width: 1050px;
+            min-height: 620px;
+            padding: 40px;
+            border-radius: 32px;
+            background: rgba(15, 23, 42, 0.88);
+            border: 3px solid rgba(125, 211, 252, 0.6);
+            box-shadow: 0 0 40px rgba(34, 211, 238, 0.35);
+            text-align: center;
+            position: relative;
+        }
+
+        .logos {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .logo-box {
+            width: 130px;
+            height: 130px;
+            border-radius: 24px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0f172a;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 10px;
+        }
+
+        .logo-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        h1 {
+            font-size: 54px;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            color: #67e8f9;
+            text-shadow: 0 0 18px rgba(103, 232, 249, 0.8);
+        }
+
+        .subtitle {
+            font-size: 24px;
+            margin-bottom: 36px;
+            color: #e0f2fe;
+        }
+
+        .start-btn {
+            border: none;
+            padding: 20px 48px;
+            border-radius: 18px;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            background: linear-gradient(135deg, #22c55e, #06b6d4);
+            color: white;
+            box-shadow: 0 10px 0 #075985;
+            transition: 0.2s;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 0 #075985;
+        }
+
+        .start-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 5px 0 #075985;
+        }
+
+        .mentor {
+            position: absolute;
+            right: -30px;
+            bottom: -20px;
+            width: 230px;
+            animation: mentorEnter 1.4s ease-out forwards, mentorFloat 3s infinite ease-in-out 1.5s;
+        }
+
+        @keyframes mentorEnter {
+            from {
+                transform: translateX(250px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes mentorFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        .dialog {
+            position: absolute;
+            right: 180px;
+            bottom: 120px;
+            background: white;
+            color: #0f172a;
+            padding: 18px 22px;
+            border-radius: 22px;
+            width: 280px;
+            font-weight: bold;
+            opacity: 0;
+            animation: dialogShow 1s ease forwards 1.2s;
+        }
+
+        .dialog::after {
+            content: "";
+            position: absolute;
+            right: -18px;
+            bottom: 25px;
+            border-width: 12px 0 12px 20px;
+            border-style: solid;
+            border-color: transparent transparent transparent white;
+        }
+
+        @keyframes dialogShow {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .audio-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            border: none;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            font-size: 24px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 34px;
+            }
+
+            .subtitle {
+                font-size: 18px;
+            }
+
+            .logos {
+                gap: 15px;
+            }
+
+            .logo-box {
+                width: 95px;
+                height: 95px;
+            }
+
+            .mentor,
+            .dialog {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<script>
+    if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("service-worker.js")
+            .then(() => console.log("Service Worker berhasil didaftarkan"))
+            .catch(error => console.log("Service Worker gagal:", error));
+    }
+</script>
+
+<body>
+    <section class="splash-screen">
+        <div class="lab-bg"></div>
+
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+
+        <audio id="bgMusic" loop>
+            <source src="assets/audio/lab-backsound.mp3" type="audio/mpeg">
+        </audio>
+
+        <audio id="machineSound">
+            <source src="assets/audio/machine-effect.mp3" type="audio/mpeg">
+        </audio>
+
+        <button class="audio-btn" onclick="toggleAudio()">🔊</button>
+
+        <div class="content">
+            <div class="logos">
+                <div class="logo-box">
+                    <img src="assets/images/LOGO BTIKP.png" alt="Logo BTIKP">
+                </div>
+
+                <div class="logo-box">
+                    <img src="assets/images/LOGO BANGGA MELAYANI BANGSA.png" alt="Logo Sekolah">
+                </div>
+            </div>
+
+            <h1>LABYRINTH OF CHEMICAL TOOLS</h1>
+
+            <p class="subtitle">
+                “Temukan alat laboratorium yang hilang”
+            </p>
+
+            <button class="start-btn" onclick="mulaiPetualangan()">
+                MULAI PETUALANGAN
+            </button>
+
+            <div class="dialog">
+                Halo, calon Lab Master!
+                Misi penyelamatan laboratorium akan segera dimulai.
+            </div>
+
+            <img class="mentor" src="assets/images/profesor-kimia.png" alt="Karakter Mentor">
+        </div>
+    </section>
+
+    <script>
+        const bgMusic = document.getElementById("bgMusic");
+        const machineSound = document.getElementById("machineSound");
+        let audioOn = false;
+
+        function toggleAudio() {
+            if (!audioOn) {
+                bgMusic.play();
+                machineSound.play();
+                audioOn = true;
+                document.querySelector(".audio-btn").innerText = "🔇";
+            } else {
+                bgMusic.pause();
+                machineSound.pause();
+                audioOn = false;
+                document.querySelector(".audio-btn").innerText = "🔊";
+            }
+        }
+
+        function mulaiPetualangan() {
+            machineSound.play();
+
+            setTimeout(() => {
+                window.location.href = "pages/story.html";
+            }, 800);
+        }
+    </script>
+    <script src="js/audio-system.js"></script>
+    <script src="js/transition.js"></script>
+</body>
+
+</html>

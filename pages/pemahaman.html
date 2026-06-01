@@ -2,170 +2,199 @@
 <html lang="id">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Pemahaman Materi</title>
+
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#020617">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Labyrinth Chemical Tools">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Labyrinth Chemical Tools">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: "Poppins", Arial, sans-serif;
+            font-family: Poppins, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
+        html,
         body {
-            width: 100vw;
-            height: 100vh;
+            width: 100%;
+            height: 100%;
             overflow: hidden;
             background: #020617;
             color: white;
+            touch-action: manipulation;
+        }
+
+        button {
+            font-family: inherit;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
         }
 
         .page {
             width: 100vw;
             height: 100vh;
+            height: 100dvh;
             display: flex;
             justify-content: center;
             align-items: center;
+            overflow: hidden;
             background:
-                linear-gradient(rgba(2, 6, 23, 0.85), rgba(2, 6, 23, 0.95)),
+                linear-gradient(rgba(2, 6, 23, .85), rgba(2, 6, 23, .95)),
                 url("../assets/images/lab-modern.jpg");
             background-size: cover;
             background-position: center;
         }
 
+        .stage-wrap {
+            width: 1280px;
+            height: 720px;
+            transform-origin: center center;
+            flex: 0 0 auto;
+        }
+
         .stage {
             width: 1280px;
             height: 720px;
-            max-width: 100vw;
-            max-height: 100vh;
-            background: rgba(15, 23, 42, 0.94);
-            border: 3px solid rgba(103, 232, 249, 0.5);
-            border-radius: 28px;
-            box-shadow: 0 0 40px rgba(34, 211, 238, 0.25);
-            padding: 24px;
-            position: relative;
+            background: rgba(15, 23, 42, .95);
+            border: 3px solid #22d3ee;
+            border-radius: 24px;
+            padding: 28px;
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 40px rgba(34, 211, 238, .25);
+            position: relative;
         }
 
         .header {
-            height: 70px;
+            height: 78px;
+            flex-shrink: 0;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
-            padding-bottom: 16px;
+            border-bottom: 2px solid rgba(255, 255, 255, .12);
+            padding-bottom: 14px;
         }
 
         .title {
-            font-size: 28px;
-            font-weight: 800;
+            font-size: 30px;
+            font-weight: 900;
             color: #67e8f9;
-            text-shadow: 0 0 14px rgba(103, 232, 249, 0.7);
+            line-height: 1.15;
+            text-shadow: 0 0 12px rgba(103, 232, 249, .45);
         }
 
         .chapter {
             padding: 12px 22px;
-            border-radius: 18px;
+            border-radius: 16px;
             background: linear-gradient(135deg, #0891b2, #16a34a);
-            font-weight: 700;
+            font-weight: 900;
+            white-space: nowrap;
         }
 
         .main {
-            display: grid;
-            grid-template-columns: 300px 1fr;
-            gap: 24px;
-            height: 570px;
             margin-top: 22px;
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: 330px 1fr;
+            gap: 22px;
+            overflow: hidden;
+        }
+
+        .sidebar,
+        .content {
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 22px;
+            padding: 20px;
+            overflow: hidden;
+            min-height: 0;
         }
 
         .sidebar {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 24px;
-            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content {
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .sidebar::-webkit-scrollbar,
+        .content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb,
+        .content::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #22c55e, #06b6d4);
+            border-radius: 20px;
         }
 
         .mentor {
-            width: 150px;
+            width: 135px;
             display: block;
-            margin: 0 auto 18px;
+            margin: 0 auto 14px;
             animation: float 3s infinite ease-in-out;
+            flex-shrink: 0;
         }
 
         @keyframes float {
-
-            0%,
-            100% {
-                transform: translateY(0);
-            }
-
             50% {
-                transform: translateY(-10px);
+                transform: translateY(-8px);
             }
         }
 
         .mentor-note {
             font-size: 14px;
-            line-height: 1.6;
+            line-height: 1.5;
             color: #cbd5e1;
             text-align: center;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
+            flex-shrink: 0;
         }
 
         .tab-btn {
             width: 100%;
             border: none;
-            padding: 15px 16px;
-            margin-bottom: 12px;
-            border-radius: 16px;
-            background: rgba(15, 23, 42, 0.9);
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            border-radius: 13px;
+            background: rgba(15, 23, 42, .9);
             color: white;
             text-align: left;
-            font-size: 16px;
-            font-weight: 700;
+            font-size: 14px;
+            font-weight: 900;
             cursor: pointer;
             border: 2px solid transparent;
-            transition: 0.2s;
+            min-height: 44px;
         }
 
         .tab-btn:hover,
         .tab-btn.active {
-            background: rgba(34, 211, 238, 0.12);
+            background: rgba(34, 211, 238, .12);
             border-color: #22d3ee;
-            transform: translateX(5px);
-        }
-
-        .content {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 24px;
-            padding: 28px;
-            overflow: hidden;
-            position: relative;
         }
 
         .panel {
             display: none;
-            height: 100%;
-            animation: fadeIn 0.35s ease;
+            min-height: 100%;
         }
 
         .panel.active {
             display: block;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(12px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
         }
 
         .panel h2 {
@@ -181,20 +210,28 @@
             margin-bottom: 18px;
         }
 
-        .grid-list {
+        .grid-list,
+        .tp-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 14px;
+        }
+
+        .item,
+        .tp-card,
+        .indikator-card,
+        .map-col {
+            background: rgba(15, 23, 42, .78);
+            border: 1px solid rgba(255, 255, 255, .08);
+            border-radius: 18px;
+            padding: 16px;
+            color: #e2e8f0;
         }
 
         .item {
             display: flex;
             align-items: center;
             gap: 14px;
-            padding: 16px;
-            border-radius: 16px;
-            background: rgba(15, 23, 42, 0.75);
-            border: 1px solid rgba(255, 255, 255, 0.08);
             font-size: 17px;
             line-height: 1.5;
         }
@@ -211,17 +248,10 @@
             font-weight: 900;
         }
 
-        .tp-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-        }
-
         .tp-card {
-            padding: 18px;
-            border-radius: 18px;
-            background: rgba(15, 23, 42, 0.78);
             border-left: 5px solid #22c55e;
+            font-size: 16px;
+            line-height: 1.5;
         }
 
         .tp-card strong {
@@ -238,28 +268,19 @@
             margin-top: 20px;
         }
 
-        .indikator-card {
-            background: rgba(15, 23, 42, 0.78);
-            border-radius: 20px;
-            padding: 22px;
-            min-height: 300px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .indikator-card h3 {
+        .indikator-card h3,
+        .map-col h3 {
             color: #67e8f9;
-            margin-bottom: 16px;
-            font-size: 21px;
+            margin-bottom: 14px;
         }
 
         .indikator-card p {
             line-height: 2;
-            color: #f8fafc;
             font-size: 16px;
         }
 
         .concept-map {
-            height: 430px;
+            min-height: 430px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -271,39 +292,20 @@
             padding: 15px 24px;
             border-radius: 18px;
             background: linear-gradient(135deg, #0891b2, #16a34a);
-            font-weight: 800;
+            font-weight: 900;
             cursor: pointer;
-            box-shadow: 0 0 18px rgba(34, 211, 238, 0.25);
-            border: 2px solid rgba(255, 255, 255, 0.2);
-            transition: 0.2s;
             text-align: center;
-        }
-
-        .node:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 26px rgba(34, 211, 238, 0.55);
         }
 
         .map-row {
             display: flex;
-            gap: 28px;
-            align-items: stretch;
+            gap: 24px;
             justify-content: center;
         }
 
         .map-col {
-            width: 230px;
-            padding: 14px;
-            border-radius: 20px;
-            background: rgba(15, 23, 42, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 220px;
             text-align: center;
-        }
-
-        .map-col h3 {
-            color: #67e8f9;
-            margin-bottom: 12px;
-            font-size: 18px;
         }
 
         .mini-node {
@@ -314,58 +316,65 @@
             border-radius: 12px;
             border: none;
             cursor: pointer;
-            background: rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, .08);
             color: white;
-            font-weight: 700;
-            transition: 0.2s;
+            font-weight: 800;
         }
 
-        .mini-node:hover {
-            background: rgba(34, 211, 238, 0.22);
-        }
-
-        .bottom-actions {
-            position: absolute;
-            right: 24px;
-            bottom: 22px;
-            display: flex;
-            gap: 12px;
+        .bottom-nav {
+            height: 48px;
+            flex-shrink: 0;
+            margin-top: 14px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
         }
 
         .next-btn,
-        .back-btn {
+        .back-btn,
+        .close-btn {
+            width: 100%;
             border: none;
-            padding: 15px 28px;
-            border-radius: 16px;
-            font-size: 17px;
-            font-weight: 800;
-            cursor: pointer;
+            padding: 10px 12px;
+            border-radius: 13px;
             color: white;
-            transition: 0.2s;
+            font-size: 13px;
+            font-weight: 900;
+            cursor: pointer;
+            height: 44px;
+            min-height: 44px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .back-btn {
             background: #334155;
+            box-shadow: 0 4px 0 #1e293b;
         }
 
-        .next-btn {
+        .next-btn,
+        .close-btn {
             background: linear-gradient(135deg, #22c55e, #06b6d4);
-            box-shadow: 0 7px 0 #075985;
+            box-shadow: 0 4px 0 #075985;
         }
 
-        .next-btn:hover,
-        .back-btn:hover {
-            transform: translateY(-3px);
+        .next-btn:active,
+        .back-btn:active,
+        .close-btn:active {
+            transform: scale(.97);
+            box-shadow: none;
         }
 
         .popup {
             display: none;
             position: absolute;
             inset: 0;
-            background: rgba(2, 6, 23, 0.75);
+            background: rgba(2, 6, 23, .75);
             z-index: 20;
             justify-content: center;
             align-items: center;
+            padding: 20px;
         }
 
         .popup.show {
@@ -374,12 +383,12 @@
 
         .popup-box {
             width: 520px;
+            max-width: 100%;
             padding: 30px;
             border-radius: 28px;
             background: #0f172a;
             border: 3px solid #22d3ee;
-            box-shadow: 0 0 40px rgba(34, 211, 238, 0.35);
-            text-align: left;
+            box-shadow: 0 0 40px rgba(34, 211, 238, .35);
         }
 
         .popup-box h2 {
@@ -395,49 +404,323 @@
 
         .close-btn {
             margin-top: 22px;
-            width: 100%;
-            border: none;
-            padding: 14px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, #22c55e, #06b6d4);
-            color: white;
-            font-weight: 800;
-            font-size: 16px;
-            cursor: pointer;
         }
 
         @media (max-width: 900px) {
-            .stage {
+
+            html,
+            body {
+                width: 100%;
+                height: 100%;
+                overflow: hidden;
+            }
+
+            .page {
                 width: 100vw;
                 height: 100vh;
-                border-radius: 0;
+                height: 100dvh;
+                padding: 6px;
+                align-items: center;
+                overflow: hidden;
+            }
+
+            .stage-wrap {
+                width: 100%;
+                height: 100%;
+                max-width: 430px;
+                transform: none !important;
+                margin: 0 auto;
+            }
+
+            .stage {
+                width: 100%;
+                height: 100%;
+                padding: 8px;
+                border-radius: 16px;
+                border-width: 2px;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .header {
+                height: 58px;
+                flex-shrink: 0;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 5px;
+                text-align: center;
+                padding-bottom: 6px;
+            }
+
+            .title {
+                font-size: 16px;
+                line-height: 1.1;
+            }
+
+            .chapter {
+                font-size: 10px;
+                padding: 5px 12px;
+                border-radius: 999px;
             }
 
             .main {
-                grid-template-columns: 1fr;
-                overflow-y: auto;
-                height: calc(100vh - 120px);
+                margin-top: 8px;
+                flex: 1;
+                min-height: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                overflow: hidden;
             }
 
             .sidebar {
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                gap: 10px;
+                height: 150px;
+                flex-shrink: 0;
+                padding: 10px;
+                border-radius: 14px;
+                overflow: hidden;
             }
 
-            .mentor,
+            .content {
+                flex: 1;
+                min-height: 0;
+                padding: 10px;
+                border-radius: 14px;
+                overflow-y: auto;
+                overflow-x: hidden;
+            }
+
+            .content::-webkit-scrollbar {
+                width: 5px;
+            }
+
+            .mentor {
+                width: 42px;
+                margin-bottom: 4px;
+            }
+
             .mentor-note {
-                display: none;
+                font-size: 8px;
+                line-height: 1.2;
+                margin-bottom: 6px;
+            }
+
+            .tab-btn {
+                display: inline-flex;
+                justify-content: center;
+                align-items: center;
+                width: calc(50% - 4px);
+                min-height: 28px;
+                height: 28px;
+                padding: 3px 4px;
+                margin: 2px;
+                border-radius: 8px;
+                font-size: 8px;
+                text-align: center;
+                border-width: 1px;
+            }
+
+            .panel h2 {
+                font-size: 17px;
+                text-align: center;
+                margin-bottom: 8px;
+                line-height: 1.1;
+            }
+
+            .desc {
+                font-size: 9px;
+                line-height: 1.35;
+                text-align: center;
+                margin-bottom: 8px;
             }
 
             .grid-list,
             .tp-grid,
             .indikator-grid {
                 grid-template-columns: 1fr;
+                gap: 7px;
+                margin-top: 8px;
+            }
+
+            .item,
+            .tp-card,
+            .indikator-card,
+            .map-col {
+                padding: 8px;
+                border-radius: 11px;
+            }
+
+            .item {
+                font-size: 9px;
+                gap: 6px;
+                line-height: 1.25;
+            }
+
+            .icon {
+                width: 22px;
+                height: 22px;
+                font-size: 9px;
+            }
+
+            .tp-card,
+            .indikator-card p {
+                font-size: 9px;
+                line-height: 1.35;
+            }
+
+            .tp-card strong {
+                font-size: 10px;
+                margin-bottom: 4px;
+            }
+
+            .indikator-card h3,
+            .map-col h3 {
+                font-size: 11px;
+                margin-bottom: 6px;
+                text-align: center;
+            }
+
+            .concept-map {
+                min-height: auto;
+                gap: 8px;
+            }
+
+            .node {
+                width: 100%;
+                padding: 8px;
+                font-size: 9px;
+                border-radius: 11px;
             }
 
             .map-row {
                 flex-direction: column;
+                gap: 7px;
+                width: 100%;
+            }
+
+            .map-col {
+                width: 100%;
+            }
+
+            .mini-node {
+                font-size: 9px;
+                padding: 7px;
+                border-radius: 9px;
+                margin: 5px 0;
+            }
+
+            .bottom-nav {
+                height: 36px;
+                flex-shrink: 0;
+                margin-top: 8px;
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 6px;
+            }
+
+            .next-btn,
+            .back-btn {
+                height: 32px;
+                min-height: 32px;
+                padding: 4px 5px;
+                font-size: 8px;
+                border-radius: 8px;
+            }
+
+            .back-btn {
+                box-shadow: 0 3px 0 #1e293b;
+            }
+
+            .next-btn {
+                box-shadow: 0 3px 0 #075985;
+            }
+
+            .popup {
+                padding: 12px;
+            }
+
+            .popup-box {
+                width: 100%;
+                padding: 18px;
+                border-radius: 18px;
+                border-width: 2px;
+            }
+
+            .popup-box h2 {
+                font-size: 16px;
+                text-align: center;
+                margin-bottom: 8px;
+            }
+
+            .popup-box p {
+                font-size: 10px;
+                line-height: 1.45;
+                text-align: center;
+            }
+
+            .close-btn {
+                height: 32px;
+                min-height: 32px;
+                margin-top: 12px;
+                font-size: 8px;
+                border-radius: 8px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .stage {
+                padding: 6px;
+            }
+
+            .header {
+                height: 52px;
+            }
+
+            .title {
+                font-size: 14px;
+            }
+
+            .chapter {
+                font-size: 9px;
+                padding: 4px 10px;
+            }
+
+            .sidebar {
+                height: 140px;
+            }
+
+            .mentor {
+                width: 36px;
+            }
+
+            .mentor-note,
+            .tab-btn,
+            .desc,
+            .item,
+            .tp-card,
+            .indikator-card p,
+            .mini-node,
+            .node {
+                font-size: 8px;
+            }
+
+            .panel h2 {
+                font-size: 15px;
+            }
+
+            .bottom-nav {
+                height: 34px;
+            }
+
+            .next-btn,
+            .back-btn {
+                height: 30px;
+                min-height: 30px;
+                font-size: 7.5px;
+                border-radius: 7px;
+                padding: 3px 4px;
             }
         }
     </style>
@@ -445,182 +728,173 @@
 
 <body>
     <main class="page">
-        <section class="stage">
-            <header class="header">
-                <div class="title">LABYRINTH OF CHEMICAL TOOLS</div>
-                <div class="chapter">PEMAHAMAN MATERI</div>
-            </header>
+        <div class="stage-wrap">
+            <section class="stage">
+                <header class="header">
+                    <div class="title">LABYRINTH OF CHEMICAL TOOLS</div>
+                    <div class="chapter">PEMAHAMAN MATERI</div>
+                </header>
 
-            <div class="main">
-                <aside class="sidebar">
-                    <img class="mentor" src="../assets/images/profesor-kimia.png" alt="Profesor Kimia">
+                <div class="main">
+                    <aside class="sidebar">
+                        <img class="mentor" src="../assets/images/profesor-kimia.png" alt="Profesor Kimia">
 
-                    <div class="mentor-note">
-                        👨‍🔬 Pilih menu pembelajaran sebelum memasuki labirin.
-                    </div>
-
-                    <button class="tab-btn active" onclick="showPanel('capaian', this)">📘 Capaian</button>
-                    <button class="tab-btn" onclick="showPanel('tujuan', this)">🎯 Tujuan</button>
-                    <button class="tab-btn" onclick="showPanel('indikator', this)">✅ Indikator</button>
-                    <button class="tab-btn" onclick="showPanel('peta', this)">🧠 Peta Konsep</button>
-                </aside>
-
-                <section class="content">
-                    <div id="capaian" class="panel active">
-                        <h2>Capaian Pembelajaran</h2>
-                        <p class="desc">Peserta didik mampu:</p>
-
-                        <div class="grid-list">
-                            <div class="item"><span class="icon">✓</span> Mengenali alat laboratorium kimia</div>
-                            <div class="item"><span class="icon">✓</span> Mengidentifikasi fungsi alat laboratorium
-                            </div>
-                            <div class="item"><span class="icon">✓</span> Menjelaskan spesifikasi alat laboratorium
-                            </div>
-                            <div class="item"><span class="icon">✓</span> Menentukan alat sesuai kebutuhan praktikum
-                            </div>
-                            <div class="item"><span class="icon">✓</span> Menggunakan alat laboratorium dengan benar
-                            </div>
-                            <div class="item"><span class="icon">✓</span> Menerapkan keselamatan kerja laboratorium
-                            </div>
+                        <div class="mentor-note">
+                            👨‍🔬 Pilih menu pembelajaran sebelum memasuki labirin.
                         </div>
 
-                        <p class="desc" style="margin-top:20px;">
-                            Materi diadaptasi dari pengenalan alat dan penggunaan alat laboratorium pada modul.
-                        </p>
-                    </div>
+                        <button class="tab-btn active" onclick="showPanel('capaian', this)">📘 Capaian</button>
+                        <button class="tab-btn" onclick="showPanel('tujuan', this)">🎯 Tujuan</button>
+                        <button class="tab-btn" onclick="showPanel('indikator', this)">✅ Indikator</button>
+                        <button class="tab-btn" onclick="showPanel('peta', this)">🧠 Peta Konsep</button>
+                    </aside>
 
-                    <div id="tujuan" class="panel">
-                        <h2>Tujuan Pembelajaran</h2>
-                        <p class="desc">Setelah mempelajari materi ini, siswa mampu:</p>
+                    <section class="content">
+                        <div id="capaian" class="panel active">
+                            <h2>Capaian Pembelajaran</h2>
+                            <p class="desc">Peserta didik mampu:</p>
 
-                        <div class="tp-grid">
-                            <div class="tp-card"><strong>TP 1</strong> Mengidentifikasi nama alat laboratorium.</div>
-                            <div class="tp-card"><strong>TP 2</strong> Menjelaskan fungsi alat laboratorium.</div>
-                            <div class="tp-card"><strong>TP 3</strong> Mengelompokkan alat ukur, tampung, dan pendukung.
-                            </div>
-                            <div class="tp-card"><strong>TP 4</strong> Menjelaskan spesifikasi alat laboratorium.</div>
-                            <div class="tp-card"><strong>TP 5</strong> Menggunakan alat sesuai prosedur kerja.</div>
-                            <div class="tp-card"><strong>TP 6</strong> Menerapkan keselamatan kerja laboratorium.</div>
-                        </div>
-                    </div>
-
-                    <div id="indikator" class="panel">
-                        <h2>Indikator Pembelajaran</h2>
-
-                        <div class="indikator-grid">
-                            <div class="indikator-card">
-                                <h3>Indikator Pengetahuan</h3>
-                                <p>
-                                    ☑ Menyebutkan nama alat laboratorium<br>
-                                    ☑ Menjelaskan fungsi alat<br>
-                                    ☑ Menentukan alat ukur dan alat tampung<br>
-                                    ☑ Menjelaskan karakteristik alat
-                                </p>
-                            </div>
-
-                            <div class="indikator-card">
-                                <h3>Indikator Keterampilan</h3>
-                                <p>
-                                    ☑ Memilih alat sesuai praktikum<br>
-                                    ☑ Menggunakan alat dengan tepat<br>
-                                    ☑ Menyelesaikan simulasi penggunaan alat
-                                </p>
-                            </div>
-
-                            <div class="indikator-card">
-                                <h3>Indikator Sikap</h3>
-                                <p>
-                                    ☑ Teliti<br>
-                                    ☑ Disiplin<br>
-                                    ☑ Menerapkan K3 laboratorium
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="peta" class="panel">
-                        <h2>Peta Konsep</h2>
-
-                        <div class="concept-map">
-                            <div class="node"
-                                onclick="openPopup('Pengenalan Alat Laboratorium', 'Materi ini membahas nama alat, fungsi alat, spesifikasi alat, penggunaan alat, dan keselamatan kerja laboratorium.')">
-                                PENGENALAN ALAT LABORATORIUM
-                            </div>
-
-                            <div class="map-row">
-                                <div class="map-col">
-                                    <h3>ALAT UKUR</h3>
-                                    <button class="mini-node"
-                                        onclick="openPopup('Gelas Ukur', 'Fungsi: mengukur volume larutan. Karakteristik: memiliki skala, transparan, dibaca melalui meniskus bawah.')">Gelas
-                                        Ukur</button>
-                                    <button class="mini-node"
-                                        onclick="openPopup('Buret', 'Fungsi: mengeluarkan larutan dengan volume tertentu. Digunakan dalam proses titrasi.')">Buret</button>
-                                    <button class="mini-node"
-                                        onclick="openPopup('Pipet Ukur', 'Fungsi: mengukur dan memindahkan volume larutan tertentu.')">Pipet
-                                        Ukur</button>
-                                    <button class="mini-node"
-                                        onclick="openPopup('Mikropipet', 'Fungsi: memindahkan cairan dalam volume sangat kecil.')">Mikropipet</button>
+                            <div class="grid-list">
+                                <div class="item"><span class="icon">✓</span> Mengenali alat laboratorium kimia</div>
+                                <div class="item"><span class="icon">✓</span> Mengidentifikasi fungsi alat laboratorium
                                 </div>
-
-                                <div class="map-col">
-                                    <h3>ALAT TAMPUNG</h3>
-                                    <button class="mini-node"
-                                        onclick="openPopup('Beaker Gelas', 'Fungsi: menampung bahan kimia atau larutan dalam jumlah banyak.')">Beaker</button>
-                                    <button class="mini-node"
-                                        onclick="openPopup('Erlenmeyer', 'Fungsi: menyimpan, memanaskan larutan, dan menampung filtrat hasil penyaringan.')">Erlenmeyer</button>
-                                    <button class="mini-node"
-                                        onclick="openPopup('Tabung Reaksi', 'Fungsi: menampung larutan dalam jumlah sedikit.')">Tabung</button>
-                                    <button class="mini-node"
-                                        onclick="openPopup('Labu Ukur', 'Fungsi: menampung dan mencampur larutan kimia.')">Labu
-                                        Ukur</button>
+                                <div class="item"><span class="icon">✓</span> Menjelaskan spesifikasi alat laboratorium
                                 </div>
-
-                                <div class="map-col">
-                                    <h3>ALAT PENDUKUNG</h3>
-                                    <button class="mini-node"
-                                        onclick="openPopup('Statif', 'Fungsi: menegakkan corong atau buret saat praktikum.')">Statif</button>
-                                    <button class="mini-node"
-                                        onclick="openPopup('Klem', 'Fungsi: memegang buret yang digunakan untuk titrasi.')">Klem</button>
-                                    <button class="mini-node"
-                                        onclick="openPopup('Rak Tabung', 'Fungsi: tempat meletakkan tabung reaksi.')">Rak
-                                        Tabung</button>
-                                    <button class="mini-node"
-                                        onclick="openPopup('Kertas Saring', 'Fungsi: menyaring larutan.')">Kertas
-                                        Saring</button>
+                                <div class="item"><span class="icon">✓</span> Menentukan alat sesuai kebutuhan praktikum
+                                </div>
+                                <div class="item"><span class="icon">✓</span> Menggunakan alat laboratorium dengan benar
+                                </div>
+                                <div class="item"><span class="icon">✓</span> Menerapkan keselamatan kerja laboratorium
                                 </div>
                             </div>
 
-                            <div class="node"
-                                onclick="openPopup('Penggunaan Alat dan K3', 'Penggunaan alat harus sesuai prosedur kerja dan memperhatikan keselamatan kerja laboratorium.')">
-                                PENGGUNAAN ALAT → KESELAMATAN KERJA
+                            <p class="desc" style="margin-top:12px;">
+                                Materi diadaptasi dari pengenalan alat dan penggunaan alat laboratorium pada modul.
+                            </p>
+                        </div>
+
+                        <div id="tujuan" class="panel">
+                            <h2>Tujuan Pembelajaran</h2>
+                            <p class="desc">Setelah mempelajari materi ini, siswa mampu:</p>
+
+                            <div class="tp-grid">
+                                <div class="tp-card"><strong>TP 1</strong> Mengidentifikasi nama alat laboratorium.
+                                </div>
+                                <div class="tp-card"><strong>TP 2</strong> Menjelaskan fungsi alat laboratorium.</div>
+                                <div class="tp-card"><strong>TP 3</strong> Mengelompokkan alat ukur, tampung, dan
+                                    pendukung.</div>
+                                <div class="tp-card"><strong>TP 4</strong> Menjelaskan spesifikasi alat laboratorium.
+                                </div>
+                                <div class="tp-card"><strong>TP 5</strong> Menggunakan alat sesuai prosedur kerja.</div>
+                                <div class="tp-card"><strong>TP 6</strong> Menerapkan keselamatan kerja laboratorium.
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </section>
-            </div>
 
-            <div class="bottom-actions">
-                <button class="back-btn" onclick="window.location.href='story.html'">← KEMBALI</button>
-                <button class="next-btn" onclick="window.location.href='materi.html'">LANJUT MATERI →</button>
-            </div>
+                        <div id="indikator" class="panel">
+                            <h2>Indikator Pembelajaran</h2>
 
-            <div id="popup" class="popup">
-                <div class="popup-box">
-                    <h2 id="popupTitle"></h2>
-                    <p id="popupText"></p>
-                    <button class="close-btn" onclick="closePopup()">TUTUP</button>
+                            <div class="indikator-grid">
+                                <div class="indikator-card">
+                                    <h3>Indikator Pengetahuan</h3>
+                                    <p>☑ Menyebutkan nama alat laboratorium<br>☑ Menjelaskan fungsi alat<br>☑ Menentukan
+                                        alat ukur dan alat tampung<br>☑ Menjelaskan karakteristik alat</p>
+                                </div>
+
+                                <div class="indikator-card">
+                                    <h3>Indikator Keterampilan</h3>
+                                    <p>☑ Memilih alat sesuai praktikum<br>☑ Menggunakan alat dengan tepat<br>☑
+                                        Menyelesaikan simulasi penggunaan alat</p>
+                                </div>
+
+                                <div class="indikator-card">
+                                    <h3>Indikator Sikap</h3>
+                                    <p>☑ Teliti<br>☑ Disiplin<br>☑ Menerapkan K3 laboratorium</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="peta" class="panel">
+                            <h2>Peta Konsep</h2>
+
+                            <div class="concept-map">
+                                <div class="node"
+                                    onclick="openPopup('Pengenalan Alat Laboratorium', 'Materi ini membahas nama alat, fungsi alat, spesifikasi alat, penggunaan alat, dan keselamatan kerja laboratorium.')">
+                                    PENGENALAN ALAT LABORATORIUM
+                                </div>
+
+                                <div class="map-row">
+                                    <div class="map-col">
+                                        <h3>ALAT UKUR</h3>
+                                        <button class="mini-node"
+                                            onclick="openPopup('Gelas Ukur', 'Fungsi: mengukur volume larutan.')">Gelas
+                                            Ukur</button>
+                                        <button class="mini-node"
+                                            onclick="openPopup('Buret', 'Fungsi: mengeluarkan larutan dengan volume tertentu.')">Buret</button>
+                                        <button class="mini-node"
+                                            onclick="openPopup('Pipet Ukur', 'Fungsi: mengukur dan memindahkan volume larutan.')">Pipet
+                                            Ukur</button>
+                                        <button class="mini-node"
+                                            onclick="openPopup('Mikropipet', 'Fungsi: memindahkan cairan dalam volume sangat kecil.')">Mikropipet</button>
+                                    </div>
+
+                                    <div class="map-col">
+                                        <h3>ALAT TAMPUNG</h3>
+                                        <button class="mini-node"
+                                            onclick="openPopup('Beaker Gelas', 'Fungsi: menampung bahan kimia atau larutan.')">Beaker</button>
+                                        <button class="mini-node"
+                                            onclick="openPopup('Erlenmeyer', 'Fungsi: menyimpan dan menampung larutan.')">Erlenmeyer</button>
+                                        <button class="mini-node"
+                                            onclick="openPopup('Tabung Reaksi', 'Fungsi: menampung larutan dalam jumlah sedikit.')">Tabung</button>
+                                        <button class="mini-node"
+                                            onclick="openPopup('Labu Ukur', 'Fungsi: menampung dan mencampur larutan kimia.')">Labu
+                                            Ukur</button>
+                                    </div>
+
+                                    <div class="map-col">
+                                        <h3>ALAT PENDUKUNG</h3>
+                                        <button class="mini-node"
+                                            onclick="openPopup('Statif', 'Fungsi: menegakkan corong atau buret.')">Statif</button>
+                                        <button class="mini-node"
+                                            onclick="openPopup('Klem', 'Fungsi: memegang buret.')">Klem</button>
+                                        <button class="mini-node"
+                                            onclick="openPopup('Rak Tabung', 'Fungsi: tempat tabung reaksi.')">Rak
+                                            Tabung</button>
+                                        <button class="mini-node"
+                                            onclick="openPopup('Kertas Saring', 'Fungsi: menyaring larutan.')">Kertas
+                                            Saring</button>
+                                    </div>
+                                </div>
+
+                                <div class="node"
+                                    onclick="openPopup('Penggunaan Alat dan K3', 'Penggunaan alat harus sesuai prosedur kerja dan memperhatikan keselamatan kerja laboratorium.')">
+                                    PENGGUNAAN ALAT → KESELAMATAN KERJA
+                                </div>
+                            </div>
+                        </div>
+                    </section>
                 </div>
-            </div>
-        </section>
+
+                <div class="bottom-nav">
+                    <button class="back-btn" onclick="window.location.href='dashboard.html'">Dashboard</button>
+                    <button class="next-btn" onclick="window.location.href='materi.html'">Lanjut Materi</button>
+                </div>
+
+                <div id="popup" class="popup">
+                    <div class="popup-box">
+                        <h2 id="popupTitle"></h2>
+                        <p id="popupText"></p>
+                        <button class="close-btn" onclick="closePopup()">Tutup</button>
+                    </div>
+                </div>
+            </section>
+        </div>
     </main>
 
     <script>
         function showPanel(id, button) {
-            const panels = document.querySelectorAll(".panel");
-            const buttons = document.querySelectorAll(".tab-btn");
-
-            panels.forEach(panel => panel.classList.remove("active"));
-            buttons.forEach(btn => btn.classList.remove("active"));
+            document.querySelectorAll(".panel").forEach(panel => panel.classList.remove("active"));
+            document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
 
             document.getElementById(id).classList.add("active");
             button.classList.add("active");
@@ -635,6 +909,37 @@
         function closePopup() {
             document.getElementById("popup").classList.remove("show");
         }
+
+        function scaleGame() {
+            const wrapper = document.querySelector(".stage-wrap");
+            if (!wrapper) return;
+
+            if (window.innerWidth <= 900) {
+                wrapper.style.transform = "none";
+                return;
+            }
+
+            const scaleX = window.innerWidth / 1280;
+            const scaleY = window.innerHeight / 720;
+            const scale = Math.min(scaleX, scaleY);
+
+            wrapper.style.transform = `scale(${scale})`;
+        }
+
+        window.addEventListener("load", () => {
+            scaleGame();
+
+            if ("serviceWorker" in navigator) {
+                navigator.serviceWorker
+                    .register("../service-worker.js")
+                    .catch(() => {
+                        console.log("Service Worker belum ditemukan.");
+                    });
+            }
+        });
+
+        window.addEventListener("resize", scaleGame);
+        window.addEventListener("orientationchange", scaleGame);
     </script>
 </body>
 

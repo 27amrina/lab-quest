@@ -3,71 +3,1849 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Level 1 - Labirin</title>
 
-    <link rel="stylesheet" href="../css/maze.css">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#020617">
+    <meta name="background-color" content="#020617">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Poppins, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #020617;
+            color: white;
+            touch-action: none;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            touch-action: none;
+            user-select: none;
+        }
+
+        .page {
+            width: 100vw;
+            height: 100dvh;
+            overflow: hidden;
+
+            background:
+                linear-gradient(rgba(2, 6, 23, .45),
+                    rgba(2, 6, 23, .72)),
+                url("../assets/images/labirin-bg.png");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .stage-wrapper {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .stage {
+            width: 1280px;
+            height: 720px;
+            flex: 0 0 auto;
+            position: relative;
+            overflow: hidden;
+            transform-origin: center center;
+
+            background:
+                linear-gradient(rgba(15, 23, 42, .78),
+                    rgba(15, 23, 42, .82));
+
+            border: 3px solid #22d3ee;
+            border-radius: 26px;
+            box-shadow: 0 0 40px rgba(34, 211, 238, .35);
+
+            backdrop-filter: blur(2px);
+        }
+
+        .hud {
+            height: 76px;
+            padding: 14px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(2, 6, 23, .92);
+            border-bottom: 2px solid rgba(34, 211, 238, .35);
+        }
+
+        .title {
+            font-size: 27px;
+            font-weight: 900;
+            color: #67e8f9;
+        }
+
+        .info {
+            display: flex;
+            gap: 9px;
+            align-items: center;
+        }
+
+        .pill,
+        .audio-toggle {
+            min-height: 42px;
+            padding: 0 12px;
+            border-radius: 14px;
+            background: rgba(30, 41, 59, .95);
+            border: 1px solid rgba(34, 211, 238, .35);
+            color: white;
+            font-size: 14px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+
+        .audio-toggle {
+            background: linear-gradient(135deg, #0891b2, #22c55e);
+            box-shadow: 0 5px 0 #075985;
+        }
+
+        .audio-toggle.off {
+            background: #475569;
+            box-shadow: 0 5px 0 #1e293b;
+        }
+
+        .game {
+            height: 548px;
+            padding: 18px 22px 0;
+            display: grid;
+            grid-template-columns: 880px 1fr;
+            gap: 20px;
+        }
+
+        .maze {
+            position: relative;
+            width: 880px;
+            height: 512px;
+            background:
+                linear-gradient(rgba(34, 211, 238, .025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(34, 211, 238, .025) 1px, transparent 1px),
+                radial-gradient(circle at 20% 20%, rgba(34, 211, 238, .10), transparent 28%),
+                radial-gradient(circle at 80% 70%, rgba(34, 197, 94, .10), transparent 30%),
+                #020617;
+            background-size: 18px 18px, 18px 18px, auto, auto, auto;
+            border: 4px solid #38bdf8;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow:
+                inset 0 0 30px rgba(34, 211, 238, .22),
+                0 0 24px rgba(34, 211, 238, .28);
+        }
+
+        .wall {
+            position: absolute;
+            background: linear-gradient(135deg, #0ea5e9, #22d3ee);
+            border-radius: 8px;
+            box-shadow:
+                0 0 12px rgba(34, 211, 238, .65),
+                0 0 22px rgba(14, 165, 233, .35);
+        }
+
+        .player {
+            position: absolute;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fde047, #f97316);
+            border: 4px solid white;
+            z-index: 20;
+            transition: .05s linear;
+            box-shadow: 0 0 18px rgba(250, 204, 21, .8);
+        }
+
+        .tool {
+            position: absolute;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fef08a, #f59e0b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            z-index: 10;
+            border: 3px solid white;
+            animation: pulse 1.2s infinite;
+        }
+
+        @keyframes pulse {
+            50% {
+                transform: scale(1.13);
+            }
+        }
+
+        .side {
+            height: 512px;
+            padding: 20px;
+            background: rgba(2, 6, 23, .82);
+            border: 2px solid rgba(34, 211, 238, .35);
+            border-radius: 22px;
+            overflow-y: auto;
+            box-shadow: inset 0 0 22px rgba(34, 211, 238, .06);
+        }
+
+        .side h2 {
+            color: #67e8f9;
+            font-size: 26px;
+            margin-bottom: 12px;
+        }
+
+        .inventory {
+            display: grid;
+            gap: 10px;
+        }
+
+        .inv-item {
+            min-height: 70px;
+            padding: 10px;
+            border-radius: 16px;
+            background: rgba(15, 23, 42, .75);
+            border: 1px solid rgba(34, 211, 238, .28);
+            display: grid;
+            grid-template-columns: 66px 1fr auto;
+            align-items: center;
+            gap: 12px;
+            font-weight: 900;
+        }
+
+        .inv-icon {
+            width: 58px;
+            height: 50px;
+            border-radius: 12px;
+            background: rgba(2, 6, 23, .72);
+            border: 1px solid rgba(34, 211, 238, .35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .inv-name {
+            font-size: 17px;
+            line-height: 1.2;
+        }
+
+        .inv-count {
+            color: #22c55e;
+            font-size: 20px;
+            font-weight: 900;
+        }
+
+        .maze-label {
+            position: absolute;
+            z-index: 25;
+            font-size: 14px;
+            font-weight: 900;
+            color: #22ff55;
+            text-shadow: 0 0 8px rgba(34, 255, 85, .85);
+            pointer-events: none;
+        }
+
+        .maze-label.start-label {
+            left: 24px;
+            top: 34px;
+        }
+
+        .maze-label.exit-label {
+            right: 28px;
+            bottom: 64px;
+        }
+
+        .exit-box {
+            position: absolute;
+            right: 28px;
+            bottom: 34px;
+            width: 34px;
+            height: 34px;
+            border-radius: 7px;
+            border: 3px solid #b6ffb6;
+            background: #22c55e;
+            box-shadow: 0 0 16px rgba(34, 197, 94, .9);
+            z-index: 12;
+        }
+
+        .bottom-hint {
+            position: absolute;
+            left: 22px;
+            right: 22px;
+            bottom: 14px;
+            height: 44px;
+            border-radius: 14px;
+            background: rgba(2, 6, 23, .78);
+            border: 1px solid rgba(34, 211, 238, .36);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #e2e8f0;
+            font-size: 16px;
+            font-weight: 900;
+            z-index: 10;
+        }
+
+        .control-help {
+            position: absolute;
+            left: 28px;
+            bottom: 70px;
+            width: 270px;
+            min-height: 66px;
+            border-radius: 16px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(2, 6, 23, .76);
+            border: 1px solid rgba(34, 211, 238, .42);
+            color: #67e8f9;
+            font-weight: 900;
+            line-height: 1.35;
+            z-index: 11;
+        }
+
+        .control-help .kbd {
+            width: 54px;
+            height: 42px;
+            border-radius: 10px;
+            border: 1px solid rgba(34, 211, 238, .45);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 25px;
+            background: rgba(15, 23, 42, .85);
+        }
+
+        .control-help b {
+            color: #facc15;
+        }
+
+        .controls {
+            position: absolute;
+            left: 50%;
+            bottom: 70px;
+            transform: translateX(-50%);
+            display: grid;
+            grid-template-columns: var(--btn-size) var(--btn-size) var(--btn-size);
+            grid-template-areas:
+                ". up ."
+                "left down right";
+            gap: calc(var(--btn-size) * .10);
+            --btn-size: 60px;
+            z-index: 30;
+        }
+
+        .ctrl {
+            width: var(--btn-size);
+            height: calc(var(--btn-size) * .72);
+            border-radius: calc(var(--btn-size) * .2);
+            background: linear-gradient(135deg, #2563eb, #06b6d4);
+            color: white;
+            font-size: calc(var(--btn-size) * .35);
+            font-weight: 900;
+            box-shadow: 0 5px 0 #1e3a8a;
+        }
+
+        .ctrl:active {
+            transform: scale(.94);
+            box-shadow: none;
+        }
+
+        .up {
+            grid-area: up;
+        }
+
+        .left {
+            grid-area: left;
+        }
+
+        .down {
+            grid-area: down;
+        }
+
+        .right {
+            grid-area: right;
+        }
+
+        .size-controls {
+            position: absolute;
+            right: 28px;
+            bottom: 76px;
+            display: flex;
+            gap: 8px;
+            z-index: 31;
+        }
+
+        .size-btn {
+            width: 52px;
+            height: 40px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #22c55e, #06b6d4);
+            color: white;
+            font-size: 22px;
+            font-weight: 900;
+            box-shadow: 0 5px 0 #075985;
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 100;
+            background: rgba(2, 6, 23, .94);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px;
+        }
+
+        .overlay.hide {
+            display: none;
+        }
+
+        .card,
+        .box,
+        .result-card {
+            width: 860px;
+            max-height: 640px;
+            overflow-y: auto;
+            background: rgba(15, 23, 42, .98);
+            border: 3px solid #22d3ee;
+            border-radius: 28px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(34, 211, 238, .35);
+        }
+
+        .card h1,
+        .box h1,
+        .result-card h1 {
+            font-size: 38px;
+            color: #67e8f9;
+            margin-bottom: 12px;
+        }
+
+        .card p,
+        .result-card p {
+            color: #cbd5e1;
+            font-size: 18px;
+            line-height: 1.55;
+            margin-bottom: 20px;
+        }
+
+        .guide-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            text-align: left;
+            margin-bottom: 22px;
+        }
+
+        .guide-item {
+            padding: 15px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid rgba(34, 211, 238, .22);
+        }
+
+        .guide-item h3 {
+            color: #22d3ee;
+            margin-bottom: 7px;
+        }
+
+        .guide-item p {
+            font-size: 15px;
+            margin: 0;
+        }
+
+        .guide-actions {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .guide-btn,
+        .btn,
+        .skip {
+            min-width: 190px;
+            padding: 15px 24px;
+            border-radius: 16px;
+            color: white;
+            font-size: 17px;
+            font-weight: 900;
+        }
+
+        .primary,
+        .btn {
+            background: linear-gradient(135deg, #22c55e, #06b6d4);
+            box-shadow: 0 6px 0 #075985;
+        }
+
+        .secondary,
+        .skip {
+            background: #334155;
+            box-shadow: 0 6px 0 #1e293b;
+        }
+
+        .danger {
+            background: linear-gradient(135deg, #f97316, #ef4444);
+            box-shadow: 0 6px 0 #7f1d1d;
+        }
+
+        .popup,
+        .result {
+            display: none;
+        }
+
+        .popup.show,
+        .result.show {
+            display: flex;
+        }
+
+        .tool-img {
+            width: 170px;
+            height: 170px;
+            object-fit: contain;
+            background: white;
+            padding: 14px;
+            border-radius: 20px;
+            margin: 10px auto 16px;
+        }
+
+        .question {
+            font-size: 20px;
+            font-weight: 900;
+            margin-bottom: 14px;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .options button {
+            padding: 14px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #2563eb, #06b6d4);
+            color: white;
+            font-size: 16px;
+            font-weight: 900;
+        }
+
+        .feedback {
+            min-height: 28px;
+            font-size: 18px;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .hint {
+            color: #facc15;
+            min-height: 24px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        @media (max-width: 900px) {
+            .stage-wrapper {
+                position: fixed;
+                inset: 0;
+                padding: 6px;
+            }
+
+            .stage {
+                width: 1280px;
+                height: 720px;
+                border-radius: 22px;
+            }
+
+            .hud {
+                height: 78px;
+                padding: 10px 18px;
+                gap: 10px;
+            }
+
+            .title {
+                font-size: 25px;
+                line-height: 1.1;
+            }
+
+            .info {
+                gap: 7px;
+                flex-wrap: nowrap;
+            }
+
+            .pill,
+            .audio-toggle {
+                min-height: 38px;
+                padding: 0 10px;
+                font-size: 13px;
+                border-radius: 13px;
+            }
+
+            .game {
+                height: 532px;
+                padding: 16px 18px 0;
+                grid-template-columns: 880px 1fr;
+                gap: 18px;
+            }
+
+            .maze,
+            .side {
+                height: 512px;
+            }
+
+            .controls {
+                --btn-size: 58px;
+                bottom: 70px;
+            }
+
+            .size-controls {
+                right: 24px;
+                bottom: 76px;
+            }
+
+            .bottom-hint {
+                bottom: 12px;
+                height: 42px;
+                font-size: 15px;
+            }
+
+            .control-help {
+                left: 26px;
+                bottom: 68px;
+                width: 265px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .stage-wrapper {
+                padding: 4px;
+            }
+
+            .title {
+                font-size: 23px;
+            }
+
+            .pill,
+            .audio-toggle {
+                font-size: 12px;
+                min-height: 36px;
+                padding: 0 8px;
+            }
+        }
+    </style>
 </head>
 
 <body>
     <div class="page">
-        <div class="stage">
-            <div class="hud">
-                <div id="levelTitle" class="title"></div>
+        <div class="stage-wrapper">
+            <div class="stage">
 
-                <div class="info">
-                    <div class="pill">⏱ <span id="timer">15:00</span></div>
-                    <div class="pill">🧪 <span id="found">0</span>/<span id="targetTotal">0</span></div>
-                    <div class="pill">⭐ Skor: <span id="score">0</span></div>
+                <div id="lockOverlay" class="overlay">
+                    <div class="card">
+                        <h1>🔒 Level 1 Terkunci</h1>
+                        <p>Kamu harus menyelesaikan Mini Quiz terlebih dahulu dengan nilai minimal 70.</p>
+                        <div class="guide-actions">
+                            <button class="guide-btn secondary" onclick="window.location.href='dashboard.html'">←
+                                Dashboard</button>
+                            <button class="guide-btn danger" onclick="window.location.href='mini-quiz.html'">Kerjakan
+                                Mini Quiz</button>
+                        </div>
+                    </div>
                 </div>
-            </div>
 
-            <div class="game">
-                <div id="maze" class="maze">
-                    <div id="player" class="player"></div>
+                <div id="guideOverlay" class="overlay hide">
+                    <div class="card">
+                        <h1>📘 Petunjuk Level 1</h1>
+                        <p>Jelajahi labirin, cari 5 alat laboratorium, lalu jawab nama alat dengan benar.</p>
+
+                        <div class="guide-grid">
+                            <div class="guide-item">
+                                <h3>1. Gerakkan Pemain</h3>
+                                <p>Gunakan tombol arah atau keyboard panah. Tombol bisa ditahan.</p>
+                            </div>
+                            <div class="guide-item">
+                                <h3>2. Ukuran Tombol</h3>
+                                <p>Gunakan tombol ＋ dan － untuk memperbesar atau memperkecil tombol arah.</p>
+                            </div>
+                            <div class="guide-item">
+                                <h3>3. Cari Alat</h3>
+                                <p>Dekati ikon alat laboratorium di dalam labirin.</p>
+                            </div>
+                            <div class="guide-item">
+                                <h3>4. Jawab Soal</h3>
+                                <p>Jawaban benar menambah skor. Jawaban salah mengurangi nyawa.</p>
+                            </div>
+                            <div class="guide-item">
+                                <h3>5. Inventory</h3>
+                                <p>Alat yang benar akan masuk ke inventory.</p>
+                            </div>
+                            <div class="guide-item">
+                                <h3>6. Buka Level 2</h3>
+                                <p>Level 2 terbuka hanya jika 5 alat berhasil ditemukan.</p>
+                            </div>
+                        </div>
+
+                        <div class="guide-actions">
+                            <button class="guide-btn secondary" onclick="window.location.href='dashboard.html'">←
+                                Dashboard</button>
+                            <button class="guide-btn primary" onclick="startGame()">Mulai Bermain</button>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="side">
-                    <h2>Inventory</h2>
-                    <div id="inventory" class="inventory"></div>
+                <div class="hud">
+                    <div class="title">🧪 Level 1 - Labirin Alat Laboratorium</div>
+                    <div class="info">
+                        <button id="audioToggle" class="audio-toggle" onclick="toggleAudio()">🔊 Audio ON</button>
+                        <div class="pill">⏱ <span id="timer">15:00</span></div>
+                        <div class="pill">🧪 <span id="found">0</span>/<span id="targetTotal">5</span></div>
+                        <div class="pill">⭐ Skor: <span id="score">0</span></div>
+                        <div class="pill">❤️ <span id="life">3/3</span></div>
+                        <div class="pill">🔁 <span id="retryCount">0</span></div>
+                    </div>
                 </div>
-            </div>
 
-            <div class="controls">
-                <button class="ctrl up" onclick="move(0,-20)">▲</button>
-                <button class="ctrl left" onclick="move(-20,0)">◀</button>
-                <button class="ctrl down" onclick="move(0,20)">▼</button>
-                <button class="ctrl right" onclick="move(20,0)">▶</button>
-            </div>
+                <div class="game">
+                    <div id="maze" class="maze">
+                        <div class="maze-label start-label">START</div>
+                        <div class="maze-label exit-label">EXIT</div>
+                        <div class="exit-box"></div>
+                        <div id="player" class="player"></div>
+                    </div>
 
-            <div id="popup" class="popup">
-                <div class="box">
-                    <h1>Alat Ditemukan!</h1>
-                    <img id="popupImage" class="tool-img" src="">
-                    <div class="question">Tebak nama alat laboratorium ini:</div>
-                    <div id="options" class="options"></div>
-                    <div id="feedback" class="feedback"></div>
-                    <div id="hint" class="hint"></div>
-                    <button class="skip" onclick="closePopup()">LEWATI</button>
+                    <div class="side">
+                        <h2>Inventory</h2>
+                        <div id="inventory" class="inventory"></div>
+                    </div>
                 </div>
-            </div>
 
-            <div id="result" class="result">
-                <div class="result-card">
-                    <h1 id="resultTitle"></h1>
-                    <p id="resultText"></p>
-                    <button id="resultBtn" class="btn"></button>
+                <div class="control-help">
+                    <div class="kbd">⌨️</div>
+                    <div>Gunakan tombol arah<br>atau keyboard <b>WASD</b></div>
                 </div>
+
+                <div class="bottom-hint">💡 Kumpulkan semua alat laboratorium dan temukan jalan keluar! Gunakan tombol
+                    arah atau keyboard <b> WASD</b>
+                </div>
+
+                <div class="controls" id="controls">
+                    <button class="ctrl up" onpointerdown="startMove(0,-moveStep)" onpointerup="stopMove()"
+                        onpointerleave="stopMove()">▲</button>
+                    <button class="ctrl left" onpointerdown="startMove(-moveStep,0)" onpointerup="stopMove()"
+                        onpointerleave="stopMove()">◀</button>
+                    <button class="ctrl down" onpointerdown="startMove(0,moveStep)" onpointerup="stopMove()"
+                        onpointerleave="stopMove()">▼</button>
+                    <button class="ctrl right" onpointerdown="startMove(moveStep,0)" onpointerup="stopMove()"
+                        onpointerleave="stopMove()">▶</button>
+                </div>
+
+                <div class="size-controls">
+                    <button class="size-btn" onclick="changeControlSize(10)">＋</button>
+                    <button class="size-btn" onclick="changeControlSize(-10)">－</button>
+                </div>
+
+                <div id="popup" class="overlay popup">
+                    <div class="box">
+                        <h1>Alat Ditemukan!</h1>
+                        <img id="popupImage" class="tool-img" src="">
+                        <div class="question">Tebak nama alat laboratorium ini:</div>
+                        <div id="options" class="options"></div>
+                        <div id="feedback" class="feedback"></div>
+                        <div id="hint" class="hint"></div>
+                        <button class="skip" onclick="closePopup()">LEWATI</button>
+                    </div>
+                </div>
+
+                <div id="result" class="overlay result">
+                    <div class="result-card">
+                        <h1 id="resultTitle"></h1>
+                        <p id="resultText"></p>
+                        <button id="resultBtn" class="btn"></button>
+                    </div>
+                </div>
+
             </div>
         </div>
     </div>
 
-    <script src="../js/tools-data.js"></script>
-    <script src="../js/level-config.js"></script>
-    <script src="../js/maze-engine.js"></script>
+    <script src="../js/progress-system.js"></script>
+    <script src="../js/audio-system.js"></script>
 
     <script>
-        startMazeGame(1);
+        const maze = document.getElementById("maze");
+        const player = document.getElementById("player");
+
+        const PLAYER_SIZE = 34;
+        const MAX_LIFE = 3;
+        const TOTAL_TARGET = 5;
+        const LEVEL1_RESULT_KEY = "level1FinalResult";
+
+        let started = false;
+        let gameOver = false;
+        let popupOpen = false;
+        let score = 0;
+        let found = 0;
+        let life = MAX_LIFE;
+        let timeLeft = 15 * 60;
+        let timerInterval = null;
+        let activeTool = null;
+        let holdMove = null;
+        let moveStep = 10;
+
+        let controlSize = Number(localStorage.getItem("level1ControlSize") || 60);
+        let retryCount = Number(localStorage.getItem("level1RetryCount") || 0);
+        let playerPos = { x: 30, y: 30 };
+
+        const miniQuizPassed =
+            localStorage.getItem("miniQuizPassed") === "true" ||
+            Number(localStorage.getItem("miniQuizScore") || 0) >= 70 ||
+            (typeof isUnlocked === "function" && isUnlocked("miniQuizPassed"));
+
+        const allTools = [
+            {
+                name: 'Labu Ukur',
+                icon: '⚗️',
+                image: "../assets/images/tools/labu-ukur.png",
+                hint: 'Menampung dan mencampur larutan kimia.'
+            },
+            {
+                name: 'Tabung Reaksi',
+                icon: '🧪',
+                image: "../assets/images/tools/tabung-reaksi.png",
+                hint: 'Menampung larutan dalam jumlah yang sedikit.'
+            },
+            {
+                name: 'Beker Gelas',
+                icon: '🥛',
+                image: "../assets/images/tools/beker-gelas.png",
+                hint: 'Menampung bahan kimia atau larutan dalam jumlah yang banyak.'
+            },
+            {
+                name: 'Gelas Ukur',
+                icon: '📏',
+                image: "../assets/images/tools/gelas-ukur.png",
+                hint: 'Mengukur volume larutan.'
+            },
+            {
+                name: 'Pipet Ukur',
+                icon: '🔬',
+                image: "../assets/images/tools/pipet-ukur.png",
+                hint: 'Mengukur volume larutan.'
+            },
+            {
+                name: 'Penjepit Tabung Reaksi',
+                icon: '🧰',
+                image: "../assets/images/tools/penjepit-tabung-reaksi.png",
+                hint: 'Menjepit tabung reaksi selama proses pemanasan.'
+            },
+            {
+                name: 'Pipet Tetes',
+                icon: '💧',
+                image: "../assets/images/tools/pipet-tetes.png",
+                hint: 'Memindahkan beberapa tetes zat cair.'
+            },
+            {
+                name: 'Mortar dan Alu',
+                icon: '⚪',
+                image: "../assets/images/tools/mortar-dan-alu.png",
+                hint: 'Menggerus dan menghaluskan suatu zat.'
+            },
+            {
+                name: 'Botol Semprot',
+                icon: '🚿',
+                image: "../assets/images/tools/botol-semprot.png",
+                hint: 'Menyimpan aquadest dan digunakan untuk mencuci atau membilas alat dan bahan.'
+            },
+            {
+                name: 'Cawan Porselin',
+                icon: '🍚',
+                image: "../assets/images/tools/cawan-porselin.png",
+                hint: 'Wadah untuk mereaksikan atau mengubah suatu zat pada suhu tinggi.'
+            },
+            {
+                name: 'Kawat Nikrom',
+                icon: '➖',
+                image: "../assets/images/tools/kawat-nikrom.png",
+                hint: 'Mengidentifikasi suatu zat dengan cara uji nyala.'
+            },
+            {
+                name: 'Erlenmeyer',
+                icon: '⚗️',
+                image: "../assets/images/tools/erlenmeyer.png",
+                hint: 'Menyimpan dan memanaskan larutan serta menampung filtrat hasil penyaringan.'
+            },
+            {
+                name: 'Pembakar Spirtus',
+                icon: '🔥',
+                image: "../assets/images/tools/pembakar-spirtus.png",
+                hint: 'Membakar zat atau memanaskan larutan.'
+            },
+            {
+                name: 'Batang Pengaduk',
+                icon: '🥢',
+                image: "../assets/images/tools/batang-pengaduk.png",
+                hint: 'Mengaduk larutan.'
+            },
+            {
+                name: 'Kaca Arloji',
+                icon: '🧫',
+                image: "../assets/images/tools/kaca-arloji.png",
+                hint: 'Penutup gelas kimia dan tempat menimbang bahan.'
+            },
+            {
+                name: 'Klem Buret',
+                icon: '🗜️',
+                image: "../assets/images/tools/klem-buret.png",
+                hint: 'Memegang buret yang digunakan untuk titrasi.'
+            },
+            {
+                name: 'Statif',
+                icon: '🧍',
+                image: "../assets/images/tools/statif.png",
+                hint: 'Menegakkan corong atau buret.'
+            },
+            {
+                name: 'Kertas Saring',
+                icon: '⚪',
+                image: "../assets/images/tools/kertas-saring.png",
+                hint: 'Menyaring larutan.'
+            },
+            {
+                name: 'Rak Tabung Reaksi',
+                icon: '🧪',
+                image: "../assets/images/tools/rak-tabung-reaksi.png",
+                hint: 'Tempat tabung reaksi.'
+            },
+            {
+                name: 'Bola Hisap',
+                icon: '🔴',
+                image: "../assets/images/tools/bola-hisap.png",
+                hint: 'Menghisap larutan yang akan diukur.'
+            },
+            {
+                name: 'Corong',
+                icon: '🔻',
+                image: "../assets/images/tools/corong.png",
+                hint: 'Menyaring cairan kimia.'
+            },
+            {
+                name: 'Kawat Kasa',
+                icon: '▦',
+                image: "../assets/images/tools/kawat-kasa.png",
+                hint: 'Sebagai alas penyebaran panas.'
+            },
+            {
+                name: 'Buret',
+                icon: '🧪',
+                image: "../assets/images/tools/buret.png",
+                hint: 'Mengeluarkan larutan dengan volume tertentu.'
+            },
+            {
+                name: 'Pipet Gondok',
+                icon: '🧪',
+                image: "../assets/images/tools/pipet-gondok.png",
+                hint: 'Dipakai untuk mengambil larutan dengan volume tertentu.'
+            },
+            {
+                name: 'Plat Tetes',
+                icon: '🔲',
+                image: "../assets/images/tools/plat-tetes.png",
+                hint: 'Tempat untuk mereaksikan zat dalam jumlah kecil.'
+            },
+            {
+                name: 'Lemari Asam',
+                icon: '🧪',
+                image: "../assets/images/tools/lemari-asam.png",
+                hint: 'Menyimpan larutan yang bersifat asam.'
+            },
+            {
+                name: 'Oven',
+                icon: '♨️',
+                image: "../assets/images/tools/oven.png",
+                hint: 'Mengeringkan peralatan yang akan digunakan.'
+            },
+            {
+                name: 'Neraca',
+                icon: '⚖️',
+                image: "../assets/images/tools/neraca.png",
+                hint: 'Mengukur jumlah zat yang diperlukan.'
+            },
+            {
+                name: 'Bunsen',
+                icon: '🔥',
+                image: "../assets/images/tools/bunsen.png",
+                hint: 'Keperluan penggunaan api.'
+            },
+            {
+                name: 'Kertas Indikator',
+                icon: '🌈',
+                image: "../assets/images/tools/kertas-indikator.png",
+                hint: 'Menentukan pH larutan.'
+            },
+            {
+                name: 'Centrifuge',
+                icon: '🌀',
+                image: "../assets/images/tools/centrifuge.png",
+                hint: 'Memisahkan dan mengendapkan padatan dari larutan.'
+            },
+            {
+                name: 'Eksikator',
+                icon: '🏺',
+                image: "../assets/images/tools/eksikator.png",
+                hint: 'Mendinginkan zat.'
+            },
+            {
+                name: 'Corong Pisah',
+                icon: '💧',
+                image: "../assets/images/tools/corong-pisah.png",
+                hint: 'Memisahkan larutan dan gas.'
+            },
+            {
+                name: 'Mikropipet',
+                icon: '🔬',
+                image: "../assets/images/tools/mikropipet.png",
+                hint: 'Memindahkan cairan dengan volume yang sangat kecil.'
+            },
+        ];
+
+        const toolPositions = [
+            { x: 790, y: 56 },
+            { x: 90, y: 420 },
+            { x: 760, y: 420 },
+            { x: 430, y: 260 },
+            { x: 430, y: 56 }
+        ];
+
+        let tools = [];
+
+        function shuffleTools(array) {
+            return [...array].sort(() => Math.random() - 0.5);
+        }
+
+        function prepareRandomTools() {
+            tools = shuffleTools(allTools)
+                .slice(0, TOTAL_TARGET)
+                .map((tool, index) => ({
+                    ...tool,
+                    ...toolPositions[index],
+                    collected: false
+                }));
+        }
+
+        function prepareToolsFromNames(names) {
+            if (!Array.isArray(names) || names.length !== TOTAL_TARGET) {
+                prepareRandomTools();
+                return;
+            }
+
+            const selected = names
+                .map(name => allTools.find(tool => tool.name === name))
+                .filter(Boolean);
+
+            if (selected.length !== TOTAL_TARGET) {
+                prepareRandomTools();
+                return;
+            }
+
+            tools = selected.map((tool, index) => ({
+                ...tool,
+                ...toolPositions[index],
+                collected: false
+            }));
+        }
+
+        const walls = [
+            { x: 0, y: 0, w: 880, h: 14 },
+            { x: 0, y: 0, w: 14, h: 512 },
+            { x: 0, y: 498, w: 880, h: 14 },
+            { x: 866, y: 0, w: 14, h: 512 },
+
+            { x: 70, y: 70, w: 230, h: 14 },
+            { x: 70, y: 70, w: 14, h: 350 },
+
+            { x: 150, y: 150, w: 14, h: 270 },
+            { x: 150, y: 420, w: 210, h: 14 },
+
+            { x: 250, y: 70, w: 14, h: 260 },
+            { x: 250, y: 330, w: 150, h: 14 },
+
+            { x: 350, y: 150, w: 14, h: 270 },
+            { x: 350, y: 150, w: 170, h: 14 },
+
+            { x: 450, y: 70, w: 14, h: 250 },
+            { x: 450, y: 320, w: 160, h: 14 },
+
+            { x: 560, y: 150, w: 14, h: 270 },
+            { x: 560, y: 420, w: 220, h: 14 },
+
+            { x: 660, y: 70, w: 14, h: 260 },
+            { x: 660, y: 70, w: 150, h: 14 },
+
+            { x: 760, y: 150, w: 14, h: 270 },
+            { x: 690, y: 250, w: 90, h: 14 }
+        ];
+
+        // ===== AUDIO ON / OFF AMAN =====
+        // Tidak mengubah logika game. Hanya mengatur backsound dan efek suara.
+        let fallbackBgm = null;
+        let fallbackBgmStarted = false;
+        let level1AudioReady = false;
+        let level1Sounds = {};
+
+        function ensureAudioDefaultOn() {
+            if (localStorage.getItem("audioEnabled") === null) {
+                localStorage.setItem("audioEnabled", "true");
+            }
+        }
+
+        function setupLevel1Audio() {
+            if (level1AudioReady) return;
+
+            level1Sounds = {
+                bgm: new Audio("../assets/audio/bgm.mp3"),
+                click: new Audio("../assets/audio/click.mp3"),
+                correct: new Audio("../assets/audio/correct.mp3"),
+                wrong: new Audio("../assets/audio/wrong.mp3"),
+                found: new Audio("../assets/audio/item-found.mp3"),
+                collect: new Audio("../assets/audio/collect-item.mp3"),
+                openPopup: new Audio("../assets/audio/open-popup.mp3"),
+                closePopup: new Audio("../assets/audio/close-popup.mp3"),
+                timer: new Audio("../assets/audio/timer.mp3"),
+                gameOver: new Audio("../assets/audio/game-over.mp3"),
+                win: new Audio("../assets/audio/win.mp3"),
+                levelUp: new Audio("../assets/audio/level-up.mp3"),
+                footsteps: new Audio("../assets/audio/footsteps.mp3")
+            };
+
+            level1Sounds.bgm.loop = true;
+            level1Sounds.footsteps.loop = true;
+
+            level1Sounds.bgm.volume = 0.35;
+            level1Sounds.footsteps.volume = 0.28;
+
+            ["click", "correct", "wrong", "found", "collect", "openPopup", "closePopup", "timer", "gameOver", "win", "levelUp"].forEach(name => {
+                if (level1Sounds[name]) level1Sounds[name].volume = 0.75;
+            });
+
+            fallbackBgm = level1Sounds.bgm;
+            level1AudioReady = true;
+        }
+
+        function getAudioEnabled() {
+            ensureAudioDefaultOn();
+            return localStorage.getItem("audioEnabled") !== "false";
+        }
+
+        function pauseReset(audio) {
+            if (!audio) return;
+            try {
+                audio.pause();
+                audio.currentTime = 0;
+            } catch (e) { }
+        }
+
+        function stopAllLevel1Audio() {
+            setupLevel1Audio();
+
+            Object.values(level1Sounds).forEach(sound => {
+                pauseReset(sound);
+            });
+
+            if (typeof stopBGM === "function") {
+                try { stopBGM(); } catch (e) { }
+            }
+
+            if (typeof stopFootsteps === "function") {
+                try { stopFootsteps(); } catch (e) { }
+            }
+
+            fallbackBgmStarted = false;
+        }
+
+        function safePlaySound(name) {
+            setupLevel1Audio();
+            if (!getAudioEnabled()) return;
+
+            if (typeof playSound === "function") {
+                try {
+                    playSound(name);
+                    return;
+                } catch (e) { }
+            }
+
+            const sound = level1Sounds[name];
+            if (!sound) return;
+
+            try {
+                sound.currentTime = 0;
+                sound.play().catch(() => { });
+            } catch (e) { }
+        }
+
+        function safeStartBGM() {
+            setupLevel1Audio();
+
+            if (!getAudioEnabled()) {
+                safeStopBGM();
+                return;
+            }
+
+            if (fallbackBgmStarted && !level1Sounds.bgm.paused) return;
+
+            if (typeof startBGM === "function") {
+                try {
+                    startBGM();
+                    fallbackBgmStarted = true;
+                    return;
+                } catch (e) { }
+            }
+
+            level1Sounds.bgm.play()
+                .then(() => {
+                    fallbackBgmStarted = true;
+                })
+                .catch(() => {
+                    // Browser bisa menahan autoplay. Audio akan aktif saat klik/touch pertama.
+                });
+        }
+
+        function tryStartBGMFromBeginning() {
+            if (!getAudioEnabled() || gameOver) return;
+            safeStartBGM();
+        }
+
+        function registerAudioUnlock() {
+            const unlock = (event) => {
+                if (event && event.target && event.target.closest && event.target.closest("#audioToggle")) {
+                    return;
+                }
+
+                tryStartBGMFromBeginning();
+
+                document.removeEventListener("pointerdown", unlock);
+                document.removeEventListener("click", unlock);
+                document.removeEventListener("keydown", unlock);
+                document.removeEventListener("touchstart", unlock);
+            };
+
+            document.addEventListener("pointerdown", unlock);
+            document.addEventListener("click", unlock);
+            document.addEventListener("keydown", unlock);
+            document.addEventListener("touchstart", unlock);
+        }
+
+        function safeStopBGM() {
+            if (typeof stopBGM === "function") {
+                try { stopBGM(); } catch (e) { }
+            }
+
+            setupLevel1Audio();
+            pauseReset(level1Sounds.bgm);
+            fallbackBgmStarted = false;
+        }
+
+        function safeStartFootsteps() {
+            setupLevel1Audio();
+            if (!getAudioEnabled()) return;
+
+            if (typeof startFootsteps === "function") {
+                try {
+                    startFootsteps();
+                    return;
+                } catch (e) { }
+            }
+
+            try {
+                level1Sounds.footsteps.play().catch(() => { });
+            } catch (e) { }
+        }
+
+        function safeStopFootsteps() {
+            if (typeof stopFootsteps === "function") {
+                try { stopFootsteps(); } catch (e) { }
+            }
+
+            setupLevel1Audio();
+            pauseReset(level1Sounds.footsteps);
+        }
+
+        function scaleGame() {
+            const stage = document.querySelector(".stage");
+            const scaleX = window.innerWidth / 1280;
+            const scaleY = window.innerHeight / 720;
+            const scale = Math.min(scaleX, scaleY);
+            stage.style.transform = `scale(${scale})`;
+        }
+
+        function applyControlSize() {
+            const controls = document.getElementById("controls");
+            if (!controls) return;
+            controls.style.setProperty("--btn-size", controlSize + "px");
+        }
+
+        function changeControlSize(change) {
+            safePlaySound("click");
+
+            controlSize += change;
+            if (controlSize < 46) controlSize = 46;
+            if (controlSize > 96) controlSize = 96;
+
+            localStorage.setItem("level1ControlSize", controlSize);
+            applyControlSize();
+        }
+
+        function drawWalls() {
+            walls.forEach(w => {
+                const wall = document.createElement("div");
+                wall.className = "wall";
+                wall.style.left = w.x + "px";
+                wall.style.top = w.y + "px";
+                wall.style.width = w.w + "px";
+                wall.style.height = w.h + "px";
+                maze.appendChild(wall);
+            });
+        }
+
+        function drawTools() {
+            tools.forEach((tool, index) => {
+                const el = document.createElement("div");
+                el.className = "tool";
+                el.id = "tool-" + index;
+                el.innerText = tool.icon;
+                el.style.left = tool.x + "px";
+                el.style.top = tool.y + "px";
+                maze.appendChild(el);
+            });
+        }
+
+        function updatePlayer() {
+            player.style.width = PLAYER_SIZE + "px";
+            player.style.height = PLAYER_SIZE + "px";
+            player.style.left = playerPos.x + "px";
+            player.style.top = playerPos.y + "px";
+        }
+
+        function isWallCollision(x, y) {
+            const p = { x, y, w: PLAYER_SIZE, h: PLAYER_SIZE };
+
+            return walls.some(w =>
+                p.x < w.x + w.w &&
+                p.x + p.w > w.x &&
+                p.y < w.y + w.h &&
+                p.y + p.h > w.y
+            );
+        }
+
+        function move(dx, dy) {
+            if (!started || gameOver || popupOpen) return;
+
+            const maxX = maze.clientWidth - PLAYER_SIZE;
+            const maxY = maze.clientHeight - PLAYER_SIZE;
+
+            const nx = Math.max(0, Math.min(playerPos.x + dx, maxX));
+            const ny = Math.max(0, Math.min(playerPos.y + dy, maxY));
+
+            if (!isWallCollision(nx, ny)) {
+                playerPos.x = nx;
+                playerPos.y = ny;
+                updatePlayer();
+                saveLevel1State();
+                checkTool();
+            }
+        }
+
+        function startMove(dx, dy) {
+            if (event) event.preventDefault();
+
+            safeStartFootsteps();
+
+            move(dx, dy);
+            clearInterval(holdMove);
+
+            holdMove = setInterval(() => {
+                move(dx, dy);
+            }, 55);
+        }
+
+        function stopMove() {
+            clearInterval(holdMove);
+            holdMove = null;
+            safeStopFootsteps();
+        }
+
+        function checkTool() {
+            tools.forEach((tool, index) => {
+                if (tool.collected) return;
+
+                const distance = Math.hypot(playerPos.x - tool.x, playerPos.y - tool.y);
+
+                if (distance < 48) {
+                    activeTool = { ...tool, index };
+                    openPopup(activeTool);
+                }
+            });
+        }
+
+        function openPopup(tool) {
+            popupOpen = true;
+            stopMove();
+
+            safePlaySound("found");
+            safePlaySound("openPopup");
+
+            document.getElementById("popup").classList.add("show");
+            document.getElementById("popupImage").src = tool.image;
+            document.getElementById("feedback").innerText = "";
+            document.getElementById("hint").innerText = tool.hint;
+
+            const options = document.getElementById("options");
+            options.innerHTML = "";
+
+            const wrongNames = shuffleTools(allTools)
+                .map(t => t.name)
+                .filter(name => name !== tool.name)
+                .slice(0, 4);
+
+            const names = shuffleTools([tool.name, ...wrongNames]);
+
+            names.forEach(name => {
+                const btn = document.createElement("button");
+                btn.innerText = name;
+                btn.onclick = () => answer(name);
+                options.appendChild(btn);
+            });
+        }
+
+        function answer(name) {
+            const feedback = document.getElementById("feedback");
+
+            if (name === activeTool.name) {
+                safePlaySound("correct");
+                safePlaySound("collect");
+
+                score += 20;
+                found++;
+
+                tools[activeTool.index].collected = true;
+
+                const el = document.getElementById("tool-" + activeTool.index);
+                if (el) el.remove();
+
+                renderCollectedTools();
+
+                feedback.style.color = "#22c55e";
+                feedback.innerText = "Benar! Alat masuk ke inventory.";
+
+                updateHUD();
+                saveLevel1State();
+
+                setTimeout(() => {
+                    closePopup();
+
+                    if (found >= TOTAL_TARGET) {
+                        completeLevel();
+                    }
+                }, 800);
+
+            } else {
+                safePlaySound("wrong");
+
+                score = Math.max(0, score - 5);
+                life--;
+
+                feedback.style.color = "#ef4444";
+                feedback.innerText = "Salah! Skor -5 dan nyawa berkurang.";
+
+                updateHUD();
+                saveLevel1State();
+
+                if (life <= 0) {
+                    setTimeout(() => {
+                        failLevel("Nyawa habis. Kamu harus mengulang Level 1.");
+                    }, 600);
+                }
+            }
+        }
+
+        function closePopup() {
+            safePlaySound("closePopup");
+
+            document.getElementById("popup").classList.remove("show");
+            popupOpen = false;
+            activeTool = null;
+        }
+
+        function updateHUD() {
+            document.getElementById("score").innerText = score;
+            document.getElementById("found").innerText = found;
+            document.getElementById("life").innerText = `${life}/${MAX_LIFE}`;
+            document.getElementById("retryCount").innerText = retryCount;
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+
+            timerInterval = setInterval(() => {
+                if (gameOver || !started) return;
+
+                timeLeft--;
+
+                const m = Math.floor(timeLeft / 60);
+                const s = timeLeft % 60;
+
+                document.getElementById("timer").innerText =
+                    String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+
+                if (timeLeft <= 10 && timeLeft > 0) {
+                    safePlaySound("timer");
+                }
+
+                saveLevel1State();
+
+                if (timeLeft <= 0) {
+                    failLevel("Waktu habis. Kamu belum menemukan semua alat.");
+                }
+            }, 1000);
+        }
+
+        function calculateFinalScore() {
+            const baseScore = score;
+            const timeBonus = Math.floor(timeLeft / 10);
+            const lifeBonus = life * 10;
+            const retryPenalty = retryCount * 5;
+
+            let finalScore = baseScore + timeBonus + lifeBonus - retryPenalty;
+
+            if (finalScore < 0) finalScore = 0;
+            if (finalScore > 100) finalScore = 100;
+
+            return { finalScore, baseScore, timeBonus, lifeBonus, retryPenalty };
+        }
+
+        function startGame() {
+            safePlaySound("click");
+            safeStartBGM();
+            updateAudioButton();
+
+            started = true;
+            document.getElementById("guideOverlay").classList.add("hide");
+
+            localStorage.setItem("currentLevel", "1");
+            localStorage.setItem("level1Status", "playing");
+
+            saveLevel1State();
+            startTimer();
+        }
+
+        function saveLevel1FinalResult(title, text, btn, status) {
+            localStorage.setItem(LEVEL1_RESULT_KEY, JSON.stringify({
+                title,
+                text,
+                btn,
+                status
+            }));
+        }
+
+        function loadLevel1FinalResult() {
+            const saved = localStorage.getItem(LEVEL1_RESULT_KEY);
+            if (!saved) return false;
+
+            try {
+                const data = JSON.parse(saved);
+
+                gameOver = true;
+                started = false;
+                popupOpen = false;
+
+                clearInterval(timerInterval);
+                stopMove();
+                safeStopBGM();
+
+                document.getElementById("lockOverlay").classList.add("hide");
+                document.getElementById("guideOverlay").classList.add("hide");
+
+                showResult(
+                    data.title,
+                    data.text,
+                    data.btn,
+                    () => {
+                        if (data.status === "done") {
+                            window.location.href = "level2.html";
+                        } else {
+                            localStorage.removeItem(LEVEL1_RESULT_KEY);
+                            location.reload();
+                        }
+                    }
+                );
+
+                return true;
+            } catch (e) {
+                localStorage.removeItem(LEVEL1_RESULT_KEY);
+                return false;
+            }
+        }
+
+        function completeLevel() {
+            if (found < TOTAL_TARGET) {
+                alert("Kamu harus menemukan 5 alat terlebih dahulu.");
+                return;
+            }
+
+            gameOver = true;
+            stopMove();
+            clearInterval(timerInterval);
+
+            safeStopBGM();
+            safePlaySound("win");
+            safePlaySound("levelUp");
+
+            const result = calculateFinalScore();
+
+            localStorage.setItem("level1Done", "true");
+            localStorage.setItem("level1Status", "done");
+            localStorage.setItem("level2Unlocked", "true");
+            localStorage.setItem("currentLevel", "2");
+            localStorage.setItem("level1Score", result.finalScore);
+            localStorage.setItem("labQuestScore", result.finalScore);
+            localStorage.removeItem("level1SavedState");
+
+            if (typeof setProgress === "function") setProgress(40);
+            else localStorage.setItem("progress", "40");
+
+            const resultTitle = "🎉 LEVEL 1 COMPLETE";
+            const resultText = `
+            Misi berhasil! Kamu menemukan 5 alat laboratorium.<br><br>
+            Skor alat: ${result.baseScore}<br>
+            Bonus waktu: ${result.timeBonus}<br>
+            Bonus nyawa: ${result.lifeBonus}<br>
+            Pengurangan mengulang: -${result.retryPenalty}<br><br>
+            <strong>Skor Akhir: ${result.finalScore}</strong><br>
+            Level 2 sudah terbuka.
+        `;
+
+            saveLevel1FinalResult(resultTitle, resultText, "LANJUT LEVEL 2", "done");
+
+            showResult(
+                resultTitle,
+                resultText,
+                "LANJUT LEVEL 2",
+                () => window.location.href = "level2.html"
+            );
+        }
+
+        function failLevel(message) {
+            gameOver = true;
+            stopMove();
+            clearInterval(timerInterval);
+
+            safeStopBGM();
+            safePlaySound("gameOver");
+
+            retryCount++;
+            localStorage.setItem("level1RetryCount", retryCount);
+
+            localStorage.setItem("level1Status", "failed");
+            localStorage.removeItem("level1SavedState");
+            localStorage.removeItem("level1Done");
+            localStorage.removeItem("level2Unlocked");
+
+            const failTitle = "💥 MISI GAGAL";
+            const failText = `
+            ${message}<br><br>
+            Alat ditemukan: ${found}/5<br>
+            Sisa nyawa: ${life}/${MAX_LIFE}<br>
+            Jumlah mengulang: ${retryCount}<br><br>
+            Kamu belum bisa lanjut ke Level 2.
+        `;
+
+            saveLevel1FinalResult(failTitle, failText, "ULANGI LEVEL 1", "failed");
+
+            showResult(
+                failTitle,
+                failText,
+                "ULANGI LEVEL 1",
+                () => {
+                    localStorage.removeItem(LEVEL1_RESULT_KEY);
+                    location.reload();
+                }
+            );
+        }
+
+        function showResult(title, text, btn, action) {
+            document.getElementById("resultTitle").innerHTML = title;
+            document.getElementById("resultText").innerHTML = text;
+            document.getElementById("resultBtn").innerText = btn;
+            document.getElementById("resultBtn").onclick = action;
+            document.getElementById("result").classList.add("show");
+        }
+
+        function saveLevel1State() {
+            if (gameOver) return;
+
+            localStorage.setItem("level1SavedState", JSON.stringify({
+                score,
+                found,
+                life,
+                timeLeft,
+                playerPos,
+                selectedToolNames: tools.map(t => t.name),
+                collected: tools.map(t => Boolean(t.collected))
+            }));
+        }
+
+        function loadLevel1State() {
+            const saved = localStorage.getItem("level1SavedState");
+            if (!saved) return;
+
+            try {
+                const data = JSON.parse(saved);
+
+                prepareToolsFromNames(data.selectedToolNames);
+
+                score = Number(data.score || 0);
+                found = Number(data.found || 0);
+                life = Number(data.life || MAX_LIFE);
+                timeLeft = Number(data.timeLeft || 900);
+                playerPos = data.playerPos || { x: 30, y: 30 };
+
+                if (Array.isArray(data.collected)) {
+                    data.collected.forEach((status, index) => {
+                        tools[index].collected = status;
+                    });
+                }
+            } catch (e) {
+                localStorage.removeItem("level1SavedState");
+            }
+        }
+
+        function renderCollectedTools() {
+            const inventory = document.getElementById("inventory");
+            inventory.innerHTML = "";
+
+            tools.forEach((tool, index) => {
+                if (tool.collected) {
+                    const el = document.getElementById("tool-" + index);
+                    if (el) el.remove();
+                }
+
+                const item = document.createElement("div");
+                item.className = "inv-item";
+                item.innerHTML = `
+                <div class="inv-icon">${tool.icon}</div>
+                <div class="inv-name">${tool.name}</div>
+                <div class="inv-count">${tool.collected ? "1/1" : "0/1"}</div>
+            `;
+                inventory.appendChild(item);
+            });
+        }
+
+        function toggleAudio() {
+            setupLevel1Audio();
+
+            const active = getAudioEnabled();
+            localStorage.setItem("audioEnabled", active ? "false" : "true");
+
+            if (getAudioEnabled()) {
+                updateAudioButton();
+                safeStartBGM();
+                safePlaySound("click");
+            } else {
+                stopAllLevel1Audio();
+                updateAudioButton();
+            }
+        }
+
+        function updateAudioButton() {
+            ensureAudioDefaultOn();
+
+            const btn = document.getElementById("audioToggle");
+            if (!btn) return;
+
+            const active = getAudioEnabled();
+
+            btn.innerText = active ? "🔊 Audio ON" : "🔇 Audio OFF";
+            btn.classList.toggle("off", !active);
+        }
+
+        document.addEventListener("keydown", e => {
+            if (e.key === "ArrowUp") move(0, -moveStep);
+            if (e.key === "ArrowDown") move(0, moveStep);
+            if (e.key === "ArrowLeft") move(-moveStep, 0);
+            if (e.key === "ArrowRight") move(moveStep, 0);
+
+            const key = e.key.toLowerCase();
+            if (key === "w") move(0, -moveStep);
+            if (key === "s") move(0, moveStep);
+            if (key === "a") move(-moveStep, 0);
+            if (key === "d") move(moveStep, 0);
+        });
+
+        document.addEventListener("pointerup", stopMove);
+        document.addEventListener("pointercancel", stopMove);
+
+        window.addEventListener("load", () => {
+            ensureAudioDefaultOn();
+            setupLevel1Audio();
+            scaleGame();
+            updateAudioButton();
+            applyControlSize();
+            registerAudioUnlock();
+
+            document.getElementById("targetTotal").innerText = TOTAL_TARGET;
+
+            drawWalls();
+            loadLevel1State();
+
+            if (!tools.length) {
+                prepareRandomTools();
+            }
+
+            drawTools();
+            renderCollectedTools();
+
+            updatePlayer();
+            updateHUD();
+
+            if (miniQuizPassed) {
+                document.getElementById("lockOverlay").classList.add("hide");
+
+                const hasFinalResult = loadLevel1FinalResult();
+
+                if (!hasFinalResult) {
+                    document.getElementById("guideOverlay").classList.remove("hide");
+                    tryStartBGMFromBeginning();
+                }
+            } else {
+                document.getElementById("lockOverlay").classList.remove("hide");
+                document.getElementById("guideOverlay").classList.add("hide");
+            }
+        });
+
+        window.addEventListener("resize", scaleGame);
+        window.addEventListener("orientationchange", scaleGame);
     </script>
 </body>
 
